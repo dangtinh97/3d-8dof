@@ -348,9 +348,50 @@ def build():
     part(head, "HeadLead", "Tuyến dây màn hình · dự kiến", lead, RUBBER)
     doc.recompute()
 
+def swap_hip_axes():
+    """Set upper hip to pitch and lower hip to roll on each leg."""
+    for side,x in [('L',37),('R',-37)]:
+        for key,z in [('HipRoll',176),('HipPitch',144)]:
+            for name in ('Body','Horn','Idler','Shaft','Retainer','Fork','Mount'):
+                o=doc.getObject(side+key+name)
+                if o is not None:
+                    shape=o.Shape.copy()
+                    shape.rotate(V(x,0,z),Z,90)
+                    o.Shape=shape
+            doc.getObject(side+key).Label=('01 · Gập hông trên' if key=='HipRoll' else '02 · Nghiêng hông dưới')
+        left,right=pitch_offsets(x)
+        horn_z=144
+        arm_z=110
+        cheeks=[]
+        for offset in (left,right):
+            free=(offset<0)==(x>0)
+            cheek=round_box(x-11,offset,arm_z,22,3,horn_z-arm_z+10,5,Y)
+            cheek=horn_interface(cheek,(x,offset-1,horn_z),Y,5,free,bracket=True)
+            cheeks.append(cheek)
+        fork_floor=box(x-11,left,arm_z,22,right-left+3,3)
+        inner=2*(min(-left-3,right)-0.25)
+        saddle=box(x-inner/2,-18,103,inner,18,3)
+        spine=round_box(x-8,-15,106,16,12,arm_z-106,2)
+        thigh=doc.getObject(side+'Thigh')
+        thigh.Shape=fork_floor.fuse(cheeks+[spine,saddle]).removeSplitter()
+        thigh.Label='Càng đùi · trục nghiêng dưới'
+        assert thigh.Shape.isValid() and len(thigh.Shape.Solids)==1
+        s=1 if x>0 else -1
+        paths=[
+           [(x-12.4,s*18,176),(x-19,s*18,176),(x-23,s*24,176),
+            (x-23,30,176),(s*44,32,180)],
+           [(x-9.65,0,146),(x-14,3,146),(x-14,22,148),(s*47.1,31.6,150)],
+        ]
+        for index,points in enumerate(paths):
+            lane=s*(44+3.1*index)
+            points += [(lane,29+2.6*index,188),(lane,27,193),(lane,22,199),(lane,16,201)]
+            doc.getObject(side+'Cable'+str(index+1)).Shape=routed_tube(points,0.85)
+
 directory = os.path.dirname(os.path.abspath(__file__))
 try:
     build()
+    swap_hip_axes()
+    doc.recompute()
     view = Gui.activeDocument().activeView()
     view.setCameraOrientation(App.Rotation(Z, -24).multiply(App.Rotation(X, 72)).Q)
     view.fitAll()
