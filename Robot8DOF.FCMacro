@@ -1,0 +1,361 @@
+import os
+import traceback
+import FreeCAD as App
+import FreeCADGui as Gui
+import Part
+
+V = App.Vector
+X, Y, Z = V(1, 0, 0), V(0, 1, 0), V(0, 0, 1)
+METAL = (0.58, 0.63, 0.68)
+DARK = (0.17, 0.19, 0.22)
+RUBBER = (0.07, 0.08, 0.10)
+BLUE = (0.18, 0.23, 0.32)
+CYAN = (0.32, 0.87, 0.98)
+GLASS = (0.06, 0.13, 0.21)
+
+def box(x, y, z, w, d, h):
+    return Part.makeBox(w, d, h, V(x, y, z))
+
+def round_box(x, y, z, w, d, h, r, axis=Z):
+    shape = box(x, y, z, w, d, h)
+    edges = [edge for edge in shape.Edges
+             if (edge.Vertexes[-1].Point - edge.Vertexes[0].Point).cross(axis).Length < 0.001]
+    return shape.makeFillet(r, edges)
+
+def cylinder(radius, height, origin, axis=Z):
+    return Part.makeCylinder(radius, height, V(*origin), axis)
+
+def routed_tube(points, radius):
+    points = [V(*p) for p in points]
+    edges = []
+    start = points[0]
+    for previous, corner, following in zip(points, points[1:], points[2:]):
+        incoming, outgoing = previous-corner, following-corner
+        trim = min(7, 0.38*incoming.Length, 0.38*outgoing.Length)
+        incoming.normalize()
+        outgoing.normalize()
+        entry = corner + incoming*trim
+        leave = corner + outgoing*trim
+        bend = Part.BezierCurve()
+        bend.setPoles([entry, corner, leave])
+        edges.extend([Part.makeLine(start, entry), bend.toShape()])
+        start = leave
+    edges.append(Part.makeLine(start, points[-1]))
+    path = Part.Wire(edges)
+    ring = Part.Wire([Part.makeCircle(radius, points[0], points[1]-points[0])])
+    return path.makePipeShell([ring], True, False)
+
+def group(parent, name, label):
+    obj = doc.addObject("App::DocumentObjectGroup", name)
+    obj.Label = label
+    if parent:
+        parent.addObject(obj)
+    return obj
+
+def part(parent, name, label, shape, color):
+    if shape.isNull() or not shape.isValid() or not shape.Solids:
+        raise ValueError(name)
+    obj = doc.addObject("Part::Feature", name)
+    obj.Label = label
+    obj.Shape = shape
+    parent.addObject(obj)
+    obj.ViewObject.ShapeColor = color
+    obj.ViewObject.DisplayMode = "Shaded"
+    return obj
+
+def tube(points, radius):
+    path = Part.BSplineCurve()
+    path.interpolate([V(*p) for p in points])
+    edge = path.toShape()
+    ring = Part.Wire([Part.makeCircle(radius, edge.valueAt(edge.FirstParameter),
+                                      edge.tangentAt(edge.FirstParameter))])
+    return Part.Wire([edge]).makePipeShell([ring], True, False)
+
+def property_text(obj, key, value):
+    obj.addProperty("App::PropertyString", key, "Reference")
+    setattr(obj, key, value)
+
+HORN_DRAWING = "https://www.rc.futaba.co.jp/downloads/shop/WCI00000305N2203040948sqrle.pdf#page=39"
+HORN_COMPATIBILITY = "https://robozak.jugem.jp/?cid=37435"
+HORN_HALF_PITCH = 4.4
+HORN_FLANGE_THICKNESS = 1.5
+HORN_OUTER_BOSS = 1.2
+SERVO_FACE = 12.5
+HORN_BODY_GAP = 0.3  # RS303MR/RS304MD reference drawing.
+SPLINE_ENGAGEMENT = 2.0
+SHAFT_PROXY_RADIUS = 2.75  # Display envelope only; RS306MD spline is unmeasured.
+DRIVEN_FACE = SERVO_FACE + 2.3
+FREE_FACE = SERVO_FACE + 2.0
+ASSEMBLY_DRAWING = "https://www.rc.futaba.co.jp/downloads/shop/WCI00000307N2511071447xdvub.pdf?mode=view#page=45"
+FORK_WALL = 3
+
+def horn_interface(shape, origin, axis, depth, free=False, bracket=False):
+    """Four diagonal positions for the Futaba driven and free horns."""
+    u = Y if axis == X else X
+    center = V(*origin)
+    pitch = HORN_HALF_PITCH
+    screw_radius = 1.05 if bracket else 0.85
+    pilot_radius = (3.1 if bracket else 2.9) if free else (4.1 if bracket else 1.5)
+    shape = shape.cut(Part.makeCylinder(pilot_radius, depth, center, axis))
+    for a in (-pitch, pitch):
+        for b in (-pitch, pitch):
+            shape = shape.cut(Part.makeCylinder(screw_radius, depth, center + u*a + Z*b, axis))
+    return shape
+
+def output_shaft():
+    shaft = cylinder(SHAFT_PROXY_RADIUS, HORN_BODY_GAP + SPLINE_ENGAGEMENT, (SERVO_FACE, 0, 0), X)
+    return shaft.cut(cylinder(1, 2.6, (SERVO_FACE, 0, 0), X))
+
+def retaining_screw():
+    tip = SERVO_FACE + 0.5
+    head_base = DRIVEN_FACE + HORN_OUTER_BOSS
+    stem = cylinder(1, head_base-tip, (tip, 0, 0), X)
+    head = cylinder(1.9, 1.25, (head_base, 0, 0), X)
+    return stem.fuse(head).removeSplitter()
+
+def horn_pair():
+    hub_start = SERVO_FACE + HORN_BODY_GAP
+    flange_start = DRIVEN_FACE - HORN_FLANGE_THICKNESS
+    flange = cylinder(8, HORN_FLANGE_THICKNESS, (flange_start, 0, 0), X)
+    boss_depth = DRIVEN_FACE + HORN_OUTER_BOSS - hub_start
+    boss = cylinder(4, boss_depth, (hub_start, 0, 0), X)
+    driven = horn_interface(flange.fuse(boss).removeSplitter(),
+                            (hub_start-0.1, 0, 0), X, boss_depth+0.2)
+    driven = driven.cut(cylinder(SHAFT_PROXY_RADIUS, SPLINE_ENGAGEMENT+0.1,
+                                 (hub_start-0.1, 0, 0), X))
+    free = horn_interface(cylinder(8.5, 1.5, (-FREE_FACE, 0, 0), X),
+                          (-FREE_FACE-0.1, 0, 0), X, 1.7, free=True)
+    return driven, free
+
+def horn_note(obj):
+    property_text(obj, "HornDrawing", HORN_DRAWING)
+    property_text(obj, "CompatibilitySource", HORN_COMPATIBILITY)
+    property_text(obj, "AssemblyDrawing", ASSEMBLY_DRAWING)
+    property_text(obj, "FitStatus", "29.3 mm RS303MR/RS304MD reference span. RS306MD installed dimensions and spline unverified.")
+    return obj
+
+def servo(parent, key, label, x, y, z, angle):
+    # Local X = shaft axis. Local Z = long direction, shaft near upper end.
+    body = round_box(-12.5, -9.75, -27.8, 25, 19.5, 36.8, 1.6, X)
+    output, idler = horn_pair()
+    shaft, screw = output_shaft(), retaining_screw()
+    for shape in (body, output, idler, shaft, screw):
+        shape.rotate(V(), Z, angle)
+        shape.translate(V(x, y, z))
+    item = group(parent, key, label)
+    shell = part(item, key+"Body", "RS306MD-DF", body, DARK)
+    property_text(shell, "Envelope", "36.8 x 19.5 x 25 mm | RS306MD secondary source")
+    property_text(shell, "ShaftPosition", "Provisional | check RS306MD-DF against physical servo")
+    part(item, key+"Shaft", "Trục ra · bao then hoa sơ bộ", shaft, DARK)
+    part(item, key+"Retainer", "Vít tâm M2 · minh họa", screw, METAL)
+    horn_note(part(item, key+"Horn", "Horn Futaba BS3354 · Ø16", output, METAL))
+    horn_note(part(item, key+"Idler", "Free horn BS0168", idler, METAL))
+
+def pitch_offsets(x):
+    if x > 0:
+        return (-FREE_FACE-FORK_WALL, DRIVEN_FACE)
+    return (-DRIVEN_FACE-FORK_WALL, FREE_FACE)
+
+def pitch_link(parent, key, x, top_y, top, bottom_y, bottom):
+    # The moving knee fork sits outboard of the lower rails.
+    left, right = pitch_offsets(x)
+    seat_z = bottom + 9
+    shoulder_z = bottom + 28
+    knee_inner = min(-left-FORK_WALL, right)
+    carriage_width = 2*(knee_inner-0.25)
+    seat = box(x-carriage_width/2, bottom_y-9, seat_z, carriage_width, 18, 3)
+    cheek_parts = [seat]
+    for offset in (left, right):
+        side = round_box(x+offset, min(top_y, bottom_y)-12, shoulder_z,
+                         3, abs(top_y-bottom_y)+24, top+13-shoulder_z, 6, X)
+        free = (offset < 0) == (x > 0)
+        side = horn_interface(side, (x+offset-1, top_y, top), X, 5, free, bracket=True)
+        outer_edge = x+offset+FORK_WALL if offset > 0 else x+offset
+        rail_x = x+12.55 if offset > 0 else x-carriage_width/2
+        rail_width = carriage_width/2-12.55
+        rail = box(rail_x, bottom_y-8.75, seat_z, rail_width, 17.5, shoulder_z+3-seat_z)
+        pads = [box(rail_x, bottom_y+dy, seat_z-3, rail_width, 2.25, 3)
+                for dy in (-8.75, 6.5)]
+        shoulder_x = rail_x if offset > 0 else outer_edge
+        shoulder_end = outer_edge if offset > 0 else x-12.55
+        shoulder = box(shoulder_x, bottom_y-8, shoulder_z, shoulder_end-shoulder_x, 16, 3)
+        cheek_parts.extend([side, rail, shoulder, *pads])
+    thigh = seat.fuse(cheek_parts[1:]).removeSplitter()
+    if len(thigh.Solids) != 1:
+        raise ValueError("Knee servo carrier must be one connected solid")
+    mount = horn_note(part(parent, key, "Càng đùi · gá trong servo gối", thigh, METAL))
+    property_text(mount, "KneeCaseMount", "Top saddle and inner side rails. Physical retention must be fitted to actual case.")
+
+def leg(parent, key, x):
+    plate = round_box(x-32, -45, 2, 64, 78, 4, 9)
+    for dx in (-26, 26):
+        for y in (-38, 26):
+            plate = plate.cut(cylinder(1.8, 6, (x+dx, y, 1)))
+    for dx in (-20, 14):
+        for y in (-27, 13):
+            plate = plate.cut(round_box(x+dx, y, 1, 6, 10, 6, 1.6))
+    part(parent, key+"Foot", "Bàn chân 64 × 78", plate, METAL)
+    for index, y in enumerate((-29, 17)):
+        part(parent, key+"Pad"+str(index), "Đệm đế", round_box(x-23, y, 0, 46, 10, 2, 2), RUBBER)
+
+    # Roll cases are rotated from the upright local servo envelope.
+    def roll(name, label, z, top):
+        item = group(parent, key+name, label)
+        body = round_box(-12.5, -9.75, -27.8, 25, 19.5, 36.8, 1.6, X)
+        horn, idler = horn_pair()
+        shaft, screw = output_shaft(), retaining_screw()
+        for shape in (body, horn, idler, shaft, screw):
+            shape.rotate(V(), Z, -90)
+            shape.rotate(V(), Y, -90 if x > 0 else 90)
+            shape.translate(V(x, 0, z))
+        shell = part(item, key+name+"Body", "RS306MD-DF", body, DARK)
+        property_text(shell, "Envelope", "36.8 x 19.5 x 25 mm | shaft geometry provisional")
+        part(item, key+name+"Shaft", "Trục ra · bao then hoa sơ bộ", shaft, DARK)
+        part(item, key+name+"Retainer", "Vít tâm M2 · minh họa", screw, METAL)
+        horn_note(part(item, key+name+"Horn", "Horn Futaba BS3354 · Ø16", horn, METAL))
+        horn_note(part(item, key+name+"Idler", "Free horn BS0168", idler, METAL))
+        ext = 1 if x > 0 else -1
+        mount_x = x+ext*9-14
+        mount_z = z+9.75 if top else 6
+        height = 191-mount_z if top else z-9.75-6
+        part(parent, key+name+"Mount", "Bệ giữ thân servo",
+             round_box(mount_x, -11, mount_z, 28, 22, height, 2), METAL)
+        plates = []
+        front = -DRIVEN_FACE-FORK_WALL
+        for y in (front, FREE_FACE):
+            pz = z-23 if top else z-13
+            h = 36 if top else 37
+            cheek = round_box(x-13, y, pz, 26, 3, h, 7, Y)
+            cheek = horn_interface(cheek, (x, y-1, z), Y, 5, y > 0, bracket=True)
+            plates.append(cheek)
+        bridge_z = z-23 if top else z+21
+        bridge = box(x-10, front, bridge_z, 20, FREE_FACE-front+FORK_WALL, 3)
+        horn_note(part(parent, key+name+"Fork", "Càng trục roll",
+                       bridge.fuse(plates).removeSplitter(), METAL))
+
+    roll("HipRoll", "01 · Nghiêng hông", 176, True)
+    servo(parent, key+"HipPitch", "02 · Gập hông", x, 0, 144, 0 if x > 0 else 180)
+    servo(parent, key+"Knee", "03 · Gập gối", x, -9, 94, 0 if x > 0 else 180)
+    roll("Ankle", "04 · Nghiêng cổ chân", 25, False)
+    pitch_link(parent, key+"Thigh", x, 0, 144, -9, 94)
+    left, right = pitch_offsets(x)
+    ankle_bridge = box(x+left, -13, 48, right-left+FORK_WALL, 26, 3)
+    shin_cheeks = []
+    for dx in (left, right):
+        side = round_box(x+dx, -21, 48, 3, 33, 59, 7, X)
+        side = side.cut(round_box(x+dx-1, -15, 54, 5, 21, 26, 6, X))
+        free = (dx < 0) == (x > 0)
+        shin_cheeks.append(horn_interface(side, (x+dx-1, -9, 94), X, 5, free, bracket=True))
+    horn_note(part(parent, key+"Shin", "Càng cẳng chân",
+                   ankle_bridge.fuse(shin_cheeks).removeSplitter(), METAL))
+    sign = 1 if x > 0 else -1
+    wiring = group(parent, key+"Wiring", "Dây servo · đường đi CAD")
+    exits = (
+        (x+sign*18, 12.4, 176, "Nghiêng hông"),
+        (x, 9.65, 146, "Gập hông"),
+        (x, 0.65, 96, "Gập gối"),
+        (x+sign*18, 12.4, 25, "Nghiêng cổ chân"),
+    )
+    for index, (px, py, pz, label) in enumerate(exits):
+        lane = sign*(44 + index*3.1)
+        rear = 29 + index*2.6
+        points = [(px,py,pz), (px,py+5,pz), (lane,rear,pz+4),
+                  (lane,rear,188), (lane,27,193), (lane,22,199), (lane,16,201)]
+        if index == 0:
+            points[2] = (lane,rear,180)
+        wire = part(wiring, key+"Cable"+str(index+1), label, routed_tube(points, 0.85), RUBBER)
+        property_text(wire, "RoutingStatus", "Static routing. Confirm cable exit, bend radius and motion on hardware.")
+
+
+def build():
+    global doc
+    doc = App.newDocument("Robot8DOF")
+    doc.Label = "Robot 8 DOF | ES3C28P"
+    torso = group(None, "Torso", "Thân · Khay pin 2S")
+    head = group(None, "Head", "Đầu · ES3C28P")
+    leg(group(None, "LeftLeg", "Chân trái · 4 DOF"), "L", 37)
+    leg(group(None, "RightLeg", "Chân phải · 4 DOF"), "R", -37)
+
+    deck = round_box(-67, -25, 191, 134, 50, 4, 8)
+    cover = round_box(-64, -23, 220, 128, 48, 3, 7)
+    for x in (-49, 49):
+        deck = deck.cut(round_box(x-8, 17, 190, 16, 12, 6, 2))
+    cover = cover.cut(round_box(-5, 14, 219, 10, 9, 5, 2))
+    for x in (-59, 59):
+        for y in (-17, 17):
+            deck = deck.cut(cylinder(1.6, 6, (x,y,190)))
+            cover = cover.cut(cylinder(1.6, 5, (x,y,219)))
+            part(torso, "Standoff", "Trụ khay", cylinder(3.3, 25, (x,y,195)).cut(
+                cylinder(1.4, 25, (x,y,195))), METAL)
+    part(torso, "Deck", "Đế thân", deck, METAL)
+    part(torso, "Cover", "Tấm trên", cover, METAL)
+    battery = part(torso, "Battery", "Zeus PCLI18650-2S-2.2Ah · 70 × 37 × 21",
+                   round_box(-35, -18.5, 197, 70, 37, 21, 8, X), BLUE)
+    property_text(battery, "Source", "https://www.zeusbatteryproducts.com/products/pcli18650-2s-2-2ah/")
+    tray = box(-39,-22,195,78,44,2)
+    for y in (-22,19.5):
+        tray = tray.fuse(box(-39,y,197,78,2.5,5))
+    part(torso, "BatteryTray", "Khay pin · lòng 78 × 39", tray.removeSplitter(), DARK)
+    for x in (-24, 21):
+        strap = round_box(x, -20, 196, 5, 40, 23, 8, X).cut(
+            round_box(x-1, -18.9, 195.8, 7, 37.8, 22.3, 8, X))
+        part(torso, "Strap", "Đai giữ pin", strap, RUBBER)
+    for index, color in enumerate(((0.72, 0.16, 0.17), RUBBER)):
+        shape = tube([(34, -5+3*index, 206), (47, -9+3*index, 207),
+                      (52, -15+3*index, 204), (52, -18+3*index, 197)], 1)
+        part(torso, "BatteryLead", "Dây pin (minh họa)", shape, color)
+
+    part(torso, "Neck", "Gá đầu thấp", round_box(-20,-10,223,40,20,4,3), METAL)
+    housing = round_box(-47,-13,235,94,20,58,8,Y)
+    pocket = round_box(-44,-11,238,88,16,52,3,Y)
+    # Undercut the face opening while retaining a continuous rear wall.
+    window = round_box(-29.025,-14,242.2,58.05,4,43.6,2,Y)
+    part(head, "Housing", "Vỏ màn hình", housing.cut(pocket).cut(window), DARK)
+    lip = round_box(-45,-13.6,237,90,0.6,54,7,Y).cut(
+        round_box(-30.2,-14,241.3,60.4,2,45.4,3,Y))
+    part(head, "BezelLip", "Viền màn hình", lip, (0.22,0.26,0.31))
+    for x in (-40, 40):
+        for z in (242, 286):
+            part(head, "BezelFastener", "Đầu vít viền",
+                 cylinder(1.0, 0.35, (x,-13.95,z),Y), METAL)
+    board = round_box(-43,-6.9,239,86,1.6,50,3,Y)
+    for x in (-39,39):
+        for z in (243,285):
+            board = board.cut(cylinder(1.6, 3, (x,-7.4,z),Y))
+    pcb = part(head, "PCB", "ES3C28P · PCB 86 × 50 · lỗ 78 × 42",
+               board, (0.12,0.40,0.32))
+    property_text(pcb, "Source", "https://www.lcdwiki.com/res/ES3C28P/ES3C28P_ES2N28P_Specification_V1.0.pdf")
+    for x in (-39,39):
+        for z in (243,285):
+            post = cylinder(2.6, 10.3, (x,-5.3,z),Y).cut(cylinder(1.1,10.3,(x,-5.3,z),Y))
+            part(head, "DisplayPost", "Trụ bắt PCB", post, DARK)
+    part(head, "Display", "Kính màn hình ES3C28P",
+         round_box(-34.6,-12.8,240,69.2,5.9,48,2,Y), GLASS)
+    part(head, "RearComponents", "Giới hạn linh kiện mặt sau",
+         box(-25,-5.3,248,50,4.7,31), DARK)
+    for x in (-13,13):
+        iris = cylinder(7.2,0.12,(x,-12.93,266),Y).cut(cylinder(5.6,0.2,(x,-12.97,266),Y))
+        glint = cylinder(1.55,0.12,(x+2.1,-12.93,268.7),Y)
+        part(head, "Eye", "Mắt hiển thị", Part.makeCompound([iris,glint]), CYAN)
+        part(head, "Brow", "Lông mày", tube([(x-4,-12.85,275.5),(x,-12.85,277),(x+4,-12.85,275.7)],0.67), CYAN)
+    part(head, "Smile", "Nụ cười",
+         tube([(-5,-12.86,255),(0,-12.86,252.8),(5,-12.86,255)],0.72), CYAN)
+    for obj in head.Group:
+        placement = obj.Placement
+        placement.Base += V(0, 0, -8)
+        obj.Placement = placement
+    lead = routed_tube([(0,7.7,238),(0,13,235),(0,18,229),(0,18,223),(0,18,217)],0.85)
+    part(head, "HeadLead", "Tuyến dây màn hình · dự kiến", lead, RUBBER)
+    doc.recompute()
+
+directory = os.path.dirname(os.path.abspath(__file__))
+try:
+    build()
+    view = Gui.activeDocument().activeView()
+    view.setCameraOrientation(App.Rotation(Z, -24).multiply(App.Rotation(X, 72)).Q)
+    view.fitAll()
+    doc.saveAs(os.path.join(directory, "Robot8DOF.FCStd"))
+except Exception:
+    with open(os.path.join(directory, "build-error.txt"), "w") as log:
+        log.write(traceback.format_exc())
+    raise
