@@ -1,0 +1,50 @@
+"""Prototype replaceable sole relief based on measured CAD interferences.
+Modifies only TPU sole, not the load-bearing rigid foot.
+"""
+from pathlib import Path
+import json
+import FreeCAD as A
+import Part,MeshPart,Import
+V=A.Vector;H=Path(__file__).resolve().parent
+src=H/'skid';dst=H/'skid_relief';dst.mkdir(exist_ok=True);(dst/'meshes').mkdir(exist_ok=True);(dst/'STL').mkdir(exist_ok=True)
+doc=A.openDocument(str(src/'Robot8DOF_RS306_V4_skid.FCStd'));doc.Label='RS306MD V4 skid with replaceable sole relief prototype'
+out={'removed':{},'soles':{},'warning':'Relief prototype; validate actual TPU material and loads; do not alter rigid foot'}
+for side,sgn in [('L',1),('R',-1)]:
+    o=doc.getObject(side+'Sole');old=o.Shape.copy()
+    # Relief - toe underside, 4.5 mm fore/aft and 1.5 mm high. Outer
+    # underside pocket y=12.5..17.5 mm; retains top 1.8 mm of TPU.
+    def mb(x0,x1,y0,y1,z0,z1):
+        x0,x1=sorted([sgn*x0,sgn*x1])
+        return Part.makeBox(x1-x0,y1-y0,z1-z0,V(x0,y0,z0))
+    cut1=mb(19,69,-43,-37.5,-.2,1.5)
+    cut2=mb(46.5,69,12.5,17.5,-.2,1.2)
+    new=old.cut(cut1).cut(cut2).removeSplitter()
+    assert new.isValid() and len(new.Solids)==1
+    o.Shape=new
+    removed=old.cut(new)
+    origin=V(sgn*37,0,28)
+    def local(s):
+        s=s.copy();s.translate(-origin);s.rotate(V(),V(0,0,1),90);return s
+    x=local(removed);rho=1.10e-6;vol=sum(s.Volume for s in x.Solids);m=vol*rho
+    c=sum((s.CenterOfMass*s.Volume for s in x.Solids),V())/vol;I=[0.]*6
+    for s in x.Solids:
+        a=s.MatrixOfInertia;v=s.Volume;d=s.CenterOfMass-c
+        I[0]+=a.A11+v*(d.y*d.y+d.z*d.z);I[1]+=a.A22+v*(d.x*d.x+d.z*d.z);I[2]+=a.A33+v*(d.x*d.x+d.y*d.y)
+        I[3]+=a.A12-v*d.x*d.y;I[4]+=a.A13-v*d.x*d.z;I[5]+=a.A23-v*d.y*d.z
+    out['removed'][side]=dict(mass_kg=m,com_m=[c.x*.001,c.y*.001,c.z*.001],inertia_kg_m2=[v*rho*1e-6 for v in I])
+    mesh=MeshPart.meshFromShape(Shape=local(new),LinearDeflection=.15,AngularDeflection=.25,Relative=False)
+    assert mesh.isSolid();mesh.write(str(dst/'meshes'/(side+'Sole.stl')))
+    p=new.copy();bb=p.BoundBox;p.translate(V(-bb.XMin,-bb.YMin,-bb.ZMin))
+    mesh=MeshPart.meshFromShape(Shape=p,LinearDeflection=.15,AngularDeflection=.25,Relative=False)
+    assert mesh.isSolid();mesh.write(str(dst/'STL'/(side+'Sole.stl')))
+    # Box union approximates the relief profile. Rounded hole corners
+    # remain conservative AABB proxies as before.
+    b=[]
+    for j,(x0,x1,y0,y1,z0,z1) in enumerate([(20,68,-37.5,12.5,0,3),(20,46.5,12.5,17.5,0,3),(46.5,68,12.5,17.5,1.2,3),(20,68,17.5,34,0,3),(20,68,-42,-37.5,1.5,3)]):
+        bbb=local(mb(x0,x1,y0,y1,z0,z1)).BoundBox
+        b.append(dict(name=side+'Sole' if j==0 else side+'SoleRelief'+str(j),pos=[(bbb.XMin+bbb.XMax)*.0005,(bbb.YMin+bbb.YMax)*.0005,(bbb.ZMin+bbb.ZMax)*.0005],size=[bbb.XLength*.0005,bbb.YLength*.0005,bbb.ZLength*.0005]))
+    out['soles'][side]=b
+    print(side,'removed grams',m*1000,'valid',new.isValid(),flush=True)
+doc.recompute();doc.saveAs(str(dst/'Robot8DOF_RS306_V4_skid_relief.FCStd'))
+Import.export([o for o in doc.Objects if o.TypeId=='Part::Feature' and getattr(o,'MechanicalRole','') not in ('cable','display')],str(dst/'Robot8DOF_RS306_V4_skid_relief.step'))
+(dst/'relief_report.json').write_text(json.dumps(out,indent=2));A.closeDocument(doc.Name)

@@ -1,0 +1,151 @@
+{
+  "design": "compact",
+  "assembly": "Robot8DOF_RS306_V4_compact.FCStd",
+  "mass_total_kg": 0.42151593349923405,
+  "torso": {
+    "mass_kg": 0.17677389349923409,
+    "com_m": [
+      0.0018867315634687764,
+      -0.0005487235591177745,
+      0.03166549813150975
+    ],
+    "inertia_kg_m2": [
+      0.00021140705714823137,
+      8.452698972265647e-05,
+      0.0002111603740915664,
+      -3.7701296165663477e-07,
+      -4.975494781500018e-06,
+      7.017466812433671e-07
+    ]
+  },
+  "torso_assets": [
+    {
+      "file": "meshes/torso_0.stl",
+      "rgba": [
+        0.15,
+        0.16,
+        0.19,
+        1.0
+      ]
+    },
+    {
+      "file": "meshes/torso_1.stl",
+      "rgba": [
+        0.62,
+        0.65,
+        0.7,
+        1.0
+      ]
+    },
+    {
+      "file": "meshes/torso_2.stl",
+      "rgba": [
+        0.2,
+        0.2,
+        0.2,
+        1.0
+      ]
+    },
+    {
+      "file": "meshes/torso_3.stl",
+      "rgba": [
+        0.53,
+        0.66,
+        0.77,
+        1.0
+      ]
+    },
+    {
+      "file": "meshes/torso_4.stl",
+      "rgba": [
+        0.25,
+        0.35,
+        0.6,
+        1.0
+      ]
+    },
+    {
+      "file": "meshes/torso_5.stl",
+      "rgba": [
+        0.1,
+        0.1,
+        0.1,
+        1.0
+      ]
+    },
+    {
+      "file": "meshes/torso_6.stl",
+      "rgba": [
+        0.18,
+        0.39,
+        0.3,
+        1.0
+      ]
+    }
+  ],
+  "added_box_proxies": [
+    {
+      "name": "ESP32Carrier",
+      "pos_m": [
+        0.0335,
+        -3.552713678800501e-18,
+        0.034450000000000015
+      ],
+      "size_m": [
+        0.027000000000000014,
+        0.092,
+        0.004300000000000011
+      ]
+    },
+    {
+      "name": "ESP32S3Envelope",
+      "pos_m": [
+        0.0325,
+        -1.7763568394002505e-18,
+        0.0406
+      ],
+      "size_m": [
+        0.025000000000000012,
+        0.051000000000000004,
+        0.008
+      ]
+    }
+  ],
+  "capsule_proxies": [],
+  "skid_mount_proxies": [],
+  "neutral_new_intersections": [],
+  "stl_checks": {
+    "ESP32Carrier": [
+      true,
+      524
+    ]
+  },
+  "dimensions_mm": [
+    138.0,
+    85.0,
+    246.1
+  ],
+  "esp32_assumption": "51 x 25 x 8 mm, 11 g; replace with measured board; connector/wire clearance and mounting not verified",
+  "mass_rows_g": {
+    "L1Body": 19.9,
+    "L1Screws": 0.35,
+    "L1FreeAxle": 0.35,
+    "L1CablePreview": 1.4,
+    "R1Body": 19.9,
+    "R1Screws": 0.35,
+    "R1FreeAxle": 0.35,
+    "R1CablePreview": 1.4,
+    "Pelvis": 32.80908,
+    "Battery": 65.0,
+    "BatteryStrap0": 0.43953,
+    "BatteryStrap1": 0.43953,
+    "IMUMount": 0.70252,
+    "IMUEnvelope": 2.0,
+    "ServoPowerMount": 0.84493,
+    "ServoPowerEnvelope": 8.0,
+    "LogicPowerMount": 0.84493,
+    "LogicPowerEnvelope": 6.0,
+    "ESP32Carrier": 4.693373499234074,
+    "ESP32S3Envelope": 11.0
+  }
+}

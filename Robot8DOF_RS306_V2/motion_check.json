@@ -1,0 +1,194 @@
+{
+  "status": "Discrete CAD collision sweep, isolated joints around neutral. No continuous sweep, load, cable, ground, multijoint gait, stability or actual servo sweep validation.",
+  "roles_checked": [
+    "body",
+    "electronics",
+    "horn",
+    "pad",
+    "structure"
+  ],
+  "joint_order": [
+    "Hip roll",
+    "Hip pitch",
+    "Knee pitch",
+    "Ankle pitch"
+  ],
+  "result": {
+    "L": {
+      "1": {
+        "tested_samples_deg": [
+          -35,
+          35,
+          5
+        ],
+        "contiguous_clear_sample_range_deg": [
+          -10,
+          35
+        ],
+        "first_clash_negative": {
+          "angle": -15,
+          "pairs": [
+            {
+              "a": "L4FreeHorn",
+              "b": "R4FreeHorn",
+              "volume_mm3": 2.017
+            },
+            {
+              "a": "L4FreeHorn",
+              "b": "RFoot",
+              "volume_mm3": 142.993
+            },
+            {
+              "a": "LFoot",
+              "b": "R4Body",
+              "volume_mm3": 108.674
+            },
+            {
+              "a": "LFoot",
+              "b": "R4FreeHorn",
+              "volume_mm3": 234.125
+            },
+            {
+              "a": "LFoot",
+              "b": "RFoot",
+              "volume_mm3": 261.086
+            },
+            {
+              "a": "LSole",
+              "b": "RFoot",
+              "volume_mm3": 178.896
+            }
+          ]
+        },
+        "first_clash_positive": null
+      },
+      "2": {
+        "tested_samples_deg": [
+          -45,
+          45,
+          5
+        ],
+        "contiguous_clear_sample_range_deg": [
+          -45,
+          45
+        ],
+        "first_clash_negative": null,
+        "first_clash_positive": null
+      },
+      "3": {
+        "tested_samples_deg": [
+          -65,
+          65,
+          5
+        ],
+        "contiguous_clear_sample_range_deg": [
+          -65,
+          65
+        ],
+        "first_clash_negative": null,
+        "first_clash_positive": null
+      },
+      "4": {
+        "tested_samples_deg": [
+          -45,
+          45,
+          5
+        ],
+        "contiguous_clear_sample_range_deg": [
+          -45,
+          45
+        ],
+        "first_clash_negative": null,
+        "first_clash_positive": null
+      }
+    },
+    "R": {
+      "1": {
+        "tested_samples_deg": [
+          -35,
+          35,
+          5
+        ],
+        "contiguous_clear_sample_range_deg": [
+          -35,
+          10
+        ],
+        "first_clash_negative": null,
+        "first_clash_positive": {
+          "angle": 15,
+          "pairs": [
+            {
+              "a": "R4FreeHorn",
+              "b": "L4FreeHorn",
+              "volume_mm3": 2.017
+            },
+            {
+              "a": "R4FreeHorn",
+              "b": "LFoot",
+              "volume_mm3": 142.993
+            },
+            {
+              "a": "RFoot",
+              "b": "L4Body",
+              "volume_mm3": 108.674
+            },
+            {
+              "a": "RFoot",
+              "b": "L4FreeHorn",
+              "volume_mm3": 234.125
+            },
+            {
+              "a": "RFoot",
+              "b": "LFoot",
+              "volume_mm3": 261.086
+            },
+            {
+              "a": "RSole",
+              "b": "LFoot",
+              "volume_mm3": 178.896
+            }
+          ]
+        }
+      },
+      "2": {
+        "tested_samples_deg": [
+          -45,
+          45,
+          5
+        ],
+        "contiguous_clear_sample_range_deg": [
+          -45,
+          45
+        ],
+        "first_clash_negative": null,
+        "first_clash_positive": null
+      },
+      "3": {
+        "tested_samples_deg": [
+          -65,
+          65,
+          5
+        ],
+        "contiguous_clear_sample_range_deg": [
+          -65,
+          65
+        ],
+        "first_clash_negative": null,
+        "first_clash_positive": null
+      },
+      "4": {
+        "tested_samples_deg": [
+          -45,
+          45,
+          5
+        ],
+        "contiguous_clear_sample_range_deg": [
+          -45,
+          45
+        ],
+        "first_clash_negative": null,
+        "first_clash_positive": null
+      }
+    }
+  }
+}

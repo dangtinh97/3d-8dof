@@ -1,0 +1,30 @@
+"""Run in the desktop FreeCAD GUI to restore the V2 saved camera and colours."""
+import FreeCAD as App
+import FreeCADGui as Gui
+from pathlib import Path
+
+d=App.ActiveDocument
+if d is None or not any(o.Name=='L1Body' for o in d.Objects):
+    raise RuntimeError("Open a Robot8DOF_RS306_V3 assembly first.")
+colors={'guard':(.91,.49,.16),'body':(.12,.13,.15),'structure':(.52,.66,.76),'hardware':(.65,.67,.70),
+        'shaft':(.65,.67,.70),'axle':(.12,.13,.15),'cable':(.07,.09,.11),
+        'electronics':(.08,.39,.24),'pad':(.07,.09,.11),'strap':(.07,.09,.11),
+        'display':(.1,.7,.8),'horn':(.18,.46,.74)}
+for o in d.Objects:
+    if o.TypeId in ('App::DocumentObjectGroup','App::Part'):
+        o.ViewObject.Visibility=True
+    elif o.TypeId=='Part::Feature':
+        rgb=colors.get(getattr(o,'MechanicalRole',''),(.52,.66,.76))
+        if 'FreeHorn' in o.Name:rgb=(.25,.65,.46)
+        if o.Name=='Battery':rgb=(.25,.35,.60)
+        if o.Name in ('DisplayBack','DisplayBezel','HeadStand'):rgb=(.13,.19,.25)
+        if o.Name=='TouchGlass':rgb=(.07,.1,.15)
+        o.ViewObject.ShapeColor=rgb
+        o.ViewObject.DisplayMode='Shaded'
+        o.ViewObject.Visibility=True
+    elif o.TypeId in ('App::Origin','App::Plane','App::Line','App::Point'):
+        o.ViewObject.Visibility=False
+v=Gui.activeDocument().activeView()
+v.viewAxonometric();v.fitAll()
+d.recompute()
+d.save()

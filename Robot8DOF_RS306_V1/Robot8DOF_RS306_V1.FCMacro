@@ -1,0 +1,428 @@
+"""RS306MD biped, 8 DOF. Neutral mechanical prototype; no physical fit claimed.
+Run from FreeCAD. Uses prior RS306MD RevB & H1 exact horn components.
+"""
+import os, math, json, runpy, traceback
+from pathlib import Path
+import FreeCAD as App
+import Part, Import, MeshPart
+try:
+    import FreeCADGui as Gui
+except ImportError:
+    Gui=None
+V=App.Vector
+X,Y,Z=V(1,0,0),V(0,1,0),V(0,0,1)
+HERE=Path(__file__).resolve().parent
+ROOT=HERE.parent
+COMP=ROOT/'components'/'RS306MD'
+H=runpy.run_path(str(COMP/'horn_print'/'RS306MD_HornFit.FCMacro'),run_name='horn_geometry')
+OUT=HERE/'STL'; OUT.mkdir(exist_ok=True)
+# H1 prototype, adjustable by rebuilding. Must select real-fit coupons first.
+DRIVE_EXTRA=float(os.getenv('RS306_HORN_DRIVE_EXTRA','.2'))
+FREE_BORE=float(os.getenv('RS306_HORN_FREE_BORE','6.0'))
+FLANGE=float(os.getenv('RS306_ROBOT_FLANGE','2.5'))
+assert FLANGE in (1.5,2.5)
+D_FACE=11+.3+2+FLANGE
+F_FACE=11+2+FLANGE
+FORK_WALL=3.
+LEG_X=37.
+LEVELS=(190.,136.,89.,26.)
+CASE_X=25.; CASE_Y=19.6; CASE_FAR=-27.
+CLEAR=.35
+PITCH=4.4
+FRAME=(.52,.66,.76); HEAD=(.13,.19,.25); CASE=(.12,.13,.15)
+DRIVE=(.18,.46,.74); IDLER=(.25,.65,.46); METAL=(.65,.67,.70)
+RUBBER=(.07,.09,.11); PCB=(.08,.39,.24); ORANGE=(.91,.53,.20); BLUE=(.18,.27,.43)
+ITEMS=[]; PRINT=[]; JOINTS={}; export_report=[]
+def box(x,y,z,w,d,h):
+    return Part.makeBox(w,d,h,V(x,y,z))
+def cyl(d,h,p,axis=Z):
+    return Part.makeCylinder(d/2,h,p if isinstance(p,V) else V(*p),axis)
+def rounded(x,y,z,w,d,h,r,axis=Z):
+    s=box(x,y,z,w,d,h)
+    ed=[e for e in s.Edges if (e.Vertexes[-1].Point-e.Vertexes[0].Point).cross(axis).Length<1e-5]
+    return s.makeFillet(r,ed) if r>0 else s
+def unite(shapes,label):
+    a=shapes[0].fuse(shapes[1:]).removeSplitter() if len(shapes)>1 else shapes[0]
+    assert a.isValid() and len(a.Solids)==1,(label,len(a.Solids))
+    return a
+def transform(s,R,p):
+    t=s.copy(); t.Placement=App.Placement(p,R).multiply(t.Placement);return t
+def grp(parent,name,label):
+    g=doc.addObject('App::DocumentObjectGroup',name);g.Label=label
+    if parent:parent.addObject(g)
+    return g
+def obj(g,name,label,s,c,link,role,printable=False,meta=None):
+    assert s.isValid() and s.Solids,(name,'bad shape')
+    o=doc.addObject('Part::Feature',name); o.Label=label; o.Shape=s; g.addObject(o)
+    if o.ViewObject:o.ViewObject.ShapeColor=c;o.ViewObject.DisplayMode='Shaded'
+    for k,v in {'MotionLink':link,'MechanicalRole':role,**(meta or {})}.items():
+        k=k.replace(' ','_');o.addProperty('App::PropertyString',k,'Design reference');setattr(o,k,str(v))
+    item={'obj':o,'id':name,'shape':s,'color':c,'link':link,'role':role}
+    ITEMS.append(item)
+    if printable:
+        assert len(s.Solids)==1,(name,len(s.Solids))
+        PRINT.append(item)
+    return o
+def rotation(axis,near):
+    return App.Rotation(axis,near.cross(axis),near,'ZXY')
+def local_joint(side,i,p,axis,near):
+    R=rotation(axis,near)
+    return {'side':side,'i':i,'p':p,'axis':axis,'near':near,'R':R}
+def move_s(s,j):
+    return transform(s,j['R'],j['p'])
+def pose_comp(s,j):
+    return move_s(s,j)
+def make_slot(w,length,z,y,xmin,xmax):
+    # elongated along case long dimension; +1/-1 mm candidate window
+    r=w/2; c=(length-w)/2
+    a=cyl(w,xmax-xmin,V(xmin,y,z-c),X)
+    b=cyl(w,xmax-xmin,V(xmin,y,z+c),X)
+    return unite([a,b,box(xmin,y-r,z-c,xmax-xmin,w,2*c)],'case screw slot')
+
+def case_socket_local():
+    # Tail cup: 0.35 mm radial clearance, long holes and four spacer bosses.
+    # Bolted to genuine case screw locations only after measuring real screws.
+    ix=CASE_X/2+CLEAR; iy=CASE_Y/2+CLEAR; wall=2.8
+    ox=ix+wall; oy=iy+wall; base=CASE_FAR-3; top=CASE_FAR+9
+    s=box(-ox,-oy,base,2*ox,2*oy,top-base)
+    s=s.cut(box(-ix,-iy,CASE_FAR-.3,2*ix,2*iy,top-CASE_FAR+.6))
+    # Four bosses bridge 25 mm maximum cover envelope to 22 mm core screw face.
+    for sy in (-1,1):
+        cy=sy*(CASE_Y/2-2.1); cz=CASE_FAR+2.1
+        s=s.fuse(cyl(3.9,ix-11.15,V(11.15,cy,cz),X))
+        s=s.fuse(cyl(3.9,ix-11.15,V(-11.15,cy,cz),-X))
+        s=s.cut(make_slot(2.15,3.35,cz,cy,-ox-.1,ox+.1))
+    return unite([s],'tail cradle')
+
+def servo_geo():
+    ref=App.openDocument(str(COMP/'RS306MD_Reference_RevB.FCStd'))
+    body=Part.makeCompound([ref.getObject(n).Shape.copy() for n in ['MotorCase','OutputCover','RearCover','FrontRaised','RearRaised']])
+    screws=Part.makeCompound([o.Shape.copy() for o in ref.Objects if o.Name.startswith(('CoverScrewF','CoverScrewR'))])
+    App.closeDocument(ref.Name)
+    rr=App.Rotation(Y,90)
+    driven=transform(H['driven'](DRIVE_EXTRA,FLANGE),rr,V(11.3,0,0))
+    free=transform(H['free'](FREE_BORE,FLANGE),rr,V(-F_FACE,0,0))
+    male=H['serration_wire'](male=True)
+    shaft=Part.Face(male).extrude(V(0,0,4.0)).cut(cyl(2,4.02,(0,0,-.01)))
+    shaft=transform(shaft,rr,V(11,0,0))
+    # Free axle exact Ø5.8 family reference; 3.5 mm projection, open channel.
+    axle=cyl(5.8,3.5,V(-14.5,0,0),X).cut(cyl(2.4,3.52,V(-14.51,0,0),X))
+    # BS0532 screw illustrative; no thread model / torque specification.
+    screw=cyl(2,8,V(8,0,0),X).fuse(cyl(3.8,1.3,V(16,0,0),X)).removeSplitter()
+    return body,screws,shaft,axle,driven,free,screw
+def servo(j,g,bodylink,movinglink):
+    b,sc,shaft,axle,dr,fr,ret=GEOS
+    stem=j['side']+str(j['i']+1)
+    gg=grp(g,stem+'Joint',['Hip pitch','Hip roll','Knee pitch','Ankle roll'][j['i']])
+    obj(gg,stem+'Body','RS306MD Rev B • case envelope',pose_comp(b,j),CASE,bodylink,'body',
+        meta={'Reference':'35.8 × 19.6 × 25 mm; physical fit unverified'})
+    obj(gg,stem+'Screws','Case screws • display',pose_comp(sc,j),METAL,bodylink,'hardware')
+    obj(gg,stem+'FreeAxle','Free axle • 5.8 mm reference',pose_comp(axle,j),CASE,bodylink,'axle')
+    obj(gg,stem+'Shaft','Candidate 25T shaft (reference only)',pose_comp(shaft,j),METAL,movinglink,'shaft')
+    obj(gg,stem+'DrivenHorn','H1 driven horn • 25T candidate',pose_comp(dr,j),DRIVE,movinglink,'horn',
+        meta={'Diameter compensation':DRIVE_EXTRA,'Flange thickness':FLANGE})
+    # Align open free horn cable slot with world +Z. Four diagonal mount holes unchanged.
+    f=pose_comp(fr,j)
+    source=j['R'].multVec(Y)
+    ang=math.degrees(math.atan2(j['axis'].dot(source.cross(Z)),source.dot(Z)))
+    f.rotate(j['p'],j['axis'],ang)
+    obj(gg,stem+'FreeHorn','H1 free horn • cable slot',f,IDLER,movinglink,'horn',
+        meta={'Bore':FREE_BORE,'Flange thickness':FLANGE})
+    obj(gg,stem+'Retainer','BS0532 M2×8 reference',pose_comp(ret,j),METAL,movinglink,'hardware')
+    # Short visible harness exit, not complete moving harness. Starts outside free axle.
+    p=j['p']-j['axis']*(F_FACE+FORK_WALL)
+    cable=cyl(1.65,5,p,-j['axis']).fuse(Part.makeSphere(.825,p-j['axis']*5)).fuse(cyl(1.65,7,p-j['axis']*5,Z)).removeSplitter()
+    obj(gg,stem+'CablePreview','Cable exit / service loop start',cable,RUBBER,bodylink,'cable')
+
+def cheek(j,sg,target,foot=False):
+    a=j['axis']; u=Z.cross(a); p=j['p']; d=D_FACE if sg>0 else F_FACE
+    base=p+a*(sg*d); n=a*sg
+    # capsule head with arm from shaft to lower bridge. Outer face on horn; 3 mm walls.
+    t=(target-p).dot(u); bottom=target.z
+    width=9.6
+    arm_pts=[base+u*(-width),base+u*width,base+u*(t+width)+Z*(bottom-p.z),
+             base+u*(t-width)+Z*(bottom-p.z)]
+    arm=Part.Face(Part.makePolygon(arm_pts+[arm_pts[0]])).extrude(n*FORK_WALL)
+    s=unite([cyl(22.4,FORK_WALL,base,n),arm],'cheek')
+    o=base-n*.1
+    s=s.cut(cyl(8.6 if sg>0 else 7.0,FORK_WALL+.2,o,n))
+    for uu in (-PITCH,PITCH):
+        for vv in (-PITCH,PITCH):
+            s=s.cut(cyl(2.2,FORK_WALL+.2,o+u*uu+Z*vv,n))
+    if sg<0:
+        # Radial escape for wiring; open toward +Z, no trapped cable connector.
+        a0=o-u*1.7
+        pts=[a0,a0+u*3.4,a0+u*3.4+Z*13,a0+Z*13]
+        s=s.cut(Part.Face(Part.makePolygon(pts+[pts[0]])).extrude(n*(FORK_WALL+.2)))
+    return s.removeSplitter()
+
+def link_fork(j,child):
+    cradle=move_s(SOCKET,child)
+    # The case socket is vertical (tail +Z); bridge meets its end cap.
+    bb=cradle.BoundBox
+    top=bb.ZMax
+    bridge_bottom=top-.9; bridge_top=top+2.3
+    target=V(child['p'].x,child['p'].y,bridge_bottom-.8)
+    plates=[cheek(j,-1,target),cheek(j,1,target)]
+    # Span entire fork/child socket width; maintain material across both cheeks.
+    p0=plates[0].BoundBox;p1=plates[1].BoundBox
+    a=j['axis']; u=Z.cross(a)
+    # bridge fitted only to arm bottoms, rather than plate bounding boxes at joint.
+    ax0=j['p']-a*(F_FACE+FORK_WALL-.1);ax1=j['p']+a*(D_FACE+FORK_WALL-.1)
+    ps=[ax0+u*((target-j['p']).dot(u)+k*10.8) for k in (-1,1)]+[ax1+u*((target-j['p']).dot(u)+k*10.8) for k in (-1,1)]
+    xmin=min(v.x for v in ps);xmax=max(v.x for v in ps)
+    ymin=min(v.y for v in ps);ymax=max(v.y for v in ps)
+    bridge=box(xmin,ymin,bridge_bottom,xmax-xmin,ymax-ymin,bridge_top-bridge_bottom)
+    return unite(plates+[bridge,cradle],'link fork + case cradle')
+
+def foot(j):
+    p=j['p']; z0=2.; foot_top=6.
+    # Asymmetric sole: 18 mm inward, 32 outward; maintains outer stance.
+    sign=1 if p.x>0 else -1
+    cx=p.x+sign*7
+    s=rounded(cx-25,p.y-45,z0,50,78,4,7)
+    # Four pad screw bores and front/rear ventilation slots away from fork.
+    for dx in (-19,19):
+        for yy in (-33,24):
+            s=s.cut(cyl(3.2,4.2,V(cx+dx,p.y+yy,z0-.1)))
+    for dx in (-15,9):
+        for yy in (-28,19):
+            s=s.cut(rounded(cx+dx,p.y+yy,z0-.1,6,9,4.2,1.5))
+    target=V(p.x,p.y,foot_top-1.3)
+    return unite([s,cheek(j,-1,target,True),cheek(j,1,target,True)],'foot fork')
+
+def leg(side,g):
+    sign=1 if side=='L' else -1
+    p=[V(sign*LEG_X,0,LEVELS[0]),V(sign*LEG_X,-3,LEVELS[1]),
+       V(sign*LEG_X,-8,LEVELS[2]),V(sign*LEG_X,0,LEVELS[3])]
+    joints=[local_joint(side,0,p[0],X*sign,-Y),local_joint(side,1,p[1],-Y,-Z),
+            local_joint(side,2,p[2],X*sign,-Z),local_joint(side,3,p[3],-Y,-Z)]
+    JOINTS[side]=joints
+    for i,j in enumerate(joints):
+        parent='Torso' if i==0 else side+str(i)
+        child=side+str(i+1)
+        servo(j,g,parent,child)
+        if i<3:
+            shape=link_fork(j,joints[i+1])
+            obj(g,side+'Link'+str(i+1),['Hip fork + roll carrier','Thigh + knee carrier','Shin + ankle carrier'][i],
+                shape,FRAME,child,'structure',True,{'HornSpan':D_FACE+F_FACE,'Wall':FORK_WALL,'CaseMount':'Tail socket, slotted case screw positions; fit test required.'})
+        else:
+            obj(g,side+'Foot','Foot fork + asymmetrical sole, 50 × 78',foot(j),FRAME,child,'structure',True)
+            for n,yy in enumerate((-35,22)):
+                pad=rounded(p[3].x+sign*7-20,p[3].y+yy,0,40,10,2,2)
+                obj(g,side+'Pad'+str(n),'Rubber pad reference',pad,RUBBER,child,'pad')
+def torso(g):
+    # 2S battery and all ancillary electronics remain independent removable modules.
+    deck=rounded(-67,-30,202.6,134,69,3.2,7)
+    # Cable reliefs near inner hip sides; keep sockets' load paths intact.
+    for x in (-20,20):
+        deck=deck.cut(rounded(x-3,20,202.5,6,10,3.5,1.5))
+    for x in (-63.5,63.5):
+        for yy in (-23,29):
+            deck=deck.cut(cyl(3.2,3.5,(x,yy,202.5)))
+    # IMU platform attachment / module strap pass-through in the deck.
+    for x in (-10,10):
+        for yy in (20,34):
+            deck=deck.cut(cyl(1.7,3.5,(x,yy,202.5)))
+    for xx in (-49,49):
+        for yy in (4,28):
+            deck=deck.cut(box(xx-8,yy,202.5,16,2.6,3.5))
+    # Battery tray under two straps; open at ends.
+    tray=box(-38,-28,205.6,76,42,1.5)
+    for y in (-28,12.):
+        tray=tray.fuse(box(-38,y,206.6,76,2,4))
+    for x in (-25,20):
+        for yy in (-27.6,12.2):
+            tray=tray.cut(box(x,yy,205.5,5.5,1.5,5.5))
+    # Separate bolt-on head support mounting holes on deck + battery tray screwed by
+    # integrated shape; prototype print retains simple service openings.
+    sockets=[move_s(SOCKET,JOINTS[s][0]) for s in 'LR']
+    base=unite([deck,tray]+sockets,'pelvis deck + hip sockets')
+    # Add 2 pairs of small strap holes through deck (outside case clamp).
+    for x in (-24,24):
+        for yy in (-25,10):
+            base=base.cut(box(x-2.8,yy-1.2,202.5,5.6,2.4,4.8))
+    obj(g,'Pelvis','Pelvis + hip mounts + 2S tray',base,FRAME,'Torso','structure',True)
+    battery=rounded(-35,-25.5,207.1,70,37,21,7,X)
+    obj(g,'Battery','2S battery envelope • 70 × 37 × 21 mm',battery,BLUE,'Torso','electronics',
+        meta={'Status':'Placeholder, actual pack size/weight required; not a recommended cell current rating.'})
+    # Generic tie straps: under/around battery envelope, not printable.
+    for i,x in enumerate((-23,18)):
+        ring=rounded(x,-26.3,206.8,5,38.6,22.6,6,X).cut(rounded(x-.1,-25.6,207,5.2,37.2,21.2,6,X))
+        obj(g,'BatteryStrap'+str(i),'Battery strap envelope',ring,RUBBER,'Torso','strap')
+    # Universal removable accessories plate at rear-center, no yet selected IMU.
+    # Three bays: rigid IMU center and two power/bus electronic envelopes.
+    imu_plate=box(-14,17,205.8,28,20,2)
+    for x in (-10,10):
+        for yy in (20,34):
+            imu_plate=imu_plate.cut(cyl(2.5,2.2,(x,yy,205.7)))
+    obj(g,'IMUMount','Universal IMU plate • 28 × 20',imu_plate,FRAME,'Torso','structure',True,
+        meta={'Status':'Board not chosen; drill/adapter after selection.'})
+    obj(g,'IMUEnvelope','IMU provisional • 20 × 15 × 5',box(-10,19.5,208,20,15,5),PCB,'Torso','electronics')
+    for s,x in [('Servo',-49),('Logic',49)]:
+        # Each bay holds a strap removable module, no assumed mounting pattern.
+        plate=box(x-11,1,205.8,22,32,2)
+        for yy in (4,28):
+            plate=plate.cut(box(x-8,yy,205.7,16,2.6,2.2))
+        obj(g,s+'PowerMount','Universal strap plate 22 × 32',plate,FRAME,'Torso','structure',True)
+        obj(g,s+'PowerEnvelope',s+' power / bus module envelope',box(x-10,7,208,20,23,9),ORANGE,'Torso','electronics',
+            meta={'Status':'Envelope only; select regulators and current rating before final fit.'})
+    # Head stand separate from deck, screwed to its four corner holes (two posts via front/rear feet).
+    # Supports at x ±54 leave the battery removable and hold the head lower than a tall stack.
+    parts=[]
+    for x in (-63.5,63.5):
+        for yy in (-23,29):
+            pad=box(x-3.5,yy-5,205.8,7,10,2.5).cut(cyl(3.2,2.7,(x,yy,205.7)))
+            parts.append(pad)
+        # Rear brace sits outside power boards; vertical beam joins both feet.
+        rail=box(x-3.3,-23,207.5,6.6,58,2.5)
+        post=box(x-3,-23,209,6,10,21.8)
+        parts.extend([rail,post])
+    # Crossbar reaches front sides of head housing, retaining battery service access to rear.
+    cross=box(-66.5,-23,228.4,133,12,2.6)
+    for xx in (-38,38):
+        cross=cross.cut(cyl(2.3,2.8,(xx,-18.5,228.3)))
+    stand=unite(parts+[cross],'head stand')
+    obj(g,'HeadStand','Removable screen stand',stand,FRAME,'Torso','structure',True)
+def head(g):
+    # Official ES3C28P drawing: PCB 86 × 50, holes 78 × 42 Ø3.2,
+    # total stack 10.6 (front to rear max). Actual connector projections unverified.
+    center_z=259.; pcb_front=-19.; pcb_rear=pcb_front+1.6
+    glass_front=pcb_rear-5.9
+    case_front=glass_front-1.4
+    case_back=pcb_rear+4.7+2.7
+    # open back frame and front window with relief for complete glass stack.
+    outer=rounded(-46,case_front,center_z-28,92,case_back-case_front,56,6,Y)
+    pocket=rounded(-43.5,case_front+1.2,center_z-25.5,87,case_back-case_front+1,51,2,Y)
+    window=rounded(-29.4,case_front-.1,center_z-22.2,58.8,2.0,44.4,2,Y)
+    bezel=outer.cut(pocket).cut(window)
+    # USB access on side at left PCB edge. Broad relief pending connector verification.
+    bezel=bezel.cut(box(-46.1,pcb_front-1,center_z-9,5,10,18))
+    # Four screw posts from bezel's rear of front lip to PCB front, on board guide holes.
+    # Their outer caps fit on side PCB margin. No support under LCD area.
+    for x in (-39,39):
+        for z in (center_z-21,center_z+21):
+            post=cyl(5.8,pcb_front-(case_front+1.0),V(x,case_front+1.0,z),Y).cut(
+                cyl(2.4,pcb_front-(case_front+.8),V(x,case_front+.9,z),Y))
+            bezel=bezel.fuse(post)
+    # Posts are inside open pocket. Connect each to lip and verify.
+    # Bottom pilot bores align with the stand crossbar, without entering PCB.
+    for xx in (-38,38):
+        bezel=bezel.cut(cyl(1.7,2.25,(xx,-18.5,center_z-28-.05)))
+    # Four short cover bosses; overlap side wall, no PCB component collision.
+    for xx in (-43.8,43.8):
+        for zz in (center_z-23.4,center_z+23.4):
+            post=cyl(4.8,2.6,(xx,case_back-2.6,zz),Y).cut(cyl(1.7,2.8,(xx,case_back-2.7,zz),Y))
+            bezel=bezel.fuse(post)
+    bezel=bezel.removeSplitter()
+    assert len(bezel.Solids)==1 and bezel.isValid(),('bezel',len(bezel.Solids))
+    obj(g,'DisplayBezel','ES3C28P bezel with USB relief',bezel,HEAD,'Torso','structure',True,
+        meta={'Board drawing':'https://www.lcdwiki.com/res/ES3C28P/ES3C28P_ES2N28P_Specification_V1.0.pdf#page=13'})
+    pcb=rounded(-43,pcb_front,center_z-25,86,1.6,50,3.5,Y)
+    for x in (-39,39):
+        for z in (center_z-21,center_z+21):
+            pcb=pcb.cut(cyl(3.2,1.8,(x,pcb_front-.1,z),Y))
+    obj(g,'ES3C28P','PCB outline • 86 × 50 × 1.6',pcb,PCB,'Torso','electronics')
+    # Full-screen physical glass; active area drawn separately as color face.
+    glass=rounded(-34.6,glass_front,center_z-25,69.2,pcb_front-glass_front,50,1.5,Y)
+    obj(g,'TouchGlass','Touch stack 69.2 × 50',glass,(.075,.12,.18),'Torso','electronics')
+    active=box(-28.8,glass_front-.04,center_z-21.6,57.6,.04,43.2)
+    obj(g,'LCDActive','Active area 57.6 × 43.2',active,(.025,.055,.085),'Torso','display')
+    # Rear components are conservative volume envelopes, leaving four mount holes.
+    comp=box(-30,pcb_rear,center_z-18,60,4.7,36)
+    obj(g,'PCBRearClearance','Rear SMD envelope 4.7 mm',comp,CASE,'Torso','electronics')
+    # Removable back cover: perforated, with bottom cable notch.
+    rear=rounded(-45,case_back,center_z-27,90,2,54,5,Y)
+    for x in range(-30,31,10):
+        for z in (center_z-10,center_z,center_z+10):
+            rear=rear.cut(cyl(3.5,2.2,V(x,case_back-.1,z),Y))
+    rear=rear.cut(box(-7,case_back-.1,center_z-27.1,14,2.2,8))
+    for xx in (-43.8,43.8):
+        for zz in (center_z-23.4,center_z+23.4):
+            rear=rear.cut(cyl(2.2,2.2,(xx,case_back-.1,zz),Y))
+    obj(g,'DisplayBack','Screen rear cover • vented, cable relief',rear,HEAD,'Torso','structure',True,
+        meta={'Fasteners':'4 × 2.2 mm clearance, 1.7 mm pilot in bezel; confirm screws after PCB fit.'})
+    # Simple expression as screen graphic only.
+    for i,x in enumerate((-13,13)):
+        eye=cyl(10.5,.08,(x,glass_front-.13,center_z+3),Y)
+        obj(g,'ScreenEye'+str(i),'Screen graphic',eye,(.25,.83,.91),'Torso','display')
+    # Link metadata; bear on stand but fasteners to be drilled after head fit.
+    return bezel
+def mesh_export(item):
+    s=item['shape'].copy(); bb=s.BoundBox
+    # Normalize exported STL to its own bounding box. Print orientation is not
+    # prescribed for complete curved forks; user must choose supports.
+    s.translate(V(-bb.XMin,-bb.YMin,-bb.ZMin))
+    m=MeshPart.meshFromShape(Shape=s,LinearDeflection=.07,AngularDeflection=.18,Relative=False)
+    assert m.isSolid(),item['id']
+    file=item['id']+'.stl';m.write(str(OUT/file))
+    return {'name':file,'volume_mm3':round(s.Volume,2),'facets':m.CountFacets}
+def build():
+    global doc,GEOS,SOCKET
+    GEOS=servo_geo(); SOCKET=case_socket_local()
+    doc=App.newDocument('Robot8DOF_RS306_V1')
+    doc.Label='RS306MD · 8 DOF prototype / H1 reinforced'
+    tg=grp(None,'Torso','Torso • 2S / IMU / power')
+    hg=grp(None,'Head','ES3C28P display')
+    for side in 'LR':leg(side,grp(None,side+'Leg',('Left' if side=='L' else 'Right')+' • 4 joints'))
+    torso(tg);head(hg)
+    doc.recompute()
+    for i in PRINT:export_report.append(mesh_export(i))
+    tests=HERE/'FitTests';tests.mkdir(exist_ok=True)
+    fitparts=[('CaseTailSocket',SOCKET)]
+    for sg,tag in ((1,'DrivenCheek'),(-1,'FreeCheek')):
+        t=cyl(22.4,FORK_WALL,V(),Z).cut(cyl(8.6 if sg>0 else 7.0,FORK_WALL+.2,(0,0,-.1)))
+        for xx in (-PITCH,PITCH):
+            for yy in (-PITCH,PITCH):
+                t=t.cut(cyl(2.2,FORK_WALL+.2,(xx,yy,-.1)))
+        if sg<0:t=t.cut(box(-1.7,0,-.1,3.4,12,FORK_WALL+.2))
+        fitparts.append((tag,t))
+    for name,shape in fitparts:
+        shape=shape.copy();bb=shape.BoundBox
+        shape.translate(V(-bb.XMin,-bb.YMin,-bb.ZMin))
+        m=MeshPart.meshFromShape(Shape=shape,LinearDeflection=.05,AngularDeflection=.14,Relative=False)
+        assert m.isSolid(),name
+        m.write(str(tests/(name+'.stl')))
+    if Gui and App.GuiUp:
+        try:
+            v=Gui.activeDocument().activeView();v.setCameraOrientation(App.Rotation(Z,-23).multiply(App.Rotation(X,72)).Q);v.fitAll()
+        except Exception: pass
+    doc.saveAs(str(HERE/'Robot8DOF_RS306_V1.FCStd'))
+    Import.export([i['obj'] for i in ITEMS if i['role'] not in ('display','cable')],str(HERE/'Robot8DOF_RS306_V1.step'))
+    # Exact collision check for neutral geometry of structure, hardware envelopes,
+    # body, horns and electronics. Ignore intentional screw/shaft contact, cable
+    # stub and rubber straps. Display board components are checked with structure.
+    report=validate_neutral()
+    report['print']=export_report
+    report['parameters']={'flange_mm':FLANGE,'horn_plane_span_mm':round(D_FACE+F_FACE,2),
+         'drive_diameter_compensation_mm':DRIVE_EXTRA,'free_bore_mm':FREE_BORE,
+         'joint_centers':{s:[{'world_mm':[j['p'].x,j['p'].y,j['p'].z], 'axis':[j['axis'].x,j['axis'].y,j['axis'].z]} for j in JOINTS[s]] for s in 'LR'}}
+    if os.getenv('RS306_ROBOT_MESH_JSON'):
+        path=os.environ['RS306_ROBOT_MESH_JSON']
+        data=[]
+        for i in ITEMS:
+            vs,fs=i['shape'].tessellate(.15)
+            data.append({'name':i['id'],'color':i['color'],'v':[[v.x,v.y,v.z] for v in vs],'f':[list(f) for f in fs]})
+        with open(path,'w') as f:json.dump(data,f)
+    with open(HERE/'validation.json','w') as f:json.dump(report,f,indent=2)
+    print('CAD valid; printed parts',len(PRINT),'neutral clash candidates',len(report['neutral_intersections']))
+    print('Clashes:',report['neutral_intersections'])
+def overlap(a,b):
+    # BRep positive volume test. Face contact is permitted.
+    aa,bb=a.BoundBox,b.BoundBox
+    if min(aa.XMax,bb.XMax)-max(aa.XMin,bb.XMin)<1e-5 or min(aa.YMax,bb.YMax)-max(aa.YMin,bb.YMin)<1e-5 or min(aa.ZMax,bb.ZMax)-max(aa.ZMin,bb.ZMin)<1e-5:return 0.
+    return a.common(b).Volume
+def validate_neutral():
+    roles={'structure','body','horn','electronics'}
+    things=[i for i in ITEMS if i['role'] in roles]
+    pairs=[]
+    for a,i in enumerate(things):
+        for j in things[a+1:]:
+            vv=overlap(i['shape'],j['shape'])
+            if vv>.05:pairs.append({'a':i['id'],'b':j['id'],'volume_mm3':round(vv,3)})
+    bb=Part.makeCompound([i['shape'] for i in ITEMS if i['role'] not in ('cable','display')]).BoundBox
+    return {'status':'CAD prototype; physical fit and load untested','object_count':len(ITEMS),
+        'servo_count':8,'dof':8,'bounding_mm':[round(bb.XLength,2),round(bb.YLength,2),round(bb.ZLength,2)],
+        'neutral_intersections':pairs,'printed_volume_cm3':round(sum(i['shape'].Volume for i in PRINT)/1000,2)}
+if __name__=='__main__':
+    build()

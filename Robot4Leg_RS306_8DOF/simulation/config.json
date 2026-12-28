@@ -1,0 +1,74 @@
+{
+  "joint_order": [
+    "fl_hip",
+    "fl_knee",
+    "fr_hip",
+    "fr_knee",
+    "rl_hip",
+    "rl_knee",
+    "rr_hip",
+    "rr_knee"
+  ],
+  "limits_deg": [
+    [
+      -45,
+      45
+    ],
+    [
+      -70,
+      70
+    ],
+    [
+      -45,
+      45
+    ],
+    [
+      -70,
+      70
+    ],
+    [
+      -45,
+      45
+    ],
+    [
+      -70,
+      70
+    ],
+    [
+      -45,
+      45
+    ],
+    [
+      -70,
+      70
+    ]
+  ],
+  "home_deg": [
+    16,
+    -32,
+    16,
+    -32,
+    -16,
+    32,
+    -16,
+    32
+  ],
+  "outward_deg": [
+    -18,
+    18,
+    -18,
+    18,
+    18,
+    -18,
+    18,
+    -18
+  ],
+  "servo_torque_nm": 0.32,
+  "servo_speed_rad_s": 6,
+  "control_hz": 50,
+  "sim_dt": 0.002,
+  "kp": 2.5,
+  "kd": 0.055,
+  "delay_ticks": 1,
+  "warning": "Provisional motor, mass and contacts; no measured calibration. Do not send actions directly to hardware."
+}

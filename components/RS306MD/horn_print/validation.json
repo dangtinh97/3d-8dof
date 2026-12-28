@@ -1,0 +1,126 @@
+{
+  "status": "CAD/mesh checks pass, physical fit untested",
+  "teeth": 25,
+  "female_over_pin_mm": 5.00844,
+  "reference_over_pin_mm": 5.008,
+  "nominal_male_female_interference_mm3": 0.0,
+  "reference_span_original_mm": 29.3,
+  "reference_span_both_reinforced_mm": 31.3,
+  "stl": [
+    {
+      "name": "DriveFit_D0p00",
+      "facets": 6924,
+      "volume_mm3": 267.8103
+    },
+    {
+      "name": "Driven_Original_D0p00",
+      "facets": 9976,
+      "volume_mm3": 348.7863
+    },
+    {
+      "name": "DriveFit_D0p10",
+      "facets": 7164,
+      "volume_mm3": 262.716
+    },
+    {
+      "name": "Driven_Original_D0p10",
+      "facets": 9980,
+      "volume_mm3": 345.1585
+    },
+    {
+      "name": "DriveFit_D0p20",
+      "facets": 7392,
+      "volume_mm3": 257.5634
+    },
+    {
+      "name": "Driven_Original_D0p20",
+      "facets": 9972,
+      "volume_mm3": 341.4724
+    },
+    {
+      "name": "DriveFit_D0p30",
+      "facets": 7628,
+      "volume_mm3": 252.3526
+    },
+    {
+      "name": "Driven_Original_D0p30",
+      "facets": 9972,
+      "volume_mm3": 337.728
+    },
+    {
+      "name": "DriveFit_D0p40",
+      "facets": 7868,
+      "volume_mm3": 247.0835
+    },
+    {
+      "name": "Driven_Original_D0p40",
+      "facets": 9972,
+      "volume_mm3": 333.9253
+    },
+    {
+      "name": "FreeFit_B5p80",
+      "facets": 1376,
+      "volume_mm3": 162.6
+    },
+    {
+      "name": "Free_Original_B5p80",
+      "facets": 5172,
+      "volume_mm3": 297.6042
+    },
+    {
+      "name": "FreeFit_B5p90",
+      "facets": 1614,
+      "volume_mm3": 158.9666
+    },
+    {
+      "name": "Free_Original_B5p90",
+      "facets": 5174,
+      "volume_mm3": 294.8355
+    },
+    {
+      "name": "FreeFit_B6p00",
+      "facets": 1852,
+      "volume_mm3": 155.2777
+    },
+    {
+      "name": "Free_Original_B6p00",
+      "facets": 5176,
+      "volume_mm3": 292.0113
+    },
+    {
+      "name": "FreeFit_B6p10",
+      "facets": 2092,
+      "volume_mm3": 151.5334
+    },
+    {
+      "name": "Free_Original_B6p10",
+      "facets": 5176,
+      "volume_mm3": 289.1316
+    },
+    {
+      "name": "FreeFit_B6p20",
+      "facets": 2332,
+      "volume_mm3": 147.7335
+    },
+    {
+      "name": "Free_Original_B6p20",
+      "facets": 5180,
+      "volume_mm3": 286.1965
+    },
+    {
+      "name": "00_PRINT_FIRST_FitPlate",
+      "facets": 46242,
+      "volume_mm3": 2063.6371
+    },
+    {
+      "name": "Driven_Reinforced_D0p20",
+      "facets": 10476,
+      "volume_mm3": 516.7182
+    },
+    {
+      "name": "Free_Reinforced_B6p00",
+      "facets": 5176,
+      "volume_mm3": 460.9322
+    }
+  ]
+}

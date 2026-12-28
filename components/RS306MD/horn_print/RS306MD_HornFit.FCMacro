@@ -1,0 +1,314 @@
+"""RS306MD experimental printable horn kit. Dimensions mm; not production certified.
+Uses the RS30x horn drawing plus the Futaba 25T 5.2 x 6.2 triangular
+serration drawing for BLA1HF as an unverified RS306MD mating assumption.
+Run with FreeCAD Python; individual STLs are oriented for slicing.
+"""
+import os
+import math
+import json
+import FreeCAD as App
+import Part
+import Import
+import Mesh
+import MeshPart
+
+try:
+    import FreeCADGui as Gui
+except ImportError:
+    Gui = None
+
+V = App.Vector
+OUT = os.path.dirname(os.path.abspath(__file__))
+STL = os.path.join(OUT, "STL")
+os.makedirs(STL, exist_ok=True)
+N = 25
+PITCH = 2 * math.pi / N
+ANGLE = math.radians(30)
+RADIUS = .2
+BORE_MIN, BORE_MAX = 5.4, 6.2
+POCKET = 3.7
+ENTRY = .25
+FLANGE = 1.5
+IN_BOSS = 2.
+OUT_BOSS = 1.2
+SCREW_BORE = 2.2
+FIT_DELTAS = [0., .1, .2, .3, .4]  # added to both DIAMETERS, not radii
+FREE_BORES = [5.8, 5.9, 6.0, 6.1, 6.2]
+# Adjustable for the strengthened alternatives (after trying the coupons).
+DRIVE_EXTRA = float(os.environ.get("RS306_HORN_DRIVE_EXTRA", ".2"))
+FREE_TEST = float(os.environ.get("RS306_HORN_FREE_BORE", "6.0"))
+assert 0 <= DRIVE_EXTRA <= .6 and 5.8 <= FREE_TEST <= 6.4
+P = 4.4
+R = math.sqrt(2) * P
+DRIVE_HOLES = [(x,y) for x in [-P,P] for y in [-P,P]]
+FREE_HOLES = DRIVE_HOLES + [(-R,0),(R,0),(0,-R)]
+SRC = "https://d21xsz2za2b5mz.cloudfront.net/7616/2337/7636/200302-03_BLA1HF.pdf#page=2"
+HORN_SRC = "https://d21xsz2za2b5mz.cloudfront.net/6716/1916/2540/RS303MR_RS304MD_118.pdf#page=46"
+
+def cylinder(d,h,z=0,x=0,y=0):
+    return Part.makeCylinder(d/2,h,V(x,y,z))
+def box(x,y,z,l,w,h):
+    return Part.makeBox(l,w,h,V(x,y,z))
+def arc(a,b,c):
+    return Part.Arc(a,b,c).toShape()
+def shape_ok(s,label):
+    assert not s.isNull() and s.isValid() and len(s.Solids)==1 and s.Volume>0, label
+    return s
+def local(x,y,t,z=0):
+    return V(x*math.cos(t)-y*math.sin(t), x*math.sin(t)+y*math.cos(t),z)
+
+def serration_wire(extra=0.,z=0.,male=False):
+    """Exact straight sides + tangent round tips + circular root arc.
+    Female nominal: min radius 2.7, max radius 3.1, apex angle 60 deg,
+    tip radius .2; male candidate: min radius 2.6, max radius 3.0,
+    tip radius .1, teeth centered on female grooves. This construction
+    reproduces the maker's female over-pin dimension to within .01 mm.
+    """
+    if male:
+        root,tip,fillet,offset = 2.6,3.,.1,PITCH/2
+        apex=tip+fillet
+        tx=apex-1.5*fillet
+        ty=math.sqrt(3)/2*fillet
+        xx=(apex+math.sqrt(12*root*root-3*apex*apex))/4
+        yy=(apex-xx)*math.tan(ANGLE)
+    else:
+        tip=(BORE_MIN+extra)/2
+        root=(BORE_MAX+extra)/2
+        fillet,offset=RADIUS,0.
+        apex=tip-fillet
+        tx=apex+1.5*fillet
+        ty=math.sqrt(3)/2*fillet
+        xx=(apex+math.sqrt(12*root*root-3*apex*apex))/4
+        yy=(xx-apex)*math.tan(ANGLE)
+    half=math.atan2(yy,xx)
+    assert 0<half<PITCH/2, (extra,male,half)
+    edges=[]
+    for i in range(N):
+        t=i*PITCH+offset
+        a=local(xx,-yy,t,z)
+        b=local(tx,-ty,t,z)
+        c=local(tx,ty,t,z)
+        d=local(xx,yy,t,z)
+        e=local(xx,-yy,t+PITCH,z)
+        edges += [Part.makeLine(a,b), arc(b,local(tip,0,t,z),c),Part.makeLine(c,d),
+                  arc(d,local(root,0,t+PITCH/2,z),e)]
+    return Part.Wire(edges)
+
+def female_void(extra,z,height):
+    face=Part.Face(serration_wire(extra,z))
+    assert face.isValid() and face.Area>0
+    return face.extrude(V(0,0,height))
+
+def entry_cone(extra):
+    # Widen ONLY first .25 mm. Full-depth 3.7 mm pocket includes lead-in.
+    return Part.makeCone((BORE_MAX+extra)/2+.15,(BORE_MIN+extra)/2-.025,ENTRY+.01,V(0,0,-.01))
+
+def cut_pocket(s,extra):
+    s=s.cut(female_void(extra,-.01,POCKET+.01))
+    s=s.cut(entry_cone(extra))
+    return s
+
+def holes(s,coords,z,h,diam=1.7):
+    for x,y in coords:
+        s=s.cut(cylinder(diam,h,z,x,y))
+    return s
+
+def driven(extra,thick=FLANGE):
+    total=IN_BOSS+thick+OUT_BOSS
+    s=cylinder(8,IN_BOSS).fuse(cylinder(16,thick,IN_BOSS)).fuse(cylinder(8,OUT_BOSS,IN_BOSS+thick))
+    s=cut_pocket(s,extra).cut(cylinder(SCREW_BORE,total+.02,-.01))
+    if thick>FLANGE:
+        # Preserve original M2 screw seating height (z=4.7).
+        # Extra outboard hub is only a ring; do not reduce shaft engagement.
+        s=s.cut(cylinder(4.6,total-4.7+.02,4.7))
+    s=holes(s,DRIVE_HOLES,IN_BOSS-.01,thick+.02)
+    # One small outer indexing notch, away from all screw holes. Reference
+    # original includes multiple notches; omitted to retain FDM edge strength.
+    s=s.cut(cylinder(.55,thick+.02,IN_BOSS-.01,0,8))
+    return shape_ok(s.removeSplitter(),"driven")
+
+def free(bore,thick=FLANGE):
+    # Print-ready: outer flat flange face on bed, inner boss faces servo.
+    s=cylinder(17,thick).fuse(cylinder(8,IN_BOSS,thick))
+    s=s.cut(cylinder(bore,thick+IN_BOSS+.02,-.01))
+    s=s.cut(box(-1.25,0,-.01,2.5,9.,thick+IN_BOSS+.02))
+    # Entry relief on servo-facing end ONLY, .20 mm length and .15 mm radius.
+    s=s.cut(Part.makeCone(bore/2,bore/2+.15,.21,V(0,0,thick+IN_BOSS-.2)))
+    s=holes(s,FREE_HOLES,-.01,thick+.02)
+    return shape_ok(s.removeSplitter(),"free")
+
+def coupon_driven(extra,index):
+    # Exact same pocket depth, mouth cone, and screw seat as full horn.
+    # Make a full-height small disk; no supports. Flats distinguish a coupon
+    # from a functional horn. One to five rim notches indicate index.
+    s=cut_pocket(cylinder(10,4.7),extra).cut(cylinder(SCREW_BORE,4.72,-.01))
+    for k in range(index+1):
+        t=math.radians(-50+25*k)
+        s=s.cut(cylinder(.9,4.72,-.01,5*math.cos(t),5*math.sin(t)))
+    return shape_ok(s.removeSplitter(),"driven coupon")
+
+def coupon_free(bore,index):
+    s=cylinder(10,3.5).cut(cylinder(bore,3.52,-.01))
+    s=s.cut(box(-1.25,0,-.01,2.5,6,3.52))
+    s=s.cut(Part.makeCone(bore/2,bore/2+.15,.21,V(0,0,3.3)))
+    for k in range(index+1):
+        t=math.radians(-140+25*k)
+        s=s.cut(cylinder(.8,3.52,-.01,5*math.cos(t),5*math.sin(t)))
+    return shape_ok(s.removeSplitter(),"free coupon")
+
+def orient_driven(s):
+    s=s.copy()
+    top=s.BoundBox.ZMax
+    s.rotate(V(),V(1,0,0),180)
+    s.translate(V(0,0,top))
+    return s
+
+def mesh(s):
+    m=MeshPart.meshFromShape(Shape=s,LinearDeflection=.012,AngularDeflection=.10,Relative=False)
+    assert m.isSolid(), "Non-watertight mesh"
+    return m
+
+def stl(s,name):
+    m=mesh(s)
+    m.write(os.path.join(STL,name+".stl"))
+    return {"name":name,"facets":m.CountFacets,"volume_mm3":round(s.Volume,4)}
+
+def position(s,x,y):
+    s=s.copy()
+    s.translate(V(x,y,0))
+    return s
+
+def feature(group,name,label,shape,color,props=None):
+    o=doc.addObject("Part::Feature",name)
+    group.addObject(o)
+    o.Label=label
+    o.Shape=shape
+    if o.ViewObject:
+        o.ViewObject.ShapeColor=color
+        o.ViewObject.DisplayMode="Flat Lines"
+    for k,v in (props or {}).items():
+        prop="App::PropertyLength" if isinstance(v,(float,int)) else "App::PropertyString"
+        o.addProperty(prop,k,"Horn specification")
+        setattr(o,k,v)
+    return o
+
+def group(name,label):
+    g=doc.addObject("App::DocumentObjectGroup",name)
+    g.Label=label
+    return g
+
+def fmt(x):
+    return ("%0.2f" % x).replace(".","p")
+
+def make():
+    global doc
+    # Nominal female form verification against the published over-pin value.
+    pin=.4
+    apex=BORE_MIN/2-RADIUS
+    pin_r=(apex*math.sin(ANGLE)-pin/2)/math.sin(ANGLE-PITCH/2)
+    overpin=2*pin_r*math.cos(PITCH/4)-pin
+    assert abs(overpin-5.008)<.01, overpin
+    f=Part.Face(serration_wire(0))
+    m=Part.Face(serration_wire(male=True))
+    # Nominal ideal shaft fits inside the ideal female coupling.
+    excess=m.cut(f)
+    assert excess.isNull() or excess.Area<1e-6, excess.Area
+    print("Serration: 25T, 60 deg, over-pin derived %.4f (maker 5.008 mm)"%overpin)
+
+    doc=App.newDocument("RS306MD_HornFit")
+    doc.Label="RS306MD printable horn experiments — fit not verified"
+    g=group("FitCoupons","01 · PRINT FIRST: fit coupons")
+    orig=group("OriginalEnvelope","02 · original envelope test horns")
+    reinforced=group("Reinforced","03 · experimental thicker flange")
+    ref=group("SplineReference","04 · spline mating reference (NOT printable shaft)")
+    rows=[]
+    report=[]
+    preview=[]
+    for i,extra in enumerate(FIT_DELTAS):
+        name="DriveFit_D"+fmt(extra)
+        raw=coupon_driven(extra,i)
+        s=orient_driven(raw)
+        report.append(stl(s,name))
+        p=position(s, i*14, 0)
+        rows.append(p)
+        feature(g,"DriveCoupon"+str(i),f"Drive {i+1}: diameter +{extra:.2f} mm",p,(.18,.49,.75),
+                {"AddedDiameter":extra,"PocketDepth":POCKET,"SplineSource":SRC})
+        s=orient_driven(driven(extra))
+        report.append(stl(s,"Driven_Original_D"+fmt(extra)))
+        feature(orig,"Driven"+str(i),f"BS3354 test +{extra:.2f} mm",position(s,i*21,-35),(.18,.49,.75),
+                {"AddedDiameter":extra,"FlangeThickness":FLANGE,"PocketDepth":POCKET,"SplineSource":SRC,"HornSource":HORN_SRC})
+        if i==2: preview.append(("DRIVEN • original","",s,(.18,.49,.75)))
+    for i,bore in enumerate(FREE_BORES):
+        name="FreeFit_B"+fmt(bore)
+        s=coupon_free(bore,i)
+        report.append(stl(s,name))
+        p=position(s,i*14,-15)
+        rows.append(p)
+        feature(g,"FreeCoupon"+str(i),f"Free {i+1}: bore {bore:.2f} mm",p,(.23,.65,.45),{"Bore":bore,"HornSource":HORN_SRC})
+        s=free(bore)
+        report.append(stl(s,"Free_Original_B"+fmt(bore)))
+        feature(orig,"Free"+str(i),f"BS0168 test bore {bore:.2f} mm",position(s,i*21,-56),(.23,.65,.45),
+                {"Bore":bore,"FlangeThickness":FLANGE,"HornSource":HORN_SRC})
+        if i==2: preview.append(("FREE • original","",s,(.23,.65,.45)))
+    plate=Part.makeCompound(rows)
+    # Slicer opens 10 distinct, watertight test pieces. Store as one STL.
+    assert plate.isValid() and len(plate.Solids)==10
+    report.append(stl(plate,"00_PRINT_FIRST_FitPlate"))
+    thick=2.5
+    ds=orient_driven(driven(DRIVE_EXTRA,thick))
+    fs=free(FREE_TEST,thick)
+    report.append(stl(ds,"Driven_Reinforced_D"+fmt(DRIVE_EXTRA)))
+    report.append(stl(fs,"Free_Reinforced_B"+fmt(FREE_TEST)))
+    feature(reinforced,"DrivenStrong","Driven +1 mm flange, screw seat retained",position(ds,0,-78),(.91,.53,.19),
+            {"AddedDiameter":DRIVE_EXTRA,"FlangeThickness":thick,"PocketDepth":POCKET,
+             "MountSpanNote":"Flange moves outward 1 mm; both reinforced = 31.3 mm nominal family span, not physically validated."})
+    feature(reinforced,"FreeStrong","Free +1 mm flange",position(fs,25,-78),(.91,.53,.19),
+            {"Bore":FREE_TEST,"FlangeThickness":thick,"MountSpanNote":"Flange moves outward 1 mm; no axial retainer."})
+    preview.extend([("DRIVEN • reinforced","",ds,(.91,.53,.19)),("FREE • reinforced","",fs,(.91,.53,.19))])
+    # Show mating profile at larger actual scale? In FreeCAD keep true size.
+    male_shape=m.extrude(V(0,0,3.7))
+    male_shape=shape_ok(male_shape,"shaft theoretical")
+    feature(ref,"MaleS6","S6 candidate male • nominal 6/5.2 mm",position(male_shape,57,-78),(.62,.64,.67),
+            {"SplineSource":SRC,"Status":"Theoretical standard, RS306MD is not verified"})
+    ref.Visibility=False if hasattr(ref,"Visibility") else True
+    # Dimensional and interference proof on original nominal solids.
+    a=driven(0.)
+    assert abs(a.BoundBox.XLength-16)<1e-6 and abs(a.BoundBox.ZLength-4.7)<1e-6
+    b=free(5.8)
+    assert abs(b.BoundBox.XLength-17)<1e-6 and abs(b.BoundBox.ZLength-3.5)<1e-6
+    assert a.common(male_shape).Volume<1e-6, "Nominal standard interference"
+    for v in DRIVE_HOLES:
+        assert a.common(cylinder(1.69,1.48,2.01,*v)).Volume<1e-7
+    for v in FREE_HOLES:
+        assert b.common(cylinder(1.69,1.48,.01,*v)).Volume<1e-7
+    # Save the measured parameters/coupons, separate STL files and BRep parts.
+    doc.recompute()
+    if Gui and App.GuiUp:
+        try:
+            for o in ref.Group: o.Visibility=False
+            Gui.activeDocument().activeView().viewTop()
+            Gui.activeDocument().activeView().fitAll()
+        except Exception: pass
+    doc.saveAs(os.path.join(OUT,"RS306MD_HornFit.FCStd"))
+    # STEP export includes only the original 5+5 and the reinforced pair,
+    # each at its displayed location; use FreeCAD for coupons.
+    Import.export(list(orig.Group)+list(reinforced.Group),os.path.join(OUT,"RS306MD_HornFit.step"))
+    # Render geometry from CAD tessellations, not illustrative geometry.
+    def tess(name,s,color):
+        vs,fs=s.tessellate(.025)
+        return {"name":name,"color":color,"v":[[v.x,v.y,v.z] for v in vs],"f":[list(f) for f in fs]}
+    data=[tess(name,s,color) for name,_,s,color in preview]
+    data+=[tess("FIT PLATE",plate,(.28,.51,.64))]
+    if os.environ.get("RS306_HORN_PREVIEW_JSON"):
+        with open(os.environ["RS306_HORN_PREVIEW_JSON"],"w") as f: json.dump(data,f)
+    with open(os.path.join(OUT,"validation.json"),"w") as f:
+        json.dump({"status":"CAD/mesh checks pass, physical fit untested",
+            "teeth":N,"female_over_pin_mm":round(overpin,5),"reference_over_pin_mm":5.008,
+            "nominal_male_female_interference_mm3":round(a.common(male_shape).Volume,9),
+            "reference_span_original_mm":29.3,"reference_span_both_reinforced_mm":31.3,
+            "stl":report},f,indent=2)
+    print("PASS: 10 coupons, 10 original-envelope test horns, 2 reinforced horns; all STL meshes watertight.")
+    print("IMPORTANT: physical fit, tooth count on RS306MD and torque endurance NOT tested.")
+
+if __name__=="__main__":
+    make()

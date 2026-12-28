@@ -1,0 +1,11 @@
+*.FCBak
+__pycache__/
+simulation/.venv/
+simulation/runs/
+*.pyc
+simulation/.bootstrap/
+simulation/.python/
+simulation/.uv-cache/
+simulation/.pip-cache/
+*.headless.bak
+*.view.tmp

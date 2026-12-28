@@ -1,0 +1,6 @@
+{
+  "checked_guard_only": true,
+  "poses": 92,
+  "collision_poses": [],
+  "note": "Discrete guard vs moving leg BRep test, not whole-leg self-collision or continuous sweep. Cable flex and fastener loads untested."
+}

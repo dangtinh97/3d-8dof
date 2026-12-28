@@ -1,0 +1,16 @@
+{
+  "model": "skid/scene.xml",
+  "mass_total_g": 434.2164730873117,
+  "stand_seconds": 5.0,
+  "reason": "",
+  "nq": 15,
+  "nu": 8,
+  "torso_com_m": [
+    0.0017602629074382598,
+    -0.0005119423765332192,
+    0.03246489119443554
+  ],
+  "joint_rms_rad_s": 3.014043120987339e-06,
+  "nonfloor_proxy_contacts": [],
+  "limits": "unchanged V2"
+}

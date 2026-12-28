@@ -1,0 +1,243 @@
+<?xml version='1.0' encoding='utf-8'?>
+<mujoco model="RS306_V3_compact_CAD">
+  <compiler angle="radian" inertiafromgeom="false" autolimits="true" />
+  <option timestep="0.002" gravity="0 0 -9.81" integrator="implicitfast" iterations="60" />
+  <default>
+    <joint damping="0.018" armature="3.5e-05" frictionloss="0.008" />
+    <geom friction="0.65 0.01 0.0001" condim="3" solref="0.008 1" solimp="0.9 0.95 0.001" />
+  </default>
+  <asset>
+    <mesh name="base_link_0" file="../../Robot8DOF_RS306_V2/simulation/meshes/base_link_0.stl" scale="0.001 0.001 0.001" />
+    <mesh name="base_link_1" file="../../Robot8DOF_RS306_V2/simulation/meshes/base_link_1.stl" scale="0.001 0.001 0.001" />
+    <mesh name="base_link_2" file="../../Robot8DOF_RS306_V2/simulation/meshes/base_link_2.stl" scale="0.001 0.001 0.001" />
+    <mesh name="base_link_3" file="meshes/base_structure.stl" scale="0.001 0.001 0.001" />
+    <mesh name="base_link_4" file="../../Robot8DOF_RS306_V2/simulation/meshes/base_link_4.stl" scale="0.001 0.001 0.001" />
+    <mesh name="base_link_5" file="../../Robot8DOF_RS306_V2/simulation/meshes/base_link_5.stl" scale="0.001 0.001 0.001" />
+    <mesh name="base_link_6" file="../../Robot8DOF_RS306_V2/simulation/meshes/base_link_6.stl" scale="0.001 0.001 0.001" />
+    <mesh name="base_link_7" file="../../Robot8DOF_RS306_V2/simulation/meshes/base_link_7.stl" scale="0.001 0.001 0.001" />
+    <mesh name="base_link_8" file="../../Robot8DOF_RS306_V2/simulation/meshes/base_link_8.stl" scale="0.001 0.001 0.001" />
+    <mesh name="left_hip_link_0" file="../../Robot8DOF_RS306_V2/simulation/meshes/left_hip_link_0.stl" scale="0.001 0.001 0.001" />
+    <mesh name="left_hip_link_1" file="../../Robot8DOF_RS306_V2/simulation/meshes/left_hip_link_1.stl" scale="0.001 0.001 0.001" />
+    <mesh name="left_hip_link_2" file="../../Robot8DOF_RS306_V2/simulation/meshes/left_hip_link_2.stl" scale="0.001 0.001 0.001" />
+    <mesh name="left_hip_link_3" file="../../Robot8DOF_RS306_V2/simulation/meshes/left_hip_link_3.stl" scale="0.001 0.001 0.001" />
+    <mesh name="left_hip_link_4" file="../../Robot8DOF_RS306_V2/simulation/meshes/left_hip_link_4.stl" scale="0.001 0.001 0.001" />
+    <mesh name="left_hip_link_5" file="../../Robot8DOF_RS306_V2/simulation/meshes/left_hip_link_5.stl" scale="0.001 0.001 0.001" />
+    <mesh name="left_thigh_link_0" file="../../Robot8DOF_RS306_V2/simulation/meshes/left_thigh_link_0.stl" scale="0.001 0.001 0.001" />
+    <mesh name="left_thigh_link_1" file="../../Robot8DOF_RS306_V2/simulation/meshes/left_thigh_link_1.stl" scale="0.001 0.001 0.001" />
+    <mesh name="left_thigh_link_2" file="../../Robot8DOF_RS306_V2/simulation/meshes/left_thigh_link_2.stl" scale="0.001 0.001 0.001" />
+    <mesh name="left_thigh_link_3" file="../../Robot8DOF_RS306_V2/simulation/meshes/left_thigh_link_3.stl" scale="0.001 0.001 0.001" />
+    <mesh name="left_thigh_link_4" file="../../Robot8DOF_RS306_V2/simulation/meshes/left_thigh_link_4.stl" scale="0.001 0.001 0.001" />
+    <mesh name="left_thigh_link_5" file="../../Robot8DOF_RS306_V2/simulation/meshes/left_thigh_link_5.stl" scale="0.001 0.001 0.001" />
+    <mesh name="left_shin_link_0" file="../../Robot8DOF_RS306_V2/simulation/meshes/left_shin_link_0.stl" scale="0.001 0.001 0.001" />
+    <mesh name="left_shin_link_1" file="../../Robot8DOF_RS306_V2/simulation/meshes/left_shin_link_1.stl" scale="0.001 0.001 0.001" />
+    <mesh name="left_shin_link_2" file="../../Robot8DOF_RS306_V2/simulation/meshes/left_shin_link_2.stl" scale="0.001 0.001 0.001" />
+    <mesh name="left_shin_link_3" file="../../Robot8DOF_RS306_V2/simulation/meshes/left_shin_link_3.stl" scale="0.001 0.001 0.001" />
+    <mesh name="left_shin_link_4" file="../../Robot8DOF_RS306_V2/simulation/meshes/left_shin_link_4.stl" scale="0.001 0.001 0.001" />
+    <mesh name="left_shin_link_5" file="../../Robot8DOF_RS306_V2/simulation/meshes/left_shin_link_5.stl" scale="0.001 0.001 0.001" />
+    <mesh name="left_foot_link_0" file="../../Robot8DOF_RS306_V2/simulation/meshes/left_foot_link_0.stl" scale="0.001 0.001 0.001" />
+    <mesh name="left_foot_link_1" file="../../Robot8DOF_RS306_V2/simulation/meshes/left_foot_link_1.stl" scale="0.001 0.001 0.001" />
+    <mesh name="left_foot_link_2" file="../../Robot8DOF_RS306_V2/simulation/meshes/left_foot_link_2.stl" scale="0.001 0.001 0.001" />
+    <mesh name="left_foot_link_3" file="../../Robot8DOF_RS306_V2/simulation/meshes/left_foot_link_3.stl" scale="0.001 0.001 0.001" />
+    <mesh name="left_foot_link_4" file="../../Robot8DOF_RS306_V2/simulation/meshes/left_foot_link_4.stl" scale="0.001 0.001 0.001" />
+    <mesh name="right_hip_link_0" file="../../Robot8DOF_RS306_V2/simulation/meshes/right_hip_link_0.stl" scale="0.001 0.001 0.001" />
+    <mesh name="right_hip_link_1" file="../../Robot8DOF_RS306_V2/simulation/meshes/right_hip_link_1.stl" scale="0.001 0.001 0.001" />
+    <mesh name="right_hip_link_2" file="../../Robot8DOF_RS306_V2/simulation/meshes/right_hip_link_2.stl" scale="0.001 0.001 0.001" />
+    <mesh name="right_hip_link_3" file="../../Robot8DOF_RS306_V2/simulation/meshes/right_hip_link_3.stl" scale="0.001 0.001 0.001" />
+    <mesh name="right_hip_link_4" file="../../Robot8DOF_RS306_V2/simulation/meshes/right_hip_link_4.stl" scale="0.001 0.001 0.001" />
+    <mesh name="right_hip_link_5" file="../../Robot8DOF_RS306_V2/simulation/meshes/right_hip_link_5.stl" scale="0.001 0.001 0.001" />
+    <mesh name="right_thigh_link_0" file="../../Robot8DOF_RS306_V2/simulation/meshes/right_thigh_link_0.stl" scale="0.001 0.001 0.001" />
+    <mesh name="right_thigh_link_1" file="../../Robot8DOF_RS306_V2/simulation/meshes/right_thigh_link_1.stl" scale="0.001 0.001 0.001" />
+    <mesh name="right_thigh_link_2" file="../../Robot8DOF_RS306_V2/simulation/meshes/right_thigh_link_2.stl" scale="0.001 0.001 0.001" />
+    <mesh name="right_thigh_link_3" file="../../Robot8DOF_RS306_V2/simulation/meshes/right_thigh_link_3.stl" scale="0.001 0.001 0.001" />
+    <mesh name="right_thigh_link_4" file="../../Robot8DOF_RS306_V2/simulation/meshes/right_thigh_link_4.stl" scale="0.001 0.001 0.001" />
+    <mesh name="right_thigh_link_5" file="../../Robot8DOF_RS306_V2/simulation/meshes/right_thigh_link_5.stl" scale="0.001 0.001 0.001" />
+    <mesh name="right_shin_link_0" file="../../Robot8DOF_RS306_V2/simulation/meshes/right_shin_link_0.stl" scale="0.001 0.001 0.001" />
+    <mesh name="right_shin_link_1" file="../../Robot8DOF_RS306_V2/simulation/meshes/right_shin_link_1.stl" scale="0.001 0.001 0.001" />
+    <mesh name="right_shin_link_2" file="../../Robot8DOF_RS306_V2/simulation/meshes/right_shin_link_2.stl" scale="0.001 0.001 0.001" />
+    <mesh name="right_shin_link_3" file="../../Robot8DOF_RS306_V2/simulation/meshes/right_shin_link_3.stl" scale="0.001 0.001 0.001" />
+    <mesh name="right_shin_link_4" file="../../Robot8DOF_RS306_V2/simulation/meshes/right_shin_link_4.stl" scale="0.001 0.001 0.001" />
+    <mesh name="right_shin_link_5" file="../../Robot8DOF_RS306_V2/simulation/meshes/right_shin_link_5.stl" scale="0.001 0.001 0.001" />
+    <mesh name="right_foot_link_0" file="../../Robot8DOF_RS306_V2/simulation/meshes/right_foot_link_0.stl" scale="0.001 0.001 0.001" />
+    <mesh name="right_foot_link_1" file="../../Robot8DOF_RS306_V2/simulation/meshes/right_foot_link_1.stl" scale="0.001 0.001 0.001" />
+    <mesh name="right_foot_link_2" file="../../Robot8DOF_RS306_V2/simulation/meshes/right_foot_link_2.stl" scale="0.001 0.001 0.001" />
+    <mesh name="right_foot_link_3" file="../../Robot8DOF_RS306_V2/simulation/meshes/right_foot_link_3.stl" scale="0.001 0.001 0.001" />
+    <mesh name="right_foot_link_4" file="../../Robot8DOF_RS306_V2/simulation/meshes/right_foot_link_4.stl" scale="0.001 0.001 0.001" />
+    <texture name="grid" type="2d" builtin="checker" rgb1="0.17 0.2 0.24" rgb2="0.24 0.28 0.33" width="256" height="256" />
+    <material name="floor_mat" texture="grid" texrepeat="8 8" reflectance="0.05" />
+  <mesh name="guard_visual" file="meshes/guard.stl" scale=".001 .001 .001" /></asset>
+  <worldbody>
+    <light pos="-1 -1 2" dir="0.4 0.4 -1" diffuse="0.7 0.7 0.7" />
+    <geom name="floor" type="plane" size="2 2 0.1" material="floor_mat" friction="0.85 0.01 0.0001" />
+    <body name="base_link" pos="0 0 0.192">
+      <freejoint name="root" />
+      <site name="imu" pos="-0.029 6.580708201e-18 0.0369" size="0.003" rgba="1 0.5 0.1 1" />
+      <camera name="follow" mode="trackcom" pos="0.55 -0.65 0.3" xyaxes="0.78 0.625 0 -0.22 0.28 0.93" />
+      <inertial pos="0.0070437067978 -0.00029497394044 0.043418905075" mass="0.26738347520787886" fullinertia="0.00045802900263 0.000292135657 0.00045280942811 -1.2015994296e-06 -4.1781997319e-05 -7.7148279563e-07" />
+      <geom type="mesh" mesh="base_link_0" rgba="0.15 0.16 0.19 1" contype="0" conaffinity="0" group="2" />
+      <geom type="mesh" mesh="base_link_1" rgba="0.62 0.65 0.7 1" contype="0" conaffinity="0" group="2" />
+      <geom type="mesh" mesh="base_link_2" rgba="0.2 0.2 0.2 1" contype="0" conaffinity="0" group="2" />
+      <geom type="mesh" mesh="base_link_3" rgba="0.53 0.66 0.77 1" contype="0" conaffinity="0" group="2" />
+      <geom type="mesh" mesh="base_link_4" rgba="0.25 0.35 0.6 1" contype="0" conaffinity="0" group="2" />
+      <geom type="mesh" mesh="base_link_5" rgba="0.1 0.1 0.1 1" contype="0" conaffinity="0" group="2" />
+      <geom type="mesh" mesh="base_link_6" rgba="0.18 0.39 0.3 1" contype="0" conaffinity="0" group="2" />
+      <geom type="mesh" mesh="base_link_7" rgba="0.15 0.22 0.3 1" contype="0" conaffinity="0" group="2" />
+      <geom type="mesh" mesh="base_link_8" rgba="0.07 0.1 0.15 1" contype="0" conaffinity="0" group="2" />
+      <geom name="L1Body" type="box" pos="3.552713679e-18 0.037 0.0091" size="0.0125 0.0098 0.0179" group="3" rgba="0.55 0.7 0.85 0.2" />
+      <geom name="R1Body" type="box" pos="-3.552713679e-18 -0.037 0.0091" size="0.0125 0.0098 0.0179" group="3" rgba="0.55 0.7 0.85 0.2" />
+      <geom name="Pelvis_deck" type="box" pos="0 -3.552713679e-18 0.033175" size="0.038 0.06 0.004125" group="3" rgba="0.55 0.7 0.85 0.2" />
+      <geom name="Battery" type="box" pos="0 0 0.0443" size="0.0185 0.035 0.0105" group="3" rgba="0.55 0.7 0.85 0.2" />
+      <geom name="HeadStand" type="box" pos="0.032 -3.552713679e-18 0.0336" size="0.0055 0.046 0.0013" group="3" rgba="0.55 0.7 0.85 0.2" />
+      <geom name="DisplayBezel" type="box" pos="0.03135 0 0.0629" size="0.00735 0.0462 0.028" group="3" rgba="0.55 0.7 0.85 0.2" />
+      <geom name="DisplayBack" type="box" pos="0.023 0 0.0629" size="0.001 0.045 0.027" group="3" rgba="0.55 0.7 0.85 0.2" />
+      <body name="left_hip_link" pos="8.215650382e-18 0.037 0">
+        <joint name="left_hip_roll" type="hinge" axis="1 -2.220446049e-16 -0" range="-0.1221730476 0.5585053606" limited="true" />
+        <inertial pos="0.0003022885069 -0.001031212536 -0.03630705126" mass="0.03195589213" fullinertia="1.157236319e-05 1.155664775e-05 4.522439745e-06 -1.000333558e-08 -3.522152982e-07 -5.481772985e-07" />
+        <geom type="mesh" mesh="left_hip_link_0" rgba="0.6 0.6 0.6 1" contype="0" conaffinity="0" group="2" />
+        <geom type="mesh" mesh="left_hip_link_1" rgba="0.2 0.49 0.73 1" contype="0" conaffinity="0" group="2" />
+        <geom type="mesh" mesh="left_hip_link_2" rgba="0.62 0.65 0.7 1" contype="0" conaffinity="0" group="2" />
+        <geom type="mesh" mesh="left_hip_link_3" rgba="0.53 0.66 0.77 1" contype="0" conaffinity="0" group="2" />
+        <geom type="mesh" mesh="left_hip_link_4" rgba="0.15 0.16 0.19 1" contype="0" conaffinity="0" group="2" />
+        <geom type="mesh" mesh="left_hip_link_5" rgba="0.2 0.2 0.2 1" contype="0" conaffinity="0" group="2" />
+        <geom name="LLink1_0" type="box" pos="-0.0167 0 -0.007314884825" size="0.0018 0.0112 0.01838511517" group="3" rgba="0.55 0.7 0.85 0.2" />
+        <geom name="LLink1_1" type="box" pos="-8.881784197e-19 8.881784197e-19 -0.02885" size="0.0149 0.01565 0.00715" group="3" rgba="0.55 0.7 0.85 0.2" />
+        <geom name="LLink1_2" type="box" pos="0.01685 0 -0.00725" size="0.00195 0.0112 0.01845" group="3" rgba="0.55 0.7 0.85 0.2" />
+        <geom name="L2Body" type="box" pos="0 0 -0.0449" size="0.0098 0.0125 0.0179" group="3" rgba="0.55 0.7 0.85 0.2" />
+        <body name="left_thigh_link" pos="0 0 -0.054">
+          <joint name="left_hip_pitch" type="hinge" axis="2.220446049e-16 1 0" range="-0.6981317008 0.6981317008" limited="true" />
+          <inertial pos="-9.042200369e-08 -0.0007301032455 -0.03633973159" mass="0.03186792253" fullinertia="1.268273937e-05 1.04199266e-05 4.520836468e-06 4.403055573e-11 1.047151681e-10 -8.99851495e-07" />
+          <geom type="mesh" mesh="left_thigh_link_0" rgba="0.6 0.6 0.6 1" contype="0" conaffinity="0" group="2" />
+          <geom type="mesh" mesh="left_thigh_link_1" rgba="0.2 0.49 0.73 1" contype="0" conaffinity="0" group="2" />
+          <geom type="mesh" mesh="left_thigh_link_2" rgba="0.62 0.65 0.7 1" contype="0" conaffinity="0" group="2" />
+          <geom type="mesh" mesh="left_thigh_link_3" rgba="0.53 0.66 0.77 1" contype="0" conaffinity="0" group="2" />
+          <geom type="mesh" mesh="left_thigh_link_4" rgba="0.15 0.16 0.19 1" contype="0" conaffinity="0" group="2" />
+          <geom type="mesh" mesh="left_thigh_link_5" rgba="0.2 0.2 0.2 1" contype="0" conaffinity="0" group="2" />
+          <geom name="LLink2_0" type="box" pos="-8.881784197e-19 -0.0167 -0.01246488483" size="0.01295 0.0018 0.02353511517" group="3" rgba="0.55 0.7 0.85 0.2" />
+          <geom name="LLink2_1" type="box" pos="8.881784197e-19 0 -0.02885" size="0.01295 0.0149 0.00715" group="3" rgba="0.55 0.7 0.85 0.2" />
+          <geom name="LLink2_2" type="box" pos="2.664535259e-18 0.01685 -0.0124" size="0.01295 0.00195 0.0236" group="3" rgba="0.55 0.7 0.85 0.2" />
+          <geom name="L3Body" type="box" pos="0 0 -0.0449" size="0.0098 0.0125 0.0179" group="3" rgba="0.55 0.7 0.85 0.2" />
+          <body name="left_shin_link" pos="0 0 -0.054">
+            <joint name="left_knee" type="hinge" axis="2.220446049e-16 1 0" range="-1.047197551 1.047197551" limited="true" />
+            <inertial pos="-9.042198905e-08 -0.0007301032456 -0.03633973159" mass="0.03186792253" fullinertia="1.268273937e-05 1.04199266e-05 4.520836468e-06 4.403056627e-11 1.047151765e-10 -8.998514951e-07" />
+            <geom type="mesh" mesh="left_shin_link_0" rgba="0.6 0.6 0.6 1" contype="0" conaffinity="0" group="2" />
+            <geom type="mesh" mesh="left_shin_link_1" rgba="0.2 0.49 0.73 1" contype="0" conaffinity="0" group="2" />
+            <geom type="mesh" mesh="left_shin_link_2" rgba="0.62 0.65 0.7 1" contype="0" conaffinity="0" group="2" />
+            <geom type="mesh" mesh="left_shin_link_3" rgba="0.53 0.66 0.77 1" contype="0" conaffinity="0" group="2" />
+            <geom type="mesh" mesh="left_shin_link_4" rgba="0.15 0.16 0.19 1" contype="0" conaffinity="0" group="2" />
+            <geom type="mesh" mesh="left_shin_link_5" rgba="0.2 0.2 0.2 1" contype="0" conaffinity="0" group="2" />
+            <geom name="LLink3_0" type="box" pos="-8.881784197e-19 -0.0167 -0.01246488483" size="0.01295 0.0018 0.02353511517" group="3" rgba="0.55 0.7 0.85 0.2" />
+            <geom name="LLink3_1" type="box" pos="8.881784197e-19 0 -0.02885" size="0.01295 0.0149 0.00715" group="3" rgba="0.55 0.7 0.85 0.2" />
+            <geom name="LLink3_2" type="box" pos="2.664535259e-18 0.01685 -0.0124" size="0.01295 0.00195 0.0236" group="3" rgba="0.55 0.7 0.85 0.2" />
+            <geom name="L4Body" type="box" pos="0 0 -0.0449" size="0.0098 0.0125 0.0179" group="3" rgba="0.55 0.7 0.85 0.2" />
+            <body name="left_foot_link" pos="0 0 -0.054">
+              <joint name="left_ankle" type="hinge" axis="2.220446049e-16 1 0" range="-0.6981317008 0.6981317008" limited="true" />
+              <inertial pos="0.003416089343 0.006172194743 -0.02148374113" mass="0.02667925962" fullinertia="7.570735832e-06 1.282953353e-05 1.642111361e-05 -7.542336773e-08 3.146624695e-07 3.337911627e-07" />
+              <geom type="mesh" mesh="left_foot_link_0" rgba="0.6 0.6 0.6 1" contype="0" conaffinity="0" group="2" />
+              <geom type="mesh" mesh="left_foot_link_1" rgba="0.2 0.49 0.73 1" contype="0" conaffinity="0" group="2" />
+              <geom type="mesh" mesh="left_foot_link_2" rgba="0.62 0.65 0.7 1" contype="0" conaffinity="0" group="2" />
+              <geom type="mesh" mesh="left_foot_link_3" rgba="0.53 0.66 0.77 1" contype="0" conaffinity="0" group="2" />
+              <geom type="mesh" mesh="left_foot_link_4" rgba="0.13 0.15 0.17 1" contype="0" conaffinity="0" group="2" />
+              <geom name="LFoot_plate" type="box" pos="0.004 0.00675 -0.02325" size="0.039 0.02525 0.00175" group="3" rgba="0.55 0.7 0.85 0.2" />
+              <geom name="LFoot_0" type="box" pos="-1.776356839e-18 -0.017 -0.005214884825" size="0.0112 0.0015 0.01628511517" group="3" rgba="0.55 0.7 0.85 0.2" />
+              <geom name="LFoot_2" type="box" pos="1.776356839e-18 0.0173 -0.00515" size="0.0112 0.0015 0.01635" group="3" rgba="0.55 0.7 0.85 0.2" />
+              <geom name="LSole" type="box" pos="0.004 0.007 -0.0265" size="0.038 0.024 0.0015" group="3" rgba="0.55 0.7 0.85 0.2" friction="1 0.01 0.0001" priority="1" />
+              <site name="left_foot_link_sole" pos="0.004 0.007 -0.0265" size="0.038 0.024 0.0015" type="box" rgba="0 0 0 0" />
+            </body>
+          </body>
+        </body>
+      </body>
+      <body name="right_hip_link" pos="-8.215650382e-18 -0.037 0">
+        <joint name="right_hip_roll" type="hinge" axis="1 -2.220446049e-16 -0" range="-0.5585053606 0.1221730476" limited="true" />
+        <inertial pos="0.0003022885069 0.001031392882 -0.03630705126" mass="0.03195589213" fullinertia="1.15723513e-05 1.155664775e-05 4.522427858e-06 9.921224269e-09 -3.522152982e-07 5.479680565e-07" />
+        <geom type="mesh" mesh="right_hip_link_0" rgba="0.6 0.6 0.6 1" contype="0" conaffinity="0" group="2" />
+        <geom type="mesh" mesh="right_hip_link_1" rgba="0.2 0.49 0.73 1" contype="0" conaffinity="0" group="2" />
+        <geom type="mesh" mesh="right_hip_link_2" rgba="0.62 0.65 0.7 1" contype="0" conaffinity="0" group="2" />
+        <geom type="mesh" mesh="right_hip_link_3" rgba="0.53 0.66 0.77 1" contype="0" conaffinity="0" group="2" />
+        <geom type="mesh" mesh="right_hip_link_4" rgba="0.15 0.16 0.19 1" contype="0" conaffinity="0" group="2" />
+        <geom type="mesh" mesh="right_hip_link_5" rgba="0.2 0.2 0.2 1" contype="0" conaffinity="0" group="2" />
+        <geom name="RLink1_0" type="box" pos="-0.0167 0 -0.007314884825" size="0.0018 0.0112 0.01838511517" group="3" rgba="0.55 0.7 0.85 0.2" />
+        <geom name="RLink1_1" type="box" pos="-8.881784197e-19 -8.881784197e-19 -0.02885" size="0.0149 0.01565 0.00715" group="3" rgba="0.55 0.7 0.85 0.2" />
+        <geom name="RLink1_2" type="box" pos="0.01685 0 -0.00725" size="0.00195 0.0112 0.01845" group="3" rgba="0.55 0.7 0.85 0.2" />
+        <geom name="R2Body" type="box" pos="0 0 -0.0449" size="0.0098 0.0125 0.0179" group="3" rgba="0.55 0.7 0.85 0.2" />
+        <body name="right_thigh_link" pos="0 0 -0.054">
+          <joint name="right_hip_pitch" type="hinge" axis="2.220446049e-16 1 0" range="-0.6981317008 0.6981317008" limited="true" />
+          <inertial pos="9.042200369e-08 0.0007301032455 -0.03633973159" mass="0.03186792253" fullinertia="1.268273937e-05 1.04199266e-05 4.520836468e-06 4.403055573e-11 -1.047151681e-10 8.99851495e-07" />
+          <geom type="mesh" mesh="right_thigh_link_0" rgba="0.6 0.6 0.6 1" contype="0" conaffinity="0" group="2" />
+          <geom type="mesh" mesh="right_thigh_link_1" rgba="0.2 0.49 0.73 1" contype="0" conaffinity="0" group="2" />
+          <geom type="mesh" mesh="right_thigh_link_2" rgba="0.62 0.65 0.7 1" contype="0" conaffinity="0" group="2" />
+          <geom type="mesh" mesh="right_thigh_link_3" rgba="0.53 0.66 0.77 1" contype="0" conaffinity="0" group="2" />
+          <geom type="mesh" mesh="right_thigh_link_4" rgba="0.15 0.16 0.19 1" contype="0" conaffinity="0" group="2" />
+          <geom type="mesh" mesh="right_thigh_link_5" rgba="0.2 0.2 0.2 1" contype="0" conaffinity="0" group="2" />
+          <geom name="RLink2_0" type="box" pos="-8.881784197e-19 -0.01685 -0.0124" size="0.01295 0.00195 0.0236" group="3" rgba="0.55 0.7 0.85 0.2" />
+          <geom name="RLink2_1" type="box" pos="8.881784197e-19 0 -0.02885" size="0.01295 0.0149 0.00715" group="3" rgba="0.55 0.7 0.85 0.2" />
+          <geom name="RLink2_2" type="box" pos="2.664535259e-18 0.0167 -0.01246488483" size="0.01295 0.0018 0.02353511517" group="3" rgba="0.55 0.7 0.85 0.2" />
+          <geom name="R3Body" type="box" pos="0 0 -0.0449" size="0.0098 0.0125 0.0179" group="3" rgba="0.55 0.7 0.85 0.2" />
+          <body name="right_shin_link" pos="0 0 -0.054">
+            <joint name="right_knee" type="hinge" axis="2.220446049e-16 1 0" range="-1.047197551 1.047197551" limited="true" />
+            <inertial pos="9.042199337e-08 0.0007301032456 -0.03633973159" mass="0.03186792253" fullinertia="1.268273937e-05 1.04199266e-05 4.520836468e-06 4.403056336e-11 -1.047151739e-10 8.998514951e-07" />
+            <geom type="mesh" mesh="right_shin_link_0" rgba="0.6 0.6 0.6 1" contype="0" conaffinity="0" group="2" />
+            <geom type="mesh" mesh="right_shin_link_1" rgba="0.2 0.49 0.73 1" contype="0" conaffinity="0" group="2" />
+            <geom type="mesh" mesh="right_shin_link_2" rgba="0.62 0.65 0.7 1" contype="0" conaffinity="0" group="2" />
+            <geom type="mesh" mesh="right_shin_link_3" rgba="0.53 0.66 0.77 1" contype="0" conaffinity="0" group="2" />
+            <geom type="mesh" mesh="right_shin_link_4" rgba="0.15 0.16 0.19 1" contype="0" conaffinity="0" group="2" />
+            <geom type="mesh" mesh="right_shin_link_5" rgba="0.2 0.2 0.2 1" contype="0" conaffinity="0" group="2" />
+            <geom name="RLink3_0" type="box" pos="-8.881784197e-19 -0.01685 -0.0124" size="0.01295 0.00195 0.0236" group="3" rgba="0.55 0.7 0.85 0.2" />
+            <geom name="RLink3_1" type="box" pos="8.881784197e-19 0 -0.02885" size="0.01295 0.0149 0.00715" group="3" rgba="0.55 0.7 0.85 0.2" />
+            <geom name="RLink3_2" type="box" pos="2.664535259e-18 0.0167 -0.01246488483" size="0.01295 0.0018 0.02353511517" group="3" rgba="0.55 0.7 0.85 0.2" />
+            <geom name="R4Body" type="box" pos="0 0 -0.0449" size="0.0098 0.0125 0.0179" group="3" rgba="0.55 0.7 0.85 0.2" />
+            <body name="right_foot_link" pos="0 0 -0.054">
+              <joint name="right_ankle" type="hinge" axis="2.220446049e-16 1 0" range="-0.6981317008 0.6981317008" limited="true" />
+              <inertial pos="0.003416305358 -0.006172194743 -0.02148374113" mass="0.02667925962" fullinertia="7.570735832e-06 1.282949416e-05 1.642107424e-05 7.547165005e-08 3.145386561e-07 -3.337911627e-07" />
+              <geom type="mesh" mesh="right_foot_link_0" rgba="0.6 0.6 0.6 1" contype="0" conaffinity="0" group="2" />
+              <geom type="mesh" mesh="right_foot_link_1" rgba="0.2 0.49 0.73 1" contype="0" conaffinity="0" group="2" />
+              <geom type="mesh" mesh="right_foot_link_2" rgba="0.62 0.65 0.7 1" contype="0" conaffinity="0" group="2" />
+              <geom type="mesh" mesh="right_foot_link_3" rgba="0.53 0.66 0.77 1" contype="0" conaffinity="0" group="2" />
+              <geom type="mesh" mesh="right_foot_link_4" rgba="0.13 0.15 0.17 1" contype="0" conaffinity="0" group="2" />
+              <geom name="RFoot_plate" type="box" pos="0.004 -0.00675 -0.02325" size="0.039 0.02525 0.00175" group="3" rgba="0.55 0.7 0.85 0.2" />
+              <geom name="RFoot_0" type="box" pos="-1.776356839e-18 -0.0173 -0.00515" size="0.0112 0.0015 0.01635" group="3" rgba="0.55 0.7 0.85 0.2" />
+              <geom name="RFoot_2" type="box" pos="1.776356839e-18 0.017 -0.005214884825" size="0.0112 0.0015 0.01628511517" group="3" rgba="0.55 0.7 0.85 0.2" />
+              <geom name="RSole" type="box" pos="0.004 -0.007 -0.0265" size="0.038 0.024 0.0015" group="3" rgba="0.55 0.7 0.85 0.2" friction="1 0.01 0.0001" priority="1" />
+              <site name="right_foot_link_sole" pos="0.004 -0.007 -0.0265" size="0.038 0.024 0.0015" type="box" rgba="0 0 0 0" />
+            </body>
+          </body>
+        </body>
+      </body>
+    <geom type="mesh" mesh="guard_visual" rgba=".91 .49 .16 1" contype="0" conaffinity="0" group="2" /><geom name="guard_00" type="capsule" fromto="-0.033 -0.052 0.035 -0.0506 -0.052 0.022" size="0.004" group="3" rgba=".91 .49 .16 .2" friction=".65 .01 .0001" /><geom name="guard_01" type="capsule" fromto="-0.0506 -0.052 0.022 -0.055 -0.052 0.049" size="0.004" group="3" rgba=".91 .49 .16 .2" friction=".65 .01 .0001" /><geom name="guard_02" type="capsule" fromto="-0.055 -0.052 0.049 -0.0396 -0.052 0.078" size="0.004" group="3" rgba=".91 .49 .16 .2" friction=".65 .01 .0001" /><geom name="guard_03" type="capsule" fromto="-0.0396 -0.052 0.078 0 -0.052 0.099" size="0.004" group="3" rgba=".91 .49 .16 .2" friction=".65 .01 .0001" /><geom name="guard_04" type="capsule" fromto="0 -0.052 0.099 0.0396 -0.052 0.078" size="0.004" group="3" rgba=".91 .49 .16 .2" friction=".65 .01 .0001" /><geom name="guard_05" type="capsule" fromto="0.0396 -0.052 0.078 0.055 -0.052 0.049" size="0.004" group="3" rgba=".91 .49 .16 .2" friction=".65 .01 .0001" /><geom name="guard_06" type="capsule" fromto="0.055 -0.052 0.049 0.0506 -0.052 0.022" size="0.004" group="3" rgba=".91 .49 .16 .2" friction=".65 .01 .0001" /><geom name="guard_07" type="capsule" fromto="0.0506 -0.052 0.022 0.033 -0.052 0.035" size="0.004" group="3" rgba=".91 .49 .16 .2" friction=".65 .01 .0001" /><geom name="guard_08" type="capsule" fromto="-0.033 0.052 0.035 -0.0506 0.052 0.022" size="0.004" group="3" rgba=".91 .49 .16 .2" friction=".65 .01 .0001" /><geom name="guard_09" type="capsule" fromto="-0.0506 0.052 0.022 -0.055 0.052 0.049" size="0.004" group="3" rgba=".91 .49 .16 .2" friction=".65 .01 .0001" /><geom name="guard_10" type="capsule" fromto="-0.055 0.052 0.049 -0.0396 0.052 0.078" size="0.004" group="3" rgba=".91 .49 .16 .2" friction=".65 .01 .0001" /><geom name="guard_11" type="capsule" fromto="-0.0396 0.052 0.078 0 0.052 0.099" size="0.004" group="3" rgba=".91 .49 .16 .2" friction=".65 .01 .0001" /><geom name="guard_12" type="capsule" fromto="0 0.052 0.099 0.0396 0.052 0.078" size="0.004" group="3" rgba=".91 .49 .16 .2" friction=".65 .01 .0001" /><geom name="guard_13" type="capsule" fromto="0.0396 0.052 0.078 0.055 0.052 0.049" size="0.004" group="3" rgba=".91 .49 .16 .2" friction=".65 .01 .0001" /><geom name="guard_14" type="capsule" fromto="0.055 0.052 0.049 0.0506 0.052 0.022" size="0.004" group="3" rgba=".91 .49 .16 .2" friction=".65 .01 .0001" /><geom name="guard_15" type="capsule" fromto="0.0506 0.052 0.022 0.033 0.052 0.035" size="0.004" group="3" rgba=".91 .49 .16 .2" friction=".65 .01 .0001" /><geom name="guard_16" type="capsule" fromto="-0.0517 -0.052 0.038 -0.0517 -0.061 0.047" size="0.004" group="3" rgba=".91 .49 .16 .2" friction=".65 .01 .0001" /><geom name="guard_17" type="capsule" fromto="-0.0517 -0.061 0.047 -0.0517 -0.05734 0.065" size="0.004" group="3" rgba=".91 .49 .16 .2" friction=".65 .01 .0001" /><geom name="guard_18" type="capsule" fromto="-0.0517 0.052 0.038 -0.0517 0.061 0.047" size="0.004" group="3" rgba=".91 .49 .16 .2" friction=".65 .01 .0001" /><geom name="guard_19" type="capsule" fromto="-0.0517 0.061 0.047 -0.0517 0.05734 0.065" size="0.004" group="3" rgba=".91 .49 .16 .2" friction=".65 .01 .0001" /><geom name="guard_20" type="capsule" fromto="0.0517 -0.052 0.038 0.0517 -0.061 0.047" size="0.004" group="3" rgba=".91 .49 .16 .2" friction=".65 .01 .0001" /><geom name="guard_21" type="capsule" fromto="0.0517 -0.061 0.047 0.0517 -0.05734 0.065" size="0.004" group="3" rgba=".91 .49 .16 .2" friction=".65 .01 .0001" /><geom name="guard_22" type="capsule" fromto="0.0517 0.052 0.038 0.0517 0.061 0.047" size="0.004" group="3" rgba=".91 .49 .16 .2" friction=".65 .01 .0001" /><geom name="guard_23" type="capsule" fromto="0.0517 0.061 0.047 0.0517 0.05734 0.065" size="0.004" group="3" rgba=".91 .49 .16 .2" friction=".65 .01 .0001" /><geom name="guard_24" type="capsule" fromto="0 -0.052 0.099 0 0.052 0.099" size="0.004" group="3" rgba=".91 .49 .16 .2" friction=".65 .01 .0001" /><geom name="guard_mount_0" type="cylinder" pos="0.025 -0.052 0.03455" size=".007 .00225" group="3" rgba=".91 .49 .16 .2" /><geom name="guard_mount_1" type="cylinder" pos="-0.025 -0.052 0.03455" size=".007 .00225" group="3" rgba=".91 .49 .16 .2" /><geom name="guard_mount_2" type="cylinder" pos="0.025 0.052 0.03455" size=".007 .00225" group="3" rgba=".91 .49 .16 .2" /><geom name="guard_mount_3" type="cylinder" pos="-0.025 0.052 0.03455" size=".007 .00225" group="3" rgba=".91 .49 .16 .2" /></body>
+  </worldbody>
+  <actuator>
+    <motor name="left_hip_roll" joint="left_hip_roll" gear="1" ctrllimited="true" ctrlrange="-0.49 0.49" forcelimited="true" forcerange="-0.49 0.49" />
+    <motor name="left_hip_pitch" joint="left_hip_pitch" gear="1" ctrllimited="true" ctrlrange="-0.49 0.49" forcelimited="true" forcerange="-0.49 0.49" />
+    <motor name="left_knee" joint="left_knee" gear="1" ctrllimited="true" ctrlrange="-0.49 0.49" forcelimited="true" forcerange="-0.49 0.49" />
+    <motor name="left_ankle" joint="left_ankle" gear="1" ctrllimited="true" ctrlrange="-0.49 0.49" forcelimited="true" forcerange="-0.49 0.49" />
+    <motor name="right_hip_roll" joint="right_hip_roll" gear="1" ctrllimited="true" ctrlrange="-0.49 0.49" forcelimited="true" forcerange="-0.49 0.49" />
+    <motor name="right_hip_pitch" joint="right_hip_pitch" gear="1" ctrllimited="true" ctrlrange="-0.49 0.49" forcelimited="true" forcerange="-0.49 0.49" />
+    <motor name="right_knee" joint="right_knee" gear="1" ctrllimited="true" ctrlrange="-0.49 0.49" forcelimited="true" forcerange="-0.49 0.49" />
+    <motor name="right_ankle" joint="right_ankle" gear="1" ctrllimited="true" ctrlrange="-0.49 0.49" forcelimited="true" forcerange="-0.49 0.49" />
+  </actuator>
+  <sensor>
+    <framequat name="imu_quat" objtype="site" objname="imu" />
+    <gyro name="imu_gyro" site="imu" />
+    <accelerometer name="imu_accel" site="imu" />
+    <jointpos name="left_hip_roll_pos" joint="left_hip_roll" />
+    <jointvel name="left_hip_roll_vel" joint="left_hip_roll" />
+    <jointpos name="left_hip_pitch_pos" joint="left_hip_pitch" />
+    <jointvel name="left_hip_pitch_vel" joint="left_hip_pitch" />
+    <jointpos name="left_knee_pos" joint="left_knee" />
+    <jointvel name="left_knee_vel" joint="left_knee" />
+    <jointpos name="left_ankle_pos" joint="left_ankle" />
+    <jointvel name="left_ankle_vel" joint="left_ankle" />
+    <jointpos name="right_hip_roll_pos" joint="right_hip_roll" />
+    <jointvel name="right_hip_roll_vel" joint="right_hip_roll" />
+    <jointpos name="right_hip_pitch_pos" joint="right_hip_pitch" />
+    <jointvel name="right_hip_pitch_vel" joint="right_hip_pitch" />
+    <jointpos name="right_knee_pos" joint="right_knee" />
+    <jointvel name="right_knee_vel" joint="right_knee" />
+    <jointpos name="right_ankle_pos" joint="right_ankle" />
+    <jointvel name="right_ankle_vel" joint="right_ankle" />
+    <touch name="left_foot_link_touch" site="left_foot_link_sole" />
+    <touch name="right_foot_link_touch" site="right_foot_link_sole" />
+  </sensor>
+  <keyframe>
+    <key name="neutral" qpos="0 0 0.192 1 0 0 0 0 0 0 0 0 0 0 0" />
+    <key name="home" qpos="0 0 0.1891399409 1 0 0 0 0 -0.2094395102 0.4188790205 -0.2094395102 0 -0.2094395102 0.4188790205 -0.2094395102" />
+  </keyframe>
+</mujoco>

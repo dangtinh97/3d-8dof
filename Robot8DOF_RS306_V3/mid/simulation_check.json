@@ -1,0 +1,14 @@
+{
+  "model": "mid/scene.xml",
+  "mass_total_g": 522.1340361915863,
+  "stand_seconds": 3.0,
+  "stand_reason": "",
+  "nq": 15,
+  "nu": 8,
+  "joint_limits": "unchanged V2",
+  "torso_com_m": [
+    0.006791582796247051,
+    -0.0002901449290239632,
+    0.04372067976356723
+  ]
+}

@@ -1,0 +1,208 @@
+{
+  "status": "CAD prototype; physical fit and load untested",
+  "object_count": 93,
+  "servo_count": 8,
+  "dof": 8,
+  "bounding_mm": [
+    138.0,
+    81.0,
+    280.9
+  ],
+  "neutral_intersections": [],
+  "printed_volume_cm3": 179.72,
+  "print": [
+    {
+      "name": "LLink1.stl",
+      "volume_mm3": 9980.01,
+      "facets": 6160
+    },
+    {
+      "name": "LLink2.stl",
+      "volume_mm3": 9872.73,
+      "facets": 6168
+    },
+    {
+      "name": "LLink3.stl",
+      "volume_mm3": 9872.73,
+      "facets": 6168
+    },
+    {
+      "name": "LFoot.stl",
+      "volume_mm3": 15947.21,
+      "facets": 5872
+    },
+    {
+      "name": "LSole.stl",
+      "volume_mm3": 10754.78,
+      "facets": 1436
+    },
+    {
+      "name": "RLink1.stl",
+      "volume_mm3": 9980.01,
+      "facets": 6160
+    },
+    {
+      "name": "RLink2.stl",
+      "volume_mm3": 9872.73,
+      "facets": 6160
+    },
+    {
+      "name": "RLink3.stl",
+      "volume_mm3": 9872.73,
+      "facets": 6160
+    },
+    {
+      "name": "RFoot.stl",
+      "volume_mm3": 15947.21,
+      "facets": 5864
+    },
+    {
+      "name": "RSole.stl",
+      "volume_mm3": 10754.78,
+      "facets": 1436
+    },
+    {
+      "name": "Pelvis.stl",
+      "volume_mm3": 40011.07,
+      "facets": 7468
+    },
+    {
+      "name": "IMUMount.stl",
+      "volume_mm3": 856.73,
+      "facets": 1148
+    },
+    {
+      "name": "ServoPowerMount.stl",
+      "volume_mm3": 1030.4,
+      "facets": 52
+    },
+    {
+      "name": "LogicPowerMount.stl",
+      "volume_mm3": 1030.4,
+      "facets": 52
+    },
+    {
+      "name": "HeadStand.stl",
+      "volume_mm3": 2609.6,
+      "facets": 580
+    },
+    {
+      "name": "DisplayBezel.stl",
+      "volume_mm3": 12306.58,
+      "facets": 4920
+    },
+    {
+      "name": "DisplayBack.stl",
+      "volume_mm3": 9022.39,
+      "facets": 7160
+    }
+  ],
+  "parameters": {
+    "flange_mm": 2.5,
+    "horn_plane_span_mm": 31.3,
+    "drive_diameter_compensation_mm": 0.2,
+    "free_bore_mm": 6.0,
+    "joint_centers": {
+      "L": [
+        {
+          "world_mm": [
+            37.0,
+            0.0,
+            190.0
+          ],
+          "axis": [
+            -0.0,
+            -1.0,
+            -0.0
+          ]
+        },
+        {
+          "world_mm": [
+            37.0,
+            0.0,
+            136.0
+          ],
+          "axis": [
+            1.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "world_mm": [
+            37.0,
+            0.0,
+            82.0
+          ],
+          "axis": [
+            1.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "world_mm": [
+            37.0,
+            0.0,
+            28.0
+          ],
+          "axis": [
+            1.0,
+            0.0,
+            0.0
+          ]
+        }
+      ],
+      "R": [
+        {
+          "world_mm": [
+            -37.0,
+            0.0,
+            190.0
+          ],
+          "axis": [
+            -0.0,
+            -1.0,
+            -0.0
+          ]
+        },
+        {
+          "world_mm": [
+            -37.0,
+            0.0,
+            136.0
+          ],
+          "axis": [
+            -1.0,
+            -0.0,
+            -0.0
+          ]
+        },
+        {
+          "world_mm": [
+            -37.0,
+            0.0,
+            82.0
+          ],
+          "axis": [
+            -1.0,
+            -0.0,
+            -0.0
+          ]
+        },
+        {
+          "world_mm": [
+            -37.0,
+            0.0,
+            28.0
+          ],
+          "axis": [
+            -1.0,
+            -0.0,
+            -0.0
+          ]
+        }
+      ]
+    }
+  }
+}

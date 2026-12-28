@@ -1,0 +1,20 @@
+import FreeCAD as A
+import json
+from pathlib import Path
+H=Path(__file__).resolve().parent
+colors={'structure':(.52,.66,.76),'body':(.12,.13,.15),'hardware':(.65,.67,.70),'shaft':(.65,.67,.70),'axle':(.12,.13,.15),'horn':(.18,.46,.74),'electronics':(.08,.39,.24),'cable':(.07,.09,.11),'pad':(.07,.09,.11),'strap':(.07,.09,.11),'display':(.1,.7,.8),'guard':(.91,.49,.16)}
+for name in ('compact','mid'):
+ p=H/name/f'Robot8DOF_RS306_V3_{name}.FCStd'
+ if not p.exists():continue
+ d=A.openDocument(str(p));res=[]
+ for o in d.Objects:
+  if o.TypeId!='Part::Feature':continue
+  c=colors.get(getattr(o,'MechanicalRole',''),(.52,.66,.76))
+  if 'FreeHorn' in o.Name:c=(.25,.65,.46)
+  if o.Name=='Battery':c=(.25,.35,.60)
+  if o.Name in ('DisplayBack','DisplayBezel','HeadStand'):c=(.13,.19,.25)
+  if o.Name=='TouchGlass':c=(.07,.1,.15)
+  v,f=o.Shape.tessellate(.27)
+  res.append({'name':o.Name,'color':c,'v':[[p.x,p.y,p.z] for p in v],'f':f})
+ (Path('/tmp')/f'rs306-v3-{name}-mesh.json').write_text(json.dumps(res))
+ A.closeDocument(d.Name)

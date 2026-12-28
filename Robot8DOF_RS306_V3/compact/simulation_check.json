@@ -1,0 +1,14 @@
+{
+  "model": "compact/scene.xml",
+  "mass_total_g": 512.1254688278788,
+  "stand_seconds": 3.0,
+  "stand_reason": "",
+  "nq": 15,
+  "nu": 8,
+  "joint_limits": "unchanged V2",
+  "torso_com_m": [
+    0.007043706797755709,
+    -0.0002949739404444149,
+    0.043418905074990084
+  ]
+}
