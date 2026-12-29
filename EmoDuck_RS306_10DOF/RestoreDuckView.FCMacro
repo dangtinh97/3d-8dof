@@ -1,0 +1,12 @@
+"""Desktop fallback: open an EmoDuck FCStd, then run this macro to restore the view."""
+import FreeCAD as A
+import FreeCADGui as G
+d=A.ActiveDocument
+if not d or not d.getObject('L5Body'):raise RuntimeError('Open EmoDuck_RS306_10DOF first')
+for o in d.Objects:
+    if o.TypeId=='App::DocumentObjectGroup':
+        o.ViewObject.Visibility=True
+    elif o.TypeId=='Part::Feature':
+        o.ViewObject.ShapeColor=tuple(map(float,getattr(o,'RGB','0.72,0.77,0.79').split(',')))
+        o.ViewObject.DisplayMode='Shaded';o.ViewObject.Visibility=True
+v=G.activeDocument().activeView();v.viewAxonometric();v.fitAll();d.recompute();d.save()

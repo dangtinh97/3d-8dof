@@ -1,0 +1,132 @@
+{
+  "freecad_part_features": 59,
+  "servo_count": 8,
+  "drive_horns": 8,
+  "free_horns_original": 0,
+  "free_horns_printed": 0,
+  "step_solids": 147,
+  "screw_clearance_holes_checked": 32,
+  "drive_recesses_checked": 8,
+  "stl": [
+    {
+      "name": "STL/BaseChassis.stl",
+      "watertight": true,
+      "facets": 11908,
+      "mesh_volume_cm3": 29.589
+    },
+    {
+      "name": "STL/FLCoxa.stl",
+      "watertight": true,
+      "facets": 4764,
+      "mesh_volume_cm3": 10.568
+    },
+    {
+      "name": "STL/FLTibia.stl",
+      "watertight": true,
+      "facets": 3312,
+      "mesh_volume_cm3": 7.727
+    },
+    {
+      "name": "STL/FRCoxa.stl",
+      "watertight": true,
+      "facets": 4764,
+      "mesh_volume_cm3": 10.568
+    },
+    {
+      "name": "STL/FRTibia.stl",
+      "watertight": true,
+      "facets": 3312,
+      "mesh_volume_cm3": 7.727
+    },
+    {
+      "name": "STL/IMUStandL.stl",
+      "watertight": true,
+      "facets": 504,
+      "mesh_volume_cm3": 0.047
+    },
+    {
+      "name": "STL/IMUStandR.stl",
+      "watertight": true,
+      "facets": 504,
+      "mesh_volume_cm3": 0.047
+    },
+    {
+      "name": "STL/RLCoxa.stl",
+      "watertight": true,
+      "facets": 4762,
+      "mesh_volume_cm3": 10.568
+    },
+    {
+      "name": "STL/RLTibia.stl",
+      "watertight": true,
+      "facets": 3312,
+      "mesh_volume_cm3": 7.727
+    },
+    {
+      "name": "STL/RRCoxa.stl",
+      "watertight": true,
+      "facets": 4762,
+      "mesh_volume_cm3": 10.568
+    },
+    {
+      "name": "STL/RRTibia.stl",
+      "watertight": true,
+      "facets": 3312,
+      "mesh_volume_cm3": 7.727
+    },
+    {
+      "name": "STL/ScreenMount.stl",
+      "watertight": true,
+      "facets": 4664,
+      "mesh_volume_cm3": 12.581
+    },
+    {
+      "name": "FitTests/CaseTailSocket.stl",
+      "watertight": true,
+      "facets": 2108,
+      "mesh_volume_cm3": 4.873
+    },
+    {
+      "name": "FitTests/DriveHorn_Face.stl",
+      "watertight": true,
+      "facets": 1956,
+      "mesh_volume_cm3": 2.658
+    },
+    {
+      "name": "FitTests/ForkSpan_30p5.stl",
+      "watertight": true,
+      "facets": 2172,
+      "mesh_volume_cm3": 4.293
+    },
+    {
+      "name": "FitTests/RearPad_D6p0.stl",
+      "watertight": true,
+      "facets": 456,
+      "mesh_volume_cm3": 0.562
+    },
+    {
+      "name": "FitTests/RearPad_D6p25.stl",
+      "watertight": true,
+      "facets": 456,
+      "mesh_volume_cm3": 0.568
+    },
+    {
+      "name": "FitTests/RearPad_D6p5.stl",
+      "watertight": true,
+      "facets": 456,
+      "mesh_volume_cm3": 0.575
+    },
+    {
+      "name": "FitTests/RearPad_D6p75.stl",
+      "watertight": true,
+      "facets": 464,
+      "mesh_volume_cm3": 0.582
+    },
+    {
+      "name": "FitTests/RearPad_D7p0.stl",
+      "watertight": true,
+      "facets": 464,
+      "mesh_volume_cm3": 0.589
+    }
+  ]
+}

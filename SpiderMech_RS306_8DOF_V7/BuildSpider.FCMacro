@@ -1,0 +1,419 @@
+"""V7: verified ES3C28P outline and GY-521 module mounting; 4 yaw / 4 pitch.
+FreeCAD Python 1.1, mm; the project is a fit-test prototype, not production CAD.
+"""
+import os,math,json,runpy
+from pathlib import Path
+import FreeCAD as A, Part, MeshPart, Import
+H=Path(__file__).resolve().parent
+S=runpy.run_path(str(H.parent/'EmoDuck_RS306_10DOF'/'BuildDuck.FCMacro'),run_name='shared')
+G=S['servo_geo'].__globals__
+V=A.Vector;X=V(1,0,0);Y=V(0,1,0);Z=V(0,0,1)
+box=G['box'];cyl=G['cyl'];rounded=G['rounded'];unite=G['unite'];transform=G['transform'];joint=G['local_joint'];move=G['move_s'];grp=G['grp'];obj=G['obj']
+D=float(os.getenv('SPIDER_DRIVE_FACE','16.0'));F=float(os.getenv('SPIDER_FREE_FACE','14.5'))
+PCD=13.4; OD=18.6; RECESS=1.5; SEAT_OD=19.1; HEAD_OD=26.0; TIBIA_T=6.5; PAD_OD=float(os.getenv('SPIDER_REAR_PAD_OD','6.5')); PAD_HEIGHT=3.2; WIRE_SLOT=3.4
+G.update(D_FACE=D,F_FACE=F,DRIVE_PCD=PCD,DRIVE_OD=OD)
+G['ITEMS'].clear();G['PRINT'].clear()
+# conservative case envelope (nominal Rev B) from actual photos and prior CAD.
+GEOS=G['servo_geo']()
+SOCKET=G['case_socket_local']()
+BLUE=(.11,.48,.69); BLACK=(.10,.11,.13); SILVER=(.70,.74,.78); PCB=(.12,.40,.32); DARK=(.18,.23,.28)
+doc=A.newDocument('SpiderV7');doc.Label='SpiderMech V7 • nhen1 / 8 RS306MD'
+G['doc']=doc
+W=3.6; HIPZ=60.; HX=40.; HY=29.; L1=51.; KNEEZ=60.
+J=[]; legs=[]; baseparts=[]
+def xyz(v): return [float(v.x),float(v.y),float(v.z)]
+def poly(o,u,v,pts,extr,rad=0):
+    pp=[o+u*x+v*y for x,y in pts];s=Part.Face(Part.makePolygon(pp+[pp[0]])).extrude(extr)
+    if rad:
+        try:
+            e=[e for e in s.Edges if len(e.Vertexes)==2 and (e.Vertexes[1].Point-e.Vertexes[0].Point).cross(extr).Length<1e-4]
+            t=s.makeFillet(rad,e)
+            if t.isValid() and len(t.Solids)==1:s=t
+        except Exception:pass
+    return s
+def one(s,name):
+    s=s.removeSplitter()
+    assert s.isValid() and len(s.Solids)==1,(name,len(s.Solids))
+    return s
+def disk_holes(s,sg,p,n,u,v,depth):
+    # Four actual drive holes installed diagonally; radial slots absorb photograph
+    # uncertainty, and the large center access leaves the retaining screw exposed.
+    s=s.cut(cyl(6.0 if sg>0 else 7.0,depth,p,n))
+    for aa in (-1,1):
+        for bb in (-1,1):
+            direction=(u*aa+v*bb)/math.sqrt(2)
+            radius=PCD/2 if sg>0 else 4.4*math.sqrt(2)
+            diam=3.3 if sg>0 else 2.2
+            shift=.35 if sg>0 else .25
+            for delta in (-shift,0,shift):
+                s=s.cut(cyl(diam,depth,p+direction*(radius+delta),n))
+    return s
+def horn_seat(s,face,n):
+    # Pocket opens toward the servo. The floor remains at the original
+    # horn outer mating face, preserving the joint stack and axis position.
+    return s.cut(cyl(SEAT_OD,RECESS+.1,face-n*(RECESS+.1),n))
+def rear_pad(s,p,axis,r,a,diam=PAD_OD):
+    # Rear face is flat per user. A small integral raised axial stop, not
+    # a bearing and not a pin forced into the cable outlet. Leave 0.3 mm
+    # nominal clearance to the modeled flat rear cover (local -11 mm).
+    face=p-axis*F
+    boss=cyl(diam,PAD_HEIGHT+.15,face-axis*.15,axis)
+    s=unite([s,boss],'integrated rear support pad')
+    # Open cable path cut through pad and cheek to the inboard edge.
+    # No enclosed bolt hole. The mouth follows the radial assembly path.
+    o=face-axis*(W+.1)
+    gap=poly(o,r,a,[(-15,-WIRE_SLOT/2),(1.8,-WIRE_SLOT/2),(1.8,WIRE_SLOT/2),(-15,WIRE_SLOT/2)],axis*(W+PAD_HEIGHT+.2))
+    gap=gap.fuse(cyl(WIRE_SLOT,W+PAD_HEIGHT+.2,o,axis))
+    return one(s.cut(gap),'integrated open cable pad')
+def open_hip_seat(s,p,axis,r,a):
+    face=p+axis*D
+    s=horn_seat(s,face,axis)
+    # Open only the 1.5 mm pocket towards the inboard edge, not the
+    # upper floor. Allows the U to slide onto the metal horn radially
+    # without bending the fixed rear pad; central screw installed after.
+    o=face-axis*(RECESS+.1)
+    channel=poly(o,r,a,[(-17,-SEAT_OD/2),(0,-SEAT_OD/2),(0,SEAT_OD/2),(-17,SEAT_OD/2)],axis*(RECESS+.1))
+    return one(s.cut(channel),'side-entry horn pocket')
+def motor(j,g,parent,child,tag,orig=False,free_support=False):
+    b,sc,shaft,axle,dr,fr,ret=GEOS
+    # No loose free horn and no proxy protruding back axle. User reported flat rear.
+    gg=grp(g,tag+'Joint',tag+' / RS306MD-DF')
+    for suffix,shape,c,link,role,label in [
+        ('Body',b,BLACK,parent,'body','RS306MD-DF • flat rear face reference'),
+        ('CaseScrews',sc,SILVER,parent,'hardware','Case screws (reference)'),
+        ('Shaft',shaft,SILVER,child,'shaft','25T output / reference'),
+        ('DriveHorn',dr,SILVER,child,'horn','Real aluminum 25T horn Ø18.6 / 4 slots'),
+        ('CenterScrew',ret,SILVER,child,'hardware','Retaining screw / reference')]:
+        obj(gg,tag+suffix,label,move(shape,j),c,link,role)
+def hip_yoke(j,k,r,a):
+    p=j['p'];axis=j['axis'];side=r.cross(axis)
+    face=p+axis*D;o=face-axis*RECESS;thick=W+RECESS
+    upper=unite([cyl(HEAD_OD,thick,o,axis),poly(o,r,a,[(0,-11),(10,-11),(22,-9.5),(26,-9.5),(26,9.5),(22,9.5),(10,11),(0,11)],axis*thick,1.6)],'drive ear')
+    upper=open_hip_seat(upper,p,axis,r,a)
+    upper=one(disk_holes(upper,1,face-axis*.1,axis,r,side,W+.2),'M3 drive ear')
+    o=p-axis*F
+    # Small rounded fork end instead of the redundant Ø24 disk and M2 pattern.
+    lower=unite([cyl(15,W,o,-axis),poly(o,r,a,[(0,-7.2),(10,-8),(22,-9.5),(26,-9.5),(26,9.5),(22,9.5),(10,8),(0,7.2)],-axis*W,1.3)],'simple support cheek')
+    lower=rear_pad(lower,p,axis,r,a)
+    block=poly(p+axis*(-F-W+.3),r,a,[(20.5,-10),(23.5,-10),(23.5,10),(20.5,10)],axis*(D+F+2*W-.6))
+    # Lower cheek cable passage and open-top cable clip at the knee tail cradle.
+    n=-k['axis']
+    slot=poly(p-Z*(F+W+.1),r,n,[(10.5,-.25),(17.5,-.25),(17.5,5.25),(10.5,5.25)],Z*(W+.2),1.6)
+    lower=one(lower.cut(slot),'coxa lower cable window')
+    clip=poly(p+r*27.7+n*14.8-Z*4.5,n,Z,[(0,0),(9.5,0),(9.5,9),(0,9)],r*5.0,1.0)
+    clip=clip.cut(cyl(5.5,5.2,p+r*27.6+n*19.7,r))
+    mouth=poly(p+r*27.6+n*19.7,n,Z,[(-1.9,0),(1.9,0),(1.9,5),(-1.9,5)],r*5.2)
+    clip=clip.cut(mouth)
+    return one(unite([upper,lower,block,move(SOCKET,k),clip],'coxa yoke with cable guide'),'coxa')
+def lower(k,r,a):
+    p=k['p'];axis=k['axis']
+    # Single cheek, directly fastened to the real aluminum 25T drive horn.
+    # No second arm or printed free horn on the knee. The flat 6.5 mm web
+    # follows the reference silhouette, with three open windows and eyelet.
+    T=TIBIA_T
+    dz=-54.;dx=math.sqrt(70**2-dz**2)
+    # Smooth Bezier centerline and tapered web, with windows wholly inside the
+    # outer profile. A curved silhouette rather than a saw-tooth cutout edge.
+    def center(t):
+        f=1-t
+        return (3*f*f*t*18+3*f*t*t*39+t*t*t*dx,
+                3*f*f*t*(-7)+3*f*t*t*(-32)+t*t*t*dz)
+    def edge(t,sign,inset=0):
+        x,z=center(t);a0=center(max(0,t-.001));b0=center(min(1,t+.001))
+        tx,tz=b0[0]-a0[0],b0[1]-a0[1];l=math.hypot(tx,tz)
+        hw=10.0-4.0*t-inset
+        return (x-sign*tz/l*hw,z+sign*tx/l*hw)
+    ps=[edge(i/32,1) for i in range(33)]+[edge(i/32,-1) for i in reversed(range(33))]
+    face=p+axis*D;o=face-axis*RECESS
+    foot=p+r*dx+Z*dz
+    silhouette=unite([poly(o,r,Z,ps,axis*T),cyl(HEAD_OD,T,o,axis),cyl(12,T,foot+axis*(D-RECESS),axis)],'single curved tibia')
+    for i,(t0,t1) in enumerate(((.24,.43),(.47,.66),(.70,.88))):
+        sign=1 if i%2==0 else -1
+        win=[edge(t0,sign,3.5),edge(t1,sign,3.5),edge((t0+t1)/2,-sign,3.5)]
+        silhouette=silhouette.cut(poly(o-axis*.1,r,Z,win,axis*(T+.2),.8))
+    s=horn_seat(silhouette,face,axis)
+    s=disk_holes(s,1,face-axis*.1,axis,k['near'],k['near'].cross(axis),T-RECESS+.2)
+    s=one(s.cut(cyl(5.2,T+.2,foot+axis*(D-RECESS-.1),axis)),'single tibia / toe hole')
+    foot=foot+axis*(D-RECESS+T/2)
+    return s,foot
+body=grp(None,'Chassis','Flat H chassis / electronics')
+for idx,(tag,sx,sy) in enumerate([('FL',1,1),('FR',1,-1),('RL',-1,1),('RR',-1,-1)]):
+    r=V(sx,sy,0);r.normalize();a=Z.cross(r)
+    p=V(sx*HX,sy*HY,HIPZ);q=p+r*L1
+    j=joint(tag,0,p,Z,r); k=joint(tag,1,q,a*(sx*sy),r)
+    g=grp(None,tag+'Leg',tag+' • hip yaw + knee pitch')
+    l1=tag+'_coxa';l2=tag+'_tibia'
+    motor(j,g,'base',l1,tag+'1')
+    motor(k,g,l1,l2,tag+'2',free_support=False)
+    c=hip_yoke(j,k,r,a);t,foot=lower(k,r,a)
+    obj(g,tag+'Coxa','Coxa U / recessed M3 / integral open rear pad',c,BLUE,l1,'structure',True)
+    obj(g,tag+'Tibia','Single-sided 6.5 mm tibia / recessed M3 / 70 mm',t,BLUE,l2,'structure',True)
+    baseparts.append(move(SOCKET,j))
+    J.extend([dict(name=tag+'_yaw',p=xyz(p),axis=xyz(Z),parent='base',child=l1),dict(name=tag+'_pitch',p=xyz(q),axis=xyz(k['axis']),parent=l1,child=l2)])
+    legs.append(dict(leg=tag,hip=xyz(p),knee=xyz(q),toe=xyz(foot)))
+    print(tag,'done',flush=True)
+# Reference H plate: 105 x 80 nominal, 4 mm thick. Cut open actuator bays
+# to accept real RS306 cases instead of fake RC mounting ears.
+z=HIPZ-2
+# Rounded corner lobes surround the actual case instead of cutting open
+# notches in the outline. The 105×80 visual target must grow slightly to
+# leave a real wall around each diagonal motor.
+base=rounded(-23,-24,z,46,48,4,5)
+lobes=[]
+for leg in legs:
+    p=V(*leg['hip']);r=V(math.copysign(1,p.x),math.copysign(1,p.y),0);r.normalize();a=Z.cross(r)
+    o=V(p.x,p.y,z)
+    lobe=poly(o,r,a,[(-32,-14), (13,-14),(13,14),(-32,14)],Z*4,3.8)
+    lobes.append(lobe)
+base=unite([base]+lobes,'closed rounded H bays')
+for leg in legs:
+    p=V(*leg['hip']);r=V(math.copysign(1,p.x),math.copysign(1,p.y),0);r.normalize();a=Z.cross(r)
+    bay=poly(V(p.x,p.y,z-.1),r,a,[(-27.6,-10.3),(9.4,-10.3),(9.4,10.3),(-27.6,10.3)],Z*4.2,2)
+    base=base.cut(bay)
+# Slots in the central web for cable / servo supply straps.
+for yy in (-10,10):
+    for xx in (-10,10):
+        base=base.cut(rounded(xx-5,yy*1.2-3.25,z-.1,10,6.5,4.2,2.0))
+# Outer pockets can produce disconnected slivers; retain only the central
+# web and attach actual servo tail cups with deliberate overlap.
+print('plate solids',len(base.Solids),flush=True)
+base=unite([base]+baseparts,'flat chassis with 4 servo mounts')
+# Four holes for separate tilted display bracket, and IMU pilot holes.
+for xx in (-4.5,4.5):
+    for yy in (-18,18):base=base.cut(cyl(3.2,4.2,V(xx,yy,z-.1)))
+# GY-521: 20.26185 x 15.56012 PCB, two nominal Ø3 holes on one edge.
+# Nominal 15.24 mm pitch from the drawing grid; accommodate clone variation.
+IMU_W=15.56;IMU_L=20.26;IMU_PITCH=15.24;IMU_EDGE=2.54
+IMU_MOUNTS=[(0,yy) for yy in (-IMU_PITCH/2,IMU_PITCH/2)]
+IMU_Z=66.0
+# Integral 4 mm raised bosses on the upper web, with M2.5 clearance slots.
+base=unite([base]+[cyl(7,4.15,V(xx,yy,61.85)) for xx,yy in IMU_MOUNTS],'integral IMU bosses')
+for xx,yy in IMU_MOUNTS:
+    base=base.cut(rounded(xx-1.65,yy-2.05,z-.1,3.3,4.1,IMU_Z-z+.2,1.5))
+BATT_MOUNTS=[(xx,yy) for xx in (-10.5,10.5) for yy in (-24.5,24.5)]
+DECK_MOUNTS=[(-9.5,yy) for yy in (-4.5,4.5)]
+base=unite([base]+[cyl(9,4,V(xx,yy,z)) for xx,yy in BATT_MOUNTS],'chassis battery mounting ears')
+for xx,yy in BATT_MOUNTS+DECK_MOUNTS:
+    base=base.cut(cyl(3.3,4.2,V(xx,yy,z-.1)))
+base=one(base,'chassis')
+obj(body,'BaseChassis','H chassis · 4 actual actuator bays',base,BLUE,'base','structure',True)
+# Bare screen; a tilted, open rear mounting frame from reference. No enclosure.
+# LCDWIKI CR2025-MI6872 V1.0 p12: PCB 86 x 50 x 1.6, R3.5, hole grid 78 x 42, Ø3.2.
+theta=math.radians(25);u=Y;v=V(-math.sin(theta),0,math.cos(theta));n=u.cross(v)
+P=V(5,0,103);R=A.Rotation(u,v,n,'ZXY')
+def screen(s):return transform(s,R,P)
+pcb=rounded(-43,-25,0,86,50,1.6,3.5)
+for xx in (-39,39):
+    for yy in (-21,21):pcb=pcb.cut(cyl(3.2,1.8,V(xx,yy,-.1)))
+obj(body,'DisplayPCB','ES3C28P • PCB 86 x 50 x 1.6; mounting 78 x 42 / Ø3.2',screen(pcb),PCB,'base','electronics')
+# 69.2 x 50 cover, 5.9 mm from PCB back to front; AA 57.6 x 43.2.
+obj(body,'Display','ES3C28P LCD + capacitive touch / 69.2 x 50',screen(rounded(-34.38,-25,1.6,69.2,50,4.3,.5)),BLACK,'base','electronics')
+obj(body,'DisplayActiveArea','LCD active area 57.6 x 43.2',screen(box(3.08-28.8,-21.8,5.9,57.6,43.2,.05)),(.045,.075,.095),'base','electronics')
+# Keepouts are assumptions because no photograph of PCB rear was supplied.
+obj(body,'DisplayElectronics','Rear electronics keepout, SMD max 4.7 mm (outline drawing)',screen(box(-33,-19,-4.7,66,38,4.7)),DARK,'base','electronics')
+# USB-C/RESET/BOOT representative shells: orientation from rear view;
+# connector dimensions are clearance envelopes, not a precise populated PCB model.
+obj(body,'DisplayUSB','USB-C access / representative rear connector',screen(rounded(36.2,-4.6,-3.8,7.2,9.2,3.8,.7)),SILVER,'base','electronics')
+for yy,tag in ((-11.6,'Boot'),(11.6,'Reset')):
+    obj(body,'Display'+tag,'Side-edge pushbutton envelope',screen(box(39,yy-1.6,-2.4,3.8,3.2,2.4)),DARK,'base','electronics')
+obj(body,'DisplayCell','Existing small 3.7 V cell • envelope 30 × 20 × 5',screen(rounded(-31,-6,-10,30,20,5,2)),SILVER,'base','electronics')
+obj(body,'DisplaySpeaker','Existing speaker • envelope Ø20 × 5',screen(cyl(20,5,V(16,4,-10))),BLACK,'base','electronics')
+# ring behind PCB, rear of all component envelopes; four screw bosses.
+frame=rounded(-44,-26,-13,88,52,3.2,3)
+frame=frame.cut(rounded(-35,-17,-13.1,70,34,3.4,3))
+bosses=[]
+for xx in (-39,39):
+    for yy in (-21,21):bosses.append(cyl(7,-(-13),V(xx,yy,-13)))
+frame=unite([frame]+bosses,'display rear frame')
+for xx in (-39,39):
+    for yy in (-21,21):frame=frame.cut(cyl(3.3,13.2,V(xx,yy,-13.1)))
+frame=screen(frame)
+# Two small triangular brackets extend from the lower frame to central plate.
+# Feet on the base are kept inside the hip actuator bays.
+supports=[]
+for sy in (-1,1):
+    yy=sy*18
+    foot=rounded(-7,yy-4,62,14,8,3.4,2)
+    back=P-v*21-n*12.1+u*yy
+    top=P-v*10-n*13.0+u*yy
+    # Side gusset; overlap the bottom ring, not the display components.
+    web=poly(V(0,yy-3,0),X,Z,[(-6.8,64),(6.8,64),(6.8,77),(back.x+2,back.z+1),(top.x+1,top.z),(top.x-4,top.z),(-6.8,77)],Y*6,1.4)
+    
+    supports.extend([foot,web])
+mount=unite([frame]+supports,'single open ES3C28P bracket')
+for xx in (-4.5,4.5):
+    for yy in (-18,18):mount=mount.cut(cyl(3.2,3.6,V(xx,yy,61.9)))
+mount=one(mount,'screen bracket')
+obj(body,'ScreenMount','Open display bracket / 4 × M3 (Ø3.3) on 78 × 42 grid',mount,BLUE,'base','structure',True)
+# Confirmed GY-521 blue 8-pin board. Two holes share an edge; the PCB
+# sits above the base, with solder/connector clearance. No loose spacers.
+imu=rounded(-IMU_EDGE,-IMU_L/2,IMU_Z,IMU_W,IMU_L,1.6,.3)
+for xx,yy in IMU_MOUNTS:imu=imu.cut(cyl(3.0,1.8,V(xx,yy,IMU_Z-.1)))
+header_x=IMU_W-IMU_EDGE-1.5
+for i in range(8):
+    yy=(i-3.5)*2.54
+    imu=imu.cut(cyl(1.0,1.8,V(header_x,yy,IMU_Z-.1)))
+obj(body,'IMU','GY-521 MPU6050 / 20.26 x 15.56 / two Ø3.0 holes',imu,(.08,.32,.78),'base','electronics')
+obj(body,'IMUChip','MPU6050 QFN, approximate component position',box(3.3,-2,IMU_Z+1.6,4,4,.9),BLACK,'base','electronics')
+# Eight 2.54-mm headers; conventional vertical header as fit reference.
+header=box(header_x-1.25,-10.13,IMU_Z+1.6,2.5,20.26,2.5)
+pins=[]
+for i in range(8):
+    yy=(i-3.5)*2.54
+    pin=box(header_x-.32,yy-.32,IMU_Z-1.0,.64,.64,10.5)
+    pins.append(pin);header=header.cut(pin)
+obj(body,'IMUHeader','GY-521 1x8 header / 2.54 pitch',header,BLACK,'base','electronics')
+obj(body,'IMUPins','GY-521 8 pin reference',Part.makeCompound(pins),SILVER,'base','electronics')
+# Schematic auxiliary components to distinguish from a plain envelope.
+obj(body,'IMURegulator','GY-521 regulator / approximate location',box(3.5,5,IMU_Z+1.6,3,1.8,1.2),BLACK,'base','electronics')
+# Removable open cradle: provisional 70 x 40 x 21 mm assembled 2S pack.
+tray=rounded(-38,-22,18.5,76,44,2.7,3.4)
+rails=[rounded(-35,-22,21.0,70,1.8,5,0.8),rounded(-35,20.2,21.0,70,1.8,5,.8)]
+for xx in (-37.5,35.3):
+    for yy in (-19.5,7.5):
+        rails.append(rounded(xx,yy,21,2.2,12,5.2,1.0))
+for xx,yy in BATT_MOUNTS:
+    rails.extend([cyl(8.0,3.5,V(xx,yy,18.5)),cyl(7.0,37.3,V(xx,yy,20.7))])
+tray=unite([tray]+rails,'one removable battery cradle')
+for xx,yy in BATT_MOUNTS:
+    tray=tray.cut(cyl(2.7,9.2,V(xx,yy,48.9)))
+for xx in (-20,20):
+    for yy in (-17.8,17.8):
+        tray=tray.cut(rounded(xx-5,yy-1.75,18.4,10,3.5,2.9,1.5))
+tray=one(tray,'battery cradle')
+obj(body,'BatteryTray','Removable 2S 18650 cradle / four M3 mount points / strap slots',tray,BLUE,'base','structure',True)
+for yy,tag in ((-10,'A'),(10,'B')):
+    cell=cyl(19,69,V(-34.5,yy,30.7),X)
+    obj(body,'BatteryCell'+tag,'18650 reference / 19 x 69 mm (assumed)',cell,(.23,.62,.31),'base','electronics')
+deck=rounded(-40,-15,79,34,30,3.0,2.5)
+supports=[]
+for xx,yy in DECK_MOUNTS:
+    supports.append(cyl(6.8,18,V(xx,yy,62)))
+    supports.append(poly(V(0,yy-2,0),X,Z,[(-12,62),(-6,62),(-6,80),(-34,80),(-34,77.5),(-12,73)],Y*4,1))
+deck=unite([deck]+supports,'rear electronics shelf')
+for xx,yy in DECK_MOUNTS:deck=deck.cut(cyl(2.7,9,V(xx,yy,61.9)))
+for xx in (-34,-23,-12):
+    for yy in (-10,10):
+        deck=deck.cut(rounded(xx-3.5,yy-1.65,78.9,7,3.3,3.2,1.4))
+# Relieve the shelf feet where they meet the raised servo cradle.
+deck=one(deck.cut(base),'electronics shelf with chassis relief')
+obj(body,'PowerBusShelf','Rear universal power / bus shelf, 6 x M3 clearance slots',deck,BLUE,'base','structure',True)
+obj(body,'PowerBoardBay','Power/BMS or regulator reservation 16 x 24 x 5 mm (assumed)',box(-39,-12,82,16,24,5),(.16,.50,.37),'base','electronics')
+obj(body,'BusBoardBay','Servo bus / interface reservation 14 x 24 x 5 mm (assumed)',box(-21,-12,82,14,24,5),(.22,.43,.58),'base','electronics')
+# Orange routing witnesses pass through actual printed clearances; not a full harness.
+def cable_segment(name,a,b,group=body,link='base'):
+    d=b-a
+    obj(group,name,'Cable routing witness / flexible cable not printed',cyl(2.5,d.Length,a,d/d.Length),(.94,.47,.12),link,'cable_preview')
+for leg in legs:
+    tag=leg['leg'];p=V(*leg['hip']);q=V(*leg['knee']);r=q-p;r.normalize()
+    jj=next(j for j in J if j['name']==tag+'_pitch');n=-V(*jj['axis'])
+    c=p+r*27.0+n*19.7
+    cable_segment(tag+'KneeGuideWire',c,c+r*6.4,link=tag+'_coxa')
+    c=p+r*14+n*2.5-Z*19.8
+    cable_segment(tag+'CheekWire',c,c+Z*7.2,link=tag+'_coxa')
+    c=V(math.copysign(10,p.x),math.copysign(12,p.y),56)
+    cable_segment(tag+'ChassisWire',c,c+Z*8)
+
+items=G['ITEMS'];printed=G['PRINT']
+hard=[i for i in items if i['role'] in {'structure','body','horn','horn_original','printed_idler','electronics'}]
+def collisions(angles):
+    ts={'base':A.Placement()}
+    for j,deg in zip(J,angles):
+        p=V(*j['p']);axis=V(*j['axis']);rot=A.Rotation(axis,deg)
+        ts[j['child']]=ts[j['parent']].multiply(A.Placement(p-rot.multVec(p),rot))
+    aa=[]
+    for i in hard:
+        s=i['shape'].copy();s.Placement=ts[i['link']].multiply(s.Placement);aa.append((i,s,s.BoundBox))
+    bad=[]
+    for idx,(i,s,a) in enumerate(aa):
+        for j,t,b in aa[idx+1:]:
+            if any(min(getattr(a,d+'Max'),getattr(b,d+'Max'))-max(getattr(a,d+'Min'),getattr(b,d+'Min'))<.001 for d in 'XYZ'):continue
+            vol=s.common(t).Volume
+            if vol>.15:bad.append([i['id'],j['id'],round(vol,3)])
+    return bad
+doc.recompute()
+neutral=collisions([0]*8);print('neutral',neutral,flush=True)
+# Check routing witnesses against solid geometry; all passages must stay open.
+wirehits=[]
+for i in items:
+    if i['role']!='cable_preview':continue
+    s=i['shape'];a=s.BoundBox
+    for j in hard:
+        t=j['shape'];b=t.BoundBox
+        if any(min(getattr(a,d+'Max'),getattr(b,d+'Max'))-max(getattr(a,d+'Min'),getattr(b,d+'Min'))<.001 for d in 'XYZ'):continue
+        v=s.common(t).Volume
+        if v>.05:wirehits.append([i['id'],j['id'],round(v,3)])
+print('Wire passage probes',wirehits,flush=True)
+(H/'wire_passage_check.json').write_text(json.dumps(wirehits,indent=2))
+
+(H/'neutral_check.json').write_text(json.dumps(neutral,indent=2))
+if neutral:raise RuntimeError('resolve neutral intersection')
+# Keep a clean model and exports even when some sample poses fail.
+name='SpiderMech_RS306_8DOF_V7'
+doc.saveAs(str(H/(name+'.FCStd')))
+Import.export([i['obj'] for i in items],str(H/(name+'.step')))
+def save_mesh(s,path,orientation=None):
+    t=s.copy()
+    if orientation:t.rotate(V(),*orientation)
+    bb=t.BoundBox;t.translate(V(-bb.XMin,-bb.YMin,-bb.ZMin))
+    m=MeshPart.meshFromShape(Shape=t,LinearDeflection=.10,AngularDeflection=.20,Relative=False)
+    assert m.isSolid(),path.name
+    m.write(str(path))
+    return dict(name=path.stem,cm3=round(s.Volume/1000,3),facets=m.CountFacets,bounds_mm=[round(d,2) for d in (t.BoundBox.XLength,t.BoundBox.YLength,t.BoundBox.ZLength)])
+rows=[]
+for it in printed:
+    nm=it['id'];rot=None
+    if nm.endswith('Tibia'):
+        j=next(j for j in J if j['name']==nm[:2]+'_pitch')
+        a=V(*j['axis']);rot=(a.cross(Z),-90)
+    rows.append(save_mesh(it['shape'],H/'STL'/(nm+'.stl'),rot))
+# Actual pad fit coupons: same height, cable channel and cheek thickness.
+for diam in (6.0,6.25,6.5,6.75,7.0):
+    b=V(0,0,HIPZ);pad_base=cyl(15,W,b-Z*F,-Z)
+    pad=rear_pad(pad_base,b,Z,X,Y,diam)
+    save_mesh(pad,H/'FitTests'/('RearPad_D'+str(diam).replace('.','p')+'.stl'))
+d=cyl(HEAD_OD,TIBIA_T,V())
+d=horn_seat(d,V(0,0,RECESS),Z)
+d=disk_holes(d,1,V(0,0,RECESS-.1),Z,X,Y,TIBIA_T-RECESS+.2)
+save_mesh(d,H/'FitTests'/'DriveHorn_Face.stl')
+# Full stack fit gauge: open entry pocket and integral rear pad.
+b=V(0,0,HIPZ);r=X;a=Y
+top=cyl(HEAD_OD,W+RECESS,b+Z*(D-RECESS),Z)
+top=open_hip_seat(top,b,Z,r,a)
+top=disk_holes(top,1,b+Z*(D-.1),Z,X,-Y,W+.2)
+bottom=rear_pad(cyl(15,W,b-Z*F,-Z),b,Z,r,a)
+bridge=box(5,-4,HIPZ-F-W,7,8,D+F+2*W)
+gauge=one(unite([top,bottom,bridge],'span gauge'),'gauge')
+save_mesh(gauge,H/'FitTests'/'ForkSpan_30p5.stl')
+save_mesh(SOCKET,H/'FitTests'/'CaseTailSocket.stl')
+# Quick bounded geometric checks, independent of motor torque / floor.
+poses={'neutral':[0]*8,'yaw_positive':[20,0]*4,'yaw_negative':[-20,0]*4,'pitch_lift':[0,-20,0,20,0,20,0,-20],'pitch_lower':[0,20,0,-20,0,-20,0,20],'diagonal':[20,-20,0,0,0,0,-20,-20]}
+motions={}
+for key,ang in poses.items():
+    motions[key]={'angles_deg':ang,'intersections':neutral if key=='neutral' else collisions(ang)}
+    print(key,motions[key]['intersections'],flush=True)
+# Sample the radial slide-in path, with the center screw removed and M3
+# attachment screws not installed. Check case, metal horn, main chassis.
+by={i['id']:i['shape'] for i in items}
+approach=[]
+rr=V(1,1,0);rr.normalize()
+for distance in (30,25,20,15,10,8,6,4,2,1,0):
+    c=by['FLCoxa'].copy();c.translate(rr*distance)
+    bad=[]
+    for n in ('FL1Body','FL1DriveHorn','BaseChassis'):
+        vol=c.common(by[n]).Volume
+        if vol>.15:bad.append([n,round(vol,3)])
+    approach.append(dict(offset_mm=distance,intersections=bad))
+print('Assembly slide',approach,flush=True)
+bb=Part.makeCompound([i['shape'] for i in hard]).BoundBox
+report=dict(status='fit prototype; no physical fit, strength, completed harness, or gait test',imu=dict(model='GY-521',board_mm=[20.26,15.56,1.6],pcb_hole_mm=3.0,nominal_pitch_mm=IMU_PITCH,pcb_hole_centers=IMU_MOUNTS,chassis_boss_mm=[7,4],clearance_slot_mm=[3.3,4.1],mount_fastener='M2.5 through with washer/nut',pitch_basis='estimated from 2.54 mm drawing grid; confirm physical clone'),screen=dict(model='ES3C28P',board_mm=[86,50,1.6],hole_grid_mm=[78,42],pcb_hole_mm=3.2,bracket_hole_mm=3.3,lcd_mm=[69.2,50],drawing='LCDWIKI CR2025-MI6872 V1.0 p12'),battery_pack_envelope_mm=[70,40,21],tray_floor_z_mm=18.5,battery_mounts=BATT_MOUNTS,deck_mounts=DECK_MOUNTS,cable_guide_bore_mm=5.5,cable_guide_mouth_mm=3.8,coxa_wire_window_mm=[7,5.5],chassis_wire_port_mm=[10,6.5],servos=8,metal_horns_used=8,metal_horns_spare=2,original_free_horns=0,printed_free_horns=0,original_free_horns_spare=1,rear_pad_count=4,
+    topology='hip yaw with integral rear stop + knee pitch with one-sided tibia',tibia_thickness_mm=TIBIA_T,coxa_drive_thickness_mm=W+RECESS,tibia_planar_length_mm=70,dimensions_mm=[round(x,2) for x in (bb.XLength,bb.YLength,bb.ZLength)],body_plate_nominal_mm=[105,80,4],
+    base_bounds_mm=[round(x,2) for x in (base.BoundBox.XLength,base.BoundBox.YLength,base.BoundBox.ZLength)],
+    horn=dict(od=OD,pcd=PCD,drive_face=D,free_face=F,span=D+F,rear_pad_diameter_mm=PAD_OD,rear_pad_height_mm=PAD_HEIGHT,wire_slot_mm=WIRE_SLOT,rear_pad_gap_mm=.3,drive_screw='M3',drive_clearance=3.3,seat_diameter_mm=SEAT_OD,seat_depth_mm=RECESS),legs=legs,joints=J,printed=rows,solid_cm3=round(sum(i['cm3']*i.get('quantity',1) for i in rows),2),motions=motions,assembly_slide=approach)
+(H/'validation.json').write_text(json.dumps(report,indent=2))
+data=[]
+for i in items:
+    vs,fs=i['shape'].tessellate(.25);data.append(dict(name=i['id'],color=i['color'],v=[xyz(v) for v in vs],f=[list(f) for f in fs]))
+Path('/tmp/spider_v7_mesh.json').write_text(json.dumps(data))
+print('DONE',report['dimensions_mm'],report['solid_cm3'],flush=True)
+A.closeDocument(doc.Name)

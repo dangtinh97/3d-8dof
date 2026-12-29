@@ -1,0 +1,402 @@
+[
+  {
+    "leg": "FL",
+    "samples": [
+      {
+        "yaw_deg": -90,
+        "rear_intersection_mm3": 0.0,
+        "rear_gap_mm": 0.5
+      },
+      {
+        "yaw_deg": -80,
+        "rear_intersection_mm3": 0.0,
+        "rear_gap_mm": 0.5
+      },
+      {
+        "yaw_deg": -70,
+        "rear_intersection_mm3": 0.0,
+        "rear_gap_mm": 0.5
+      },
+      {
+        "yaw_deg": -60,
+        "rear_intersection_mm3": 0.0,
+        "rear_gap_mm": 0.5
+      },
+      {
+        "yaw_deg": -50,
+        "rear_intersection_mm3": 0.0,
+        "rear_gap_mm": 0.5
+      },
+      {
+        "yaw_deg": -40,
+        "rear_intersection_mm3": 0.0,
+        "rear_gap_mm": 0.5
+      },
+      {
+        "yaw_deg": -30,
+        "rear_intersection_mm3": 0.0,
+        "rear_gap_mm": 0.5
+      },
+      {
+        "yaw_deg": -20,
+        "rear_intersection_mm3": 0.0,
+        "rear_gap_mm": 0.5
+      },
+      {
+        "yaw_deg": -10,
+        "rear_intersection_mm3": 0.0,
+        "rear_gap_mm": 0.5
+      },
+      {
+        "yaw_deg": 0,
+        "rear_intersection_mm3": 0.0,
+        "rear_gap_mm": 0.5
+      },
+      {
+        "yaw_deg": 10,
+        "rear_intersection_mm3": 0.0,
+        "rear_gap_mm": 0.5
+      },
+      {
+        "yaw_deg": 20,
+        "rear_intersection_mm3": 0.0,
+        "rear_gap_mm": 0.5
+      },
+      {
+        "yaw_deg": 30,
+        "rear_intersection_mm3": 0.0,
+        "rear_gap_mm": 0.5
+      },
+      {
+        "yaw_deg": 40,
+        "rear_intersection_mm3": 0.0,
+        "rear_gap_mm": 0.5
+      },
+      {
+        "yaw_deg": 50,
+        "rear_intersection_mm3": 0.0,
+        "rear_gap_mm": 0.5
+      },
+      {
+        "yaw_deg": 60,
+        "rear_intersection_mm3": 0.0,
+        "rear_gap_mm": 0.5
+      },
+      {
+        "yaw_deg": 70,
+        "rear_intersection_mm3": 0.0,
+        "rear_gap_mm": 0.5
+      },
+      {
+        "yaw_deg": 80,
+        "rear_intersection_mm3": 0.0,
+        "rear_gap_mm": 0.5
+      },
+      {
+        "yaw_deg": 90,
+        "rear_intersection_mm3": 0.0,
+        "rear_gap_mm": 0.5
+      }
+    ]
+  },
+  {
+    "leg": "FR",
+    "samples": [
+      {
+        "yaw_deg": -90,
+        "rear_intersection_mm3": 0.0,
+        "rear_gap_mm": 0.5
+      },
+      {
+        "yaw_deg": -80,
+        "rear_intersection_mm3": 0.0,
+        "rear_gap_mm": 0.5
+      },
+      {
+        "yaw_deg": -70,
+        "rear_intersection_mm3": 0.0,
+        "rear_gap_mm": 0.5
+      },
+      {
+        "yaw_deg": -60,
+        "rear_intersection_mm3": 0.0,
+        "rear_gap_mm": 0.5
+      },
+      {
+        "yaw_deg": -50,
+        "rear_intersection_mm3": 0.0,
+        "rear_gap_mm": 0.5
+      },
+      {
+        "yaw_deg": -40,
+        "rear_intersection_mm3": 0.0,
+        "rear_gap_mm": 0.5
+      },
+      {
+        "yaw_deg": -30,
+        "rear_intersection_mm3": 0.0,
+        "rear_gap_mm": 0.5
+      },
+      {
+        "yaw_deg": -20,
+        "rear_intersection_mm3": 0.0,
+        "rear_gap_mm": 0.5
+      },
+      {
+        "yaw_deg": -10,
+        "rear_intersection_mm3": 0.0,
+        "rear_gap_mm": 0.5
+      },
+      {
+        "yaw_deg": 0,
+        "rear_intersection_mm3": 0.0,
+        "rear_gap_mm": 0.5
+      },
+      {
+        "yaw_deg": 10,
+        "rear_intersection_mm3": 0.0,
+        "rear_gap_mm": 0.5
+      },
+      {
+        "yaw_deg": 20,
+        "rear_intersection_mm3": 0.0,
+        "rear_gap_mm": 0.5
+      },
+      {
+        "yaw_deg": 30,
+        "rear_intersection_mm3": 0.0,
+        "rear_gap_mm": 0.5
+      },
+      {
+        "yaw_deg": 40,
+        "rear_intersection_mm3": 0.0,
+        "rear_gap_mm": 0.5
+      },
+      {
+        "yaw_deg": 50,
+        "rear_intersection_mm3": 0.0,
+        "rear_gap_mm": 0.5
+      },
+      {
+        "yaw_deg": 60,
+        "rear_intersection_mm3": 0.0,
+        "rear_gap_mm": 0.5
+      },
+      {
+        "yaw_deg": 70,
+        "rear_intersection_mm3": 0.0,
+        "rear_gap_mm": 0.5
+      },
+      {
+        "yaw_deg": 80,
+        "rear_intersection_mm3": 0.0,
+        "rear_gap_mm": 0.5
+      },
+      {
+        "yaw_deg": 90,
+        "rear_intersection_mm3": 0.0,
+        "rear_gap_mm": 0.5
+      }
+    ]
+  },
+  {
+    "leg": "RL",
+    "samples": [
+      {
+        "yaw_deg": -90,
+        "rear_intersection_mm3": 0.0,
+        "rear_gap_mm": 0.5
+      },
+      {
+        "yaw_deg": -80,
+        "rear_intersection_mm3": 0.0,
+        "rear_gap_mm": 0.5
+      },
+      {
+        "yaw_deg": -70,
+        "rear_intersection_mm3": 0.0,
+        "rear_gap_mm": 0.5
+      },
+      {
+        "yaw_deg": -60,
+        "rear_intersection_mm3": 0.0,
+        "rear_gap_mm": 0.5
+      },
+      {
+        "yaw_deg": -50,
+        "rear_intersection_mm3": 0.0,
+        "rear_gap_mm": 0.5
+      },
+      {
+        "yaw_deg": -40,
+        "rear_intersection_mm3": 0.0,
+        "rear_gap_mm": 0.5
+      },
+      {
+        "yaw_deg": -30,
+        "rear_intersection_mm3": 0.0,
+        "rear_gap_mm": 0.5
+      },
+      {
+        "yaw_deg": -20,
+        "rear_intersection_mm3": 0.0,
+        "rear_gap_mm": 0.5
+      },
+      {
+        "yaw_deg": -10,
+        "rear_intersection_mm3": 0.0,
+        "rear_gap_mm": 0.5
+      },
+      {
+        "yaw_deg": 0,
+        "rear_intersection_mm3": 0.0,
+        "rear_gap_mm": 0.5
+      },
+      {
+        "yaw_deg": 10,
+        "rear_intersection_mm3": 0.0,
+        "rear_gap_mm": 0.5
+      },
+      {
+        "yaw_deg": 20,
+        "rear_intersection_mm3": 0.0,
+        "rear_gap_mm": 0.5
+      },
+      {
+        "yaw_deg": 30,
+        "rear_intersection_mm3": 0.0,
+        "rear_gap_mm": 0.5
+      },
+      {
+        "yaw_deg": 40,
+        "rear_intersection_mm3": 0.0,
+        "rear_gap_mm": 0.5
+      },
+      {
+        "yaw_deg": 50,
+        "rear_intersection_mm3": 0.0,
+        "rear_gap_mm": 0.5
+      },
+      {
+        "yaw_deg": 60,
+        "rear_intersection_mm3": 0.0,
+        "rear_gap_mm": 0.5
+      },
+      {
+        "yaw_deg": 70,
+        "rear_intersection_mm3": 0.0,
+        "rear_gap_mm": 0.5
+      },
+      {
+        "yaw_deg": 80,
+        "rear_intersection_mm3": 0.0,
+        "rear_gap_mm": 0.5
+      },
+      {
+        "yaw_deg": 90,
+        "rear_intersection_mm3": 0.0,
+        "rear_gap_mm": 0.5
+      }
+    ]
+  },
+  {
+    "leg": "RR",
+    "samples": [
+      {
+        "yaw_deg": -90,
+        "rear_intersection_mm3": 0.0,
+        "rear_gap_mm": 0.5
+      },
+      {
+        "yaw_deg": -80,
+        "rear_intersection_mm3": 0.0,
+        "rear_gap_mm": 0.5
+      },
+      {
+        "yaw_deg": -70,
+        "rear_intersection_mm3": 0.0,
+        "rear_gap_mm": 0.5
+      },
+      {
+        "yaw_deg": -60,
+        "rear_intersection_mm3": 0.0,
+        "rear_gap_mm": 0.5
+      },
+      {
+        "yaw_deg": -50,
+        "rear_intersection_mm3": 0.0,
+        "rear_gap_mm": 0.5
+      },
+      {
+        "yaw_deg": -40,
+        "rear_intersection_mm3": 0.0,
+        "rear_gap_mm": 0.5
+      },
+      {
+        "yaw_deg": -30,
+        "rear_intersection_mm3": 0.0,
+        "rear_gap_mm": 0.5
+      },
+      {
+        "yaw_deg": -20,
+        "rear_intersection_mm3": 0.0,
+        "rear_gap_mm": 0.5
+      },
+      {
+        "yaw_deg": -10,
+        "rear_intersection_mm3": 0.0,
+        "rear_gap_mm": 0.5
+      },
+      {
+        "yaw_deg": 0,
+        "rear_intersection_mm3": 0.0,
+        "rear_gap_mm": 0.5
+      },
+      {
+        "yaw_deg": 10,
+        "rear_intersection_mm3": 0.0,
+        "rear_gap_mm": 0.5
+      },
+      {
+        "yaw_deg": 20,
+        "rear_intersection_mm3": 0.0,
+        "rear_gap_mm": 0.5
+      },
+      {
+        "yaw_deg": 30,
+        "rear_intersection_mm3": 0.0,
+        "rear_gap_mm": 0.5
+      },
+      {
+        "yaw_deg": 40,
+        "rear_intersection_mm3": 0.0,
+        "rear_gap_mm": 0.5
+      },
+      {
+        "yaw_deg": 50,
+        "rear_intersection_mm3": 0.0,
+        "rear_gap_mm": 0.5
+      },
+      {
+        "yaw_deg": 60,
+        "rear_intersection_mm3": 0.0,
+        "rear_gap_mm": 0.5
+      },
+      {
+        "yaw_deg": 70,
+        "rear_intersection_mm3": 0.0,
+        "rear_gap_mm": 0.5
+      },
+      {
+        "yaw_deg": 80,
+        "rear_intersection_mm3": 0.0,
+        "rear_gap_mm": 0.5
+      },
+      {
+        "yaw_deg": 90,
+        "rear_intersection_mm3": 0.0,
+        "rear_gap_mm": 0.5
+      }
+    ]
+  }
+]

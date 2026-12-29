@@ -1,0 +1,215 @@
+{
+  "source": "Draft.FCStd",
+  "sha256": "4467857c57b2d3a72e703bcf2e573a3e6e904a950191293fc23aca357473c961",
+  "units": "mm",
+  "files": [
+    {
+      "file": "01_BaseChassis.stl",
+      "part": "BaseChassis",
+      "qty": 1,
+      "bounds_mm": [
+        115.04,
+        93.04,
+        28.1
+      ],
+      "solid_cm3": 21.188,
+      "mesh_cm3": 21.187,
+      "volume_difference_pct": 0.005,
+      "facets": 10484,
+      "watertight": true,
+      "orientation": "Horizontal; support central plate and smooth rear pockets; preserve spring clip tips.",
+      "sha256": "d82b61b2b6c3ed03c80cdaa6d17c0d48d298c3d60b7c9d16a04a3f81433b4079"
+    },
+    {
+      "file": "02_BatteryTray.stl",
+      "part": "BatteryTray",
+      "qty": 1,
+      "bounds_mm": [
+        76.0,
+        58.5,
+        8.2
+      ],
+      "solid_cm3": 10.949,
+      "mesh_cm3": 10.949,
+      "volume_difference_pct": 0.002,
+      "facets": 8236,
+      "watertight": true,
+      "orientation": "Bottom face on bed; no support expected except if slicer detects an overhang.",
+      "sha256": "0ac2265a5130143ca7917ecdf1016900f9667dc95527330702f5f0869089799d"
+    },
+    {
+      "file": "03_PowerBusShelf.stl",
+      "part": "PowerBusShelf",
+      "qty": 1,
+      "bounds_mm": [
+        34.0,
+        30.0,
+        24.0
+      ],
+      "solid_cm3": 5.197,
+      "mesh_cm3": 5.196,
+      "volume_difference_pct": 0.013,
+      "facets": 4392,
+      "watertight": true,
+      "orientation": "Shelf top face on bed; posts point upward.",
+      "sha256": "258b973efa58760757dfc0da4ad9c3d7c0f745f77166d003a0bb1e843a3c3fea"
+    },
+    {
+      "file": "04_ScreenMount.stl",
+      "part": "ScreenMount",
+      "qty": 1,
+      "bounds_mm": [
+        64.0,
+        88.0,
+        28.2
+      ],
+      "solid_cm3": 11.573,
+      "mesh_cm3": 11.572,
+      "volume_difference_pct": 0.008,
+      "facets": 6136,
+      "watertight": true,
+      "orientation": "Back of display ring facing down; operator check supports for gussets/foot.",
+      "sha256": "f88d7503e479ee90dcfa5c33a19fb90af2816bd58f4761717cc7c345732a2358"
+    },
+    {
+      "file": "05_FLCoxa.stl",
+      "part": "FLCoxa",
+      "qty": 1,
+      "bounds_mm": [
+        47.44,
+        47.44,
+        34.7
+      ],
+      "solid_cm3": 10.061,
+      "mesh_cm3": 10.06,
+      "volume_difference_pct": 0.01,
+      "facets": 6504,
+      "watertight": true,
+      "orientation": "Flat outer drive cheek down, horn recess faces up; support other cheek and cup.",
+      "sha256": "89cfbbaafc5b7a15586685382c6d1507a73cb22ffa4487ec8db7681d59eae415"
+    },
+    {
+      "file": "06_FLTibia.stl",
+      "part": "FLTibia",
+      "qty": 1,
+      "bounds_mm": [
+        88.68,
+        26.0,
+        6.5
+      ],
+      "solid_cm3": 7.73,
+      "mesh_cm3": 7.728,
+      "volume_difference_pct": 0.023,
+      "facets": 4276,
+      "watertight": true,
+      "orientation": "Flat outer face down, horn recess facing up; flat print.",
+      "sha256": "f768e6c4f348139d8ef738969a3ed637fb9d23450bc173f38a4bb7bd58180225"
+    },
+    {
+      "file": "07_FRCoxa.stl",
+      "part": "FRCoxa",
+      "qty": 1,
+      "bounds_mm": [
+        47.44,
+        47.44,
+        34.7
+      ],
+      "solid_cm3": 10.061,
+      "mesh_cm3": 10.06,
+      "volume_difference_pct": 0.01,
+      "facets": 6504,
+      "watertight": true,
+      "orientation": "Flat outer drive cheek down, horn recess faces up; support other cheek and cup.",
+      "sha256": "6df69784841224694075541f57bad402bc5a390d183e32d9f6c05cad255ddd55"
+    },
+    {
+      "file": "08_FRTibia.stl",
+      "part": "FRTibia",
+      "qty": 1,
+      "bounds_mm": [
+        88.68,
+        26.0,
+        6.5
+      ],
+      "solid_cm3": 7.73,
+      "mesh_cm3": 7.728,
+      "volume_difference_pct": 0.023,
+      "facets": 4272,
+      "watertight": true,
+      "orientation": "Flat outer face down, horn recess facing up; flat print.",
+      "sha256": "d3f4bcbfe8bbffa03b6677d1b113aaf22b1850818c6ee7f78ffdb8d4548e03d9"
+    },
+    {
+      "file": "09_RLCoxa.stl",
+      "part": "RLCoxa",
+      "qty": 1,
+      "bounds_mm": [
+        47.44,
+        47.44,
+        34.7
+      ],
+      "solid_cm3": 10.061,
+      "mesh_cm3": 10.06,
+      "volume_difference_pct": 0.01,
+      "facets": 6496,
+      "watertight": true,
+      "orientation": "Flat outer drive cheek down, horn recess faces up; support other cheek and cup.",
+      "sha256": "4c8afe589cb791234a5f05791baf21315106da1355e6df01e75b94617f57832b"
+    },
+    {
+      "file": "10_RLTibia.stl",
+      "part": "RLTibia",
+      "qty": 1,
+      "bounds_mm": [
+        88.68,
+        26.0,
+        6.5
+      ],
+      "solid_cm3": 7.73,
+      "mesh_cm3": 7.728,
+      "volume_difference_pct": 0.023,
+      "facets": 4272,
+      "watertight": true,
+      "orientation": "Flat outer face down, horn recess facing up; flat print.",
+      "sha256": "0954c94e34855660664207eb1e8c254ec99bde900cfea2cb92a3f3e54769cd96"
+    },
+    {
+      "file": "11_RRCoxa.stl",
+      "part": "RRCoxa",
+      "qty": 1,
+      "bounds_mm": [
+        47.44,
+        47.44,
+        34.7
+      ],
+      "solid_cm3": 10.061,
+      "mesh_cm3": 10.06,
+      "volume_difference_pct": 0.01,
+      "facets": 6496,
+      "watertight": true,
+      "orientation": "Flat outer drive cheek down, horn recess faces up; support other cheek and cup.",
+      "sha256": "8919233e42332c73ba9b53cab7bc59dc7258f81e10d18775250d412ae2428591"
+    },
+    {
+      "file": "12_RRTibia.stl",
+      "part": "RRTibia",
+      "qty": 1,
+      "bounds_mm": [
+        88.68,
+        26.0,
+        6.5
+      ],
+      "solid_cm3": 7.73,
+      "mesh_cm3": 7.728,
+      "volume_difference_pct": 0.023,
+      "facets": 4276,
+      "watertight": true,
+      "orientation": "Flat outer face down, horn recess facing up; flat print.",
+      "sha256": "8917cfa443f5fded7b1ca95a3b3cb0ddec2f23aa6ac63e389b4e26e23affbb5e"
+    }
+  ],
+  "total_quantity": 12,
+  "total_solid_cm3": 120.071,
+  "physical_validation": "Not performed. Sample fit before full production.",
+  "base_mount": "Four pairs of snappable arms with smooth screwless tail seats. Elastic snap, fatigue and strength not physically verified."
+}

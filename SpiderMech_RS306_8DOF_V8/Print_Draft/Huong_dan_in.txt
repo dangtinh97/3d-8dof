@@ -1,0 +1,39 @@
+SPIDERMECH RS306MD — 8 DOF | IN THỬ BẢN ĐÃ CHỈNH
+
+Nguồn: Draft.FCStd trong SpiderMech_RS306_8DOF_V8, không dùng STL cũ.
+Tổng cộng: 12 chi tiết nhựa, mỗi file in 1 cái. Đơn vị: mm.
+Không tự scale hoặc mirror. Xoay trong slicer nếu cần, không đổi kích thước.
+
+DANH SÁCH
+STT | File STL | Chi tiết | SL | Kích thước hộp bao theo hướng STL (mm)
+01 | 01_BaseChassis.stl | Thân H – 2 tay ngàm kẹp | 1 | 115.04 × 93.04 × 28.1
+02 | 02_BatteryTray.stl | Khay pin 2S 18650 | 1 | 76.0 × 58.5 × 8.2
+03 | 03_PowerBusShelf.stl | Khay mạch nguồn / bus | 1 | 34.0 × 30.0 × 24.0
+04 | 04_ScreenMount.stl | Gá màn hình ES3C28P | 1 | 64.0 × 88.0 × 28.2
+05 | 05_FLCoxa.stl | Càng hông trước trái | 1 | 47.44 × 47.44 × 34.7
+06 | 06_FLTibia.stl | Cẳng chân trước trái | 1 | 88.68 × 26.0 × 6.5
+07 | 07_FRCoxa.stl | Càng hông trước phải | 1 | 47.44 × 47.44 × 34.7
+08 | 08_FRTibia.stl | Cẳng chân trước phải | 1 | 88.68 × 26.0 × 6.5
+09 | 09_RLCoxa.stl | Càng hông sau trái | 1 | 47.44 × 47.44 × 34.7
+10 | 10_RLTibia.stl | Cẳng chân sau trái | 1 | 88.68 × 26.0 × 6.5
+11 | 11_RRCoxa.stl | Càng hông sau phải | 1 | 47.44 × 47.44 × 34.7
+12 | 12_RRTibia.stl | Cẳng chân sau phải | 1 | 88.68 × 26.0 × 6.5
+
+GỢI Ý CHO ĐƠN VỊ IN FDM (tham khảo, có thể điều chỉnh theo máy):
+- Vật liệu: PETG cho bộ thử cơ khí. Chọn vật liệu và thông số theo tải thực tế.
+- Nozzle 0,4 mm; layer 0,20 mm; 4 đường thành; 35–45% infill, 5 lớp đáy/nắp.
+- Thân H: in nằm ngang; xem support phần giữa thân và các gá servo.
+- Càng hông: mặt ngoài má horn nằm trên bàn; support cho má còn lại và gá đuôi. Không để support làm hỏng hốc horn 1,5 mm.
+- Cẳng chân: mặt ngoài nằm phẳng trên bàn, hốc horn quay lên.
+- Khay pin: đáy phẳng; khay mạch: lật mặt phẳng khay xuống bàn; gá màn hình: kiểm tra support chân gá và gân.
+- Không lấp các lỗ bắt vít, không khoan rộng khi chưa thử với phần cứng thật.
+
+LẮP THỬ TRƯỚC KHI IN CẢ BỘ:
+1. Nên in trước thân H và 1 càng hông (05_FLCoxa.stl); thử servo thật đi vào cửa ngoài, tháo horn khi đưa servo vào; ngàm bấm giữ thân, không bắt vít vỏ ở 4 servo hông.
+2. Kiểm tra hốc horn, vít M3, khe má sau 0,5 mm, khe dây dẹt và đầu giắc.
+3. Với 4 servo gối, kiểm tra vít giữ đuôi servo khớp chiều dài và ren thực tế; không dùng vít quá dài. Servo hông dùng ngàm kẹp không vít.
+4. Thử lắp trụ đồng M3 dài 40 mm và khay pin, kiểm tra độ đàn hồi, khả năng giữ servo, độ rơ và độ chắc của ngàm trước khi vận hành.
+
+KHÔNG IN: 8 servo RS306MD, 8 horn nhôm, trụ đồng, vít, ê-cu, pin, PCB, màn hình, loa.
+STL đã kiểm tra kín mesh và thể tích gần CAD. Chưa kiểm tra in thật, sức chịu tải hay độ vừa của linh kiện thật.
+Tổng thể tích CAD nếu đặc 100%: 120.071 cm³. Khối lượng/chi phí thực tế lấy từ slicer, gồm support và infill.

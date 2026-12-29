@@ -1,0 +1,17 @@
+{
+  "provider": "Meshy 3D",
+  "source": "../ChatGPT Image Dec 29, 2026, 09_06_57 AM.webp",
+  "tasks": [
+    {
+      "part": "tibia",
+      "source_crop": "Tibia_isolated.png",
+      "task_id": "01a2bf8f-1845-76be-bfcc-53c9726f7db0",
+      "ai_model": "meshy-7.1",
+      "status": "SUCCEEDED",
+      "geometry_only": true,
+      "size_native_units": [1.9027949571609497, 0.1380181983113289, 0.562762975692749],
+      "download_available": false,
+      "note": "Concept only. Meshy viewer available; local download format not offered. No physical dimensions or print fit verified."
+    }
+  ]
+}

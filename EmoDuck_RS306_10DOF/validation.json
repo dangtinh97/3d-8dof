@@ -1,0 +1,367 @@
+{
+  "status": "CAD prototype; actual fit, wire routing, loads not validated",
+  "servo_count": 10,
+  "dof": 10,
+  "bounding_mm": [
+    152.0,
+    112.0,
+    331.3
+  ],
+  "neutral_intersections": [],
+  "printed_volume_cm3": 242.65,
+  "print": [
+    {
+      "name": "STL/01_Lower/LLink1.stl",
+      "volume_mm3": 9702.56,
+      "facets": 5576,
+      "dimensions_mm": [
+        31.4,
+        36.9,
+        39.7
+      ]
+    },
+    {
+      "name": "STL/01_Lower/LLink2.stl",
+      "volume_mm3": 9579.15,
+      "facets": 5580,
+      "dimensions_mm": [
+        36.9,
+        26.0,
+        39.7
+      ]
+    },
+    {
+      "name": "STL/01_Lower/LLink3.stl",
+      "volume_mm3": 9579.15,
+      "facets": 5580,
+      "dimensions_mm": [
+        36.9,
+        26.0,
+        39.7
+      ]
+    },
+    {
+      "name": "STL/01_Lower/LLink4.stl",
+      "volume_mm3": 9702.56,
+      "facets": 5580,
+      "dimensions_mm": [
+        36.9,
+        31.4,
+        39.7
+      ]
+    },
+    {
+      "name": "STL/01_Lower/LFoot.stl",
+      "volume_mm3": 16308.82,
+      "facets": 5808,
+      "dimensions_mm": [
+        50.0,
+        78.0,
+        36.7
+      ]
+    },
+    {
+      "name": "STL/01_Lower/LSole.stl",
+      "volume_mm3": 10754.78,
+      "facets": 1292,
+      "dimensions_mm": [
+        48.0,
+        76.0,
+        3.0
+      ]
+    },
+    {
+      "name": "STL/01_Lower/RLink1.stl",
+      "volume_mm3": 9702.56,
+      "facets": 5576,
+      "dimensions_mm": [
+        31.4,
+        36.9,
+        39.7
+      ]
+    },
+    {
+      "name": "STL/01_Lower/RLink2.stl",
+      "volume_mm3": 9579.15,
+      "facets": 5576,
+      "dimensions_mm": [
+        36.9,
+        26.0,
+        39.7
+      ]
+    },
+    {
+      "name": "STL/01_Lower/RLink3.stl",
+      "volume_mm3": 9579.15,
+      "facets": 5576,
+      "dimensions_mm": [
+        36.9,
+        26.0,
+        39.7
+      ]
+    },
+    {
+      "name": "STL/01_Lower/RLink4.stl",
+      "volume_mm3": 9702.56,
+      "facets": 5576,
+      "dimensions_mm": [
+        36.9,
+        31.4,
+        39.7
+      ]
+    },
+    {
+      "name": "STL/01_Lower/RFoot.stl",
+      "volume_mm3": 16308.82,
+      "facets": 5808,
+      "dimensions_mm": [
+        50.0,
+        78.0,
+        36.7
+      ]
+    },
+    {
+      "name": "STL/01_Lower/RSole.stl",
+      "volume_mm3": 10754.78,
+      "facets": 1292,
+      "dimensions_mm": [
+        48.0,
+        76.0,
+        3.0
+      ]
+    },
+    {
+      "name": "STL/01_Lower/Pelvis.stl",
+      "volume_mm3": 43021.46,
+      "facets": 10660,
+      "dimensions_mm": [
+        128.0,
+        94.0,
+        18.1
+      ]
+    },
+    {
+      "name": "STL/02_Upper/ESP32Carrier.stl",
+      "volume_mm3": 2532.48,
+      "facets": 1372,
+      "dimensions_mm": [
+        55.0,
+        25.0,
+        2.0
+      ]
+    },
+    {
+      "name": "STL/02_Upper/ServoBusMount.stl",
+      "volume_mm3": 738.37,
+      "facets": 496,
+      "dimensions_mm": [
+        20.0,
+        22.0,
+        2.0
+      ]
+    },
+    {
+      "name": "STL/02_Upper/LogicPowerMount.stl",
+      "volume_mm3": 738.37,
+      "facets": 496,
+      "dimensions_mm": [
+        20.0,
+        22.0,
+        2.0
+      ]
+    },
+    {
+      "name": "STL/02_Upper/IMUMount.stl",
+      "volume_mm3": 577.86,
+      "facets": 1292,
+      "dimensions_mm": [
+        24.0,
+        13.0,
+        2.0
+      ]
+    },
+    {
+      "name": "STL/02_Upper/BodyShell.stl",
+      "volume_mm3": 39951.52,
+      "facets": 4614,
+      "dimensions_mm": [
+        130.0,
+        96.0,
+        44.4
+      ]
+    },
+    {
+      "name": "STL/02_Upper/HeadShell.stl",
+      "volume_mm3": 14488.29,
+      "facets": 3388,
+      "dimensions_mm": [
+        54.0,
+        48.0,
+        43.0
+      ]
+    },
+    {
+      "name": "STL/02_Upper/Bill.stl",
+      "volume_mm3": 7997.89,
+      "facets": 1086,
+      "dimensions_mm": [
+        40.0,
+        34.34,
+        26.0
+      ]
+    },
+    {
+      "name": "STL/02_Upper/EyeR.stl",
+      "volume_mm3": 673.63,
+      "facets": 1472,
+      "dimensions_mm": [
+        14.2,
+        14.2,
+        14.2
+      ]
+    },
+    {
+      "name": "STL/02_Upper/EyeL.stl",
+      "volume_mm3": 673.63,
+      "facets": 1498,
+      "dimensions_mm": [
+        14.2,
+        14.2,
+        14.2
+      ]
+    }
+  ],
+  "parameters": {
+    "drive_horn_OD_mm": 18.6,
+    "drive_horn_PCD_mm": 13.4,
+    "drive_face_mm": 16.0,
+    "free_face_mm": 14.5,
+    "span_mm": 30.5,
+    "joint_centers": {
+      "L": [
+        {
+          "world_mm": [
+            44.0,
+            0.0,
+            212.0
+          ],
+          "axis": [
+            -0.0,
+            -1.0,
+            -0.0
+          ]
+        },
+        {
+          "world_mm": [
+            44.0,
+            0.0,
+            166.0
+          ],
+          "axis": [
+            1.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "world_mm": [
+            44.0,
+            0.0,
+            120.0
+          ],
+          "axis": [
+            1.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "world_mm": [
+            44.0,
+            0.0,
+            74.0
+          ],
+          "axis": [
+            1.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "world_mm": [
+            44.0,
+            0.0,
+            28.0
+          ],
+          "axis": [
+            -0.0,
+            -1.0,
+            -0.0
+          ]
+        }
+      ],
+      "R": [
+        {
+          "world_mm": [
+            -44.0,
+            0.0,
+            212.0
+          ],
+          "axis": [
+            -0.0,
+            -1.0,
+            -0.0
+          ]
+        },
+        {
+          "world_mm": [
+            -44.0,
+            0.0,
+            166.0
+          ],
+          "axis": [
+            -1.0,
+            -0.0,
+            -0.0
+          ]
+        },
+        {
+          "world_mm": [
+            -44.0,
+            0.0,
+            120.0
+          ],
+          "axis": [
+            -1.0,
+            -0.0,
+            -0.0
+          ]
+        },
+        {
+          "world_mm": [
+            -44.0,
+            0.0,
+            74.0
+          ],
+          "axis": [
+            -1.0,
+            -0.0,
+            -0.0
+          ]
+        },
+        {
+          "world_mm": [
+            -44.0,
+            0.0,
+            28.0
+          ],
+          "axis": [
+            -0.0,
+            -1.0,
+            -0.0
+          ]
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,4 @@
+*.FCBak
+*.headless.bak
+*.view.tmp
+__pycache__/

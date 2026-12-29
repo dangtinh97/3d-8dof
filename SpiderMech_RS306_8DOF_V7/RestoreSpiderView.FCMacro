@@ -1,0 +1,18 @@
+import FreeCAD as App, FreeCADGui as Gui
+d=App.ActiveDocument
+if not d:raise RuntimeError("Open SpiderMech_RS306_8DOF_V7.FCStd first")
+# Restore groups before parts, since group visibility propagates to descendants.
+for o in d.Objects:
+    if o.ViewObject:
+        o.ViewObject.Visibility=True
+for o in d.Objects:
+    if o.TypeId=='Part::Feature':
+        if hasattr(o,'RGB'):
+            o.ViewObject.ShapeColor=tuple(float(v) for v in o.RGB.split(','))
+        o.ViewObject.Visibility=True
+        o.ViewObject.DisplayMode='Shaded'
+d.recompute()
+view=Gui.activeDocument().activeView()
+view.viewAxonometric()
+view.fitAll()
+Gui.updateGui()
