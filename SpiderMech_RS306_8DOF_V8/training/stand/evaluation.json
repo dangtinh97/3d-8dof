@@ -1,0 +1,88 @@
+{
+  "task": "stand",
+  "steps": 16384,
+  "baseline": {
+    "episodes": [
+      {
+        "seed": 301,
+        "fall": false,
+        "seconds": 6.0,
+        "displacement_m": -1e-05,
+        "reward": 883.798
+      },
+      {
+        "seed": 302,
+        "fall": false,
+        "seconds": 6.0,
+        "displacement_m": 1e-05,
+        "reward": 883.798
+      },
+      {
+        "seed": 303,
+        "fall": false,
+        "seconds": 6.0,
+        "displacement_m": 0.0,
+        "reward": 883.798
+      },
+      {
+        "seed": 304,
+        "fall": false,
+        "seconds": 6.0,
+        "displacement_m": -0.0,
+        "reward": 883.798
+      },
+      {
+        "seed": 305,
+        "fall": false,
+        "seconds": 6.0,
+        "displacement_m": 0.0,
+        "reward": 883.798
+      }
+    ],
+    "falls": 0,
+    "mean_displacement_m": 0.0,
+    "mean_reward": 883.798
+  },
+  "policy": {
+    "episodes": [
+      {
+        "seed": 301,
+        "fall": false,
+        "seconds": 6.0,
+        "displacement_m": 0.0005,
+        "reward": 882.552
+      },
+      {
+        "seed": 302,
+        "fall": false,
+        "seconds": 6.0,
+        "displacement_m": 0.00052,
+        "reward": 882.544
+      },
+      {
+        "seed": 303,
+        "fall": false,
+        "seconds": 6.0,
+        "displacement_m": 0.00052,
+        "reward": 882.547
+      },
+      {
+        "seed": 304,
+        "fall": false,
+        "seconds": 6.0,
+        "displacement_m": 0.00051,
+        "reward": 882.55
+      },
+      {
+        "seed": 305,
+        "fall": false,
+        "seconds": 6.0,
+        "displacement_m": 0.00052,
+        "reward": 882.545
+      }
+    ],
+    "falls": 0,
+    "mean_displacement_m": 0.00051,
+    "mean_reward": 882.548
+  }
+}

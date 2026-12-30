@@ -1,0 +1,17 @@
+{
+  "cad": "Draft.FCStd",
+  "cad_sha256": "2e187593640f964eefd914aa187cc1f887382c1dc5d6fb4ff01e4377a73f7ab6",
+  "joint_order": [
+    "FL_yaw",
+    "FL_pitch",
+    "FR_yaw",
+    "FR_pitch",
+    "RL_yaw",
+    "RL_pitch",
+    "RR_yaw",
+    "RR_pitch"
+  ],
+  "estimated_mass_kg": 0.4707,
+  "collision_model": "simplified toes, shins and belly against floor; no robot self-contact",
+  "servo_model": "estimated; not calibrated to physical RS306MD-DF"
+}

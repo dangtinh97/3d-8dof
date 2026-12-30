@@ -1,0 +1,50 @@
+{
+  "height_mm": 15.0,
+  "steps": 184320,
+  "best_step": 101376,
+  "successes": 5,
+  "trials": 5,
+  "runs": [
+    {
+      "seed": 301,
+      "seconds": 9.24,
+      "x_m": 0.8098,
+      "fall": false,
+      "book_contact": false,
+      "crossed_cleanly": true
+    },
+    {
+      "seed": 302,
+      "seconds": 8.7,
+      "x_m": 0.8059,
+      "fall": false,
+      "book_contact": false,
+      "crossed_cleanly": true
+    },
+    {
+      "seed": 303,
+      "seconds": 8.9,
+      "x_m": 0.7953,
+      "fall": false,
+      "book_contact": false,
+      "crossed_cleanly": true
+    },
+    {
+      "seed": 304,
+      "seconds": 9.24,
+      "x_m": 0.8102,
+      "fall": false,
+      "book_contact": false,
+      "crossed_cleanly": true
+    },
+    {
+      "seed": 305,
+      "seconds": 8.9,
+      "x_m": 0.7962,
+      "fall": false,
+      "book_contact": false,
+      "crossed_cleanly": true
+    }
+  ],
+  "contact_sample_dt_s": 0.002
+}

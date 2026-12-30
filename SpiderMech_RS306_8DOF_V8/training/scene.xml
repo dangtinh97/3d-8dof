@@ -1,0 +1,93 @@
+<?xml version='1.0' encoding='utf-8'?>
+<mujoco model="SpiderMech_V8_Draft">
+  <compiler angle="radian" inertiafromgeom="false" />
+  <option timestep=".002" integrator="implicitfast" />
+  <asset>
+    <mesh name="base" file="meshes/base.stl" scale=".001 .001 .001" />
+    <mesh name="FL_coxa" file="meshes/FL_coxa.stl" scale=".001 .001 .001" />
+    <mesh name="FL_tibia" file="meshes/FL_tibia.stl" scale=".001 .001 .001" />
+    <mesh name="FR_coxa" file="meshes/FR_coxa.stl" scale=".001 .001 .001" />
+    <mesh name="FR_tibia" file="meshes/FR_tibia.stl" scale=".001 .001 .001" />
+    <mesh name="RL_coxa" file="meshes/RL_coxa.stl" scale=".001 .001 .001" />
+    <mesh name="RL_tibia" file="meshes/RL_tibia.stl" scale=".001 .001 .001" />
+    <mesh name="RR_coxa" file="meshes/RR_coxa.stl" scale=".001 .001 .001" />
+    <mesh name="RR_tibia" file="meshes/RR_tibia.stl" scale=".001 .001 .001" />
+  </asset>
+  <worldbody>
+    <light pos="0 -.6 1" dir="0 .3 -1" />
+    <geom name="floor" type="plane" size="2 2 .1" rgba=".15 .18 .21 1" friction=".95 .008 .0001" contype="1" conaffinity="2" />
+    <body name="base" pos="0 0 .06">
+      <freejoint name="root" />
+      <site name="imu" size=".002" />
+      <camera name="follow" mode="trackcom" pos=".50 -.60 .32" xyaxes=".77 .64 0 -.23 .28 .93" />
+      <inertial pos="-0.00010143726 -2.1854075e-05 -0.0048333068" mass="0.29635829" diaginertia="0.00033273577 0.00039039043 0.00029854362" />
+      <geom type="mesh" mesh="base" group="2" contype="0" conaffinity="0" rgba=".18 .50 .70 1" />
+      <geom name="belly" type="box" size=".038 .022 .011" pos="0 0 -.031" contype="2" conaffinity="1" group="3" />
+      <body name="FL_coxa" pos="0.04 0.029 0">
+        <joint name="FL_yaw" type="hinge" axis="0 0 1" range="-.52 .52" limited="true" damping=".018" armature=".000035" />
+        <inertial pos="0.023037486 0.022723203 0.0019892713" mass="0.034050827" diaginertia="1.0895711e-05 1.0914987e-05 1.7254339e-05" />
+        <geom type="mesh" mesh="FL_coxa" group="2" contype="0" conaffinity="0" rgba=".18 .50 .70 1" />
+        <body name="FL_tibia" pos="0.036062446 0.036062446 0">
+          <joint name="FL_pitch" type="hinge" axis="-0.70710678 0.70710678 0" range="-.52 .52" limited="true" damping=".018" armature=".000035" />
+          <inertial pos="-0.0008238933 0.023504244 -0.014969612" mass="0.0095237787" diaginertia="5.9624289e-06 5.7633769e-06 3.7955815e-06" />
+          <geom type="mesh" mesh="FL_tibia" group="2" contype="0" conaffinity="0" rgba=".28 .34 .41 1" />
+          <geom name="FL_toe" type="sphere" pos="0.018944805 0.044047096 -0.054" size=".0058" friction="1 .008 .0001" contype="2" conaffinity="1" group="3" />
+          <geom name="FL_shin" type="capsule" size=".004" fromto="0.0034100649 0.0079284772 -0.00972 0.01648198 0.038320973 -0.04698" contype="2" conaffinity="1" group="3" />
+          <site name="FL_toe_site" pos="0.018944805 0.044047096 -0.054" size=".001" />
+        </body>
+      </body>
+      <body name="FR_coxa" pos="0.04 -0.029 0">
+        <joint name="FR_yaw" type="hinge" axis="0 0 1" range="-.52 .52" limited="true" damping=".018" armature=".000035" />
+        <inertial pos="0.023037486 -0.022723203 0.0019892713" mass="0.034050827" diaginertia="1.0895711e-05 1.0914987e-05 1.7254339e-05" />
+        <geom type="mesh" mesh="FR_coxa" group="2" contype="0" conaffinity="0" rgba=".18 .50 .70 1" />
+        <body name="FR_tibia" pos="0.036062446 -0.036062446 0">
+          <joint name="FR_pitch" type="hinge" axis="-0.70710678 -0.70710678 0" range="-.52 .52" limited="true" damping=".018" armature=".000035" />
+          <inertial pos="-0.0008238933 -0.023504244 -0.014969612" mass="0.0095237787" diaginertia="5.9624289e-06 5.7633769e-06 3.7955815e-06" />
+          <geom type="mesh" mesh="FR_tibia" group="2" contype="0" conaffinity="0" rgba=".28 .34 .41 1" />
+          <geom name="FR_toe" type="sphere" pos="0.018944805 -0.044047096 -0.054" size=".0058" friction="1 .008 .0001" contype="2" conaffinity="1" group="3" />
+          <geom name="FR_shin" type="capsule" size=".004" fromto="0.0034100649 -0.0079284772 -0.00972 0.01648198 -0.038320973 -0.04698" contype="2" conaffinity="1" group="3" />
+          <site name="FR_toe_site" pos="0.018944805 -0.044047096 -0.054" size=".001" />
+        </body>
+      </body>
+      <body name="RL_coxa" pos="-0.04 0.029 0">
+        <joint name="RL_yaw" type="hinge" axis="0 0 1" range="-.52 .52" limited="true" damping=".018" armature=".000035" />
+        <inertial pos="-0.023037486 0.022723203 0.0019892713" mass="0.034050827" diaginertia="1.0895711e-05 1.0914987e-05 1.7254339e-05" />
+        <geom type="mesh" mesh="RL_coxa" group="2" contype="0" conaffinity="0" rgba=".18 .50 .70 1" />
+        <body name="RL_tibia" pos="-0.036062446 0.036062446 0">
+          <joint name="RL_pitch" type="hinge" axis="0.70710678 0.70710678 -0" range="-.52 .52" limited="true" damping=".018" armature=".000035" />
+          <inertial pos="0.0008238933 0.023504244 -0.014969612" mass="0.0095237787" diaginertia="5.9624289e-06 5.7633769e-06 3.7955815e-06" />
+          <geom type="mesh" mesh="RL_tibia" group="2" contype="0" conaffinity="0" rgba=".28 .34 .41 1" />
+          <geom name="RL_toe" type="sphere" pos="-0.018944805 0.044047096 -0.054" size=".0058" friction="1 .008 .0001" contype="2" conaffinity="1" group="3" />
+          <geom name="RL_shin" type="capsule" size=".004" fromto="-0.0034100649 0.0079284772 -0.00972 -0.01648198 0.038320973 -0.04698" contype="2" conaffinity="1" group="3" />
+          <site name="RL_toe_site" pos="-0.018944805 0.044047096 -0.054" size=".001" />
+        </body>
+      </body>
+      <body name="RR_coxa" pos="-0.04 -0.029 0">
+        <joint name="RR_yaw" type="hinge" axis="0 0 1" range="-.52 .52" limited="true" damping=".018" armature=".000035" />
+        <inertial pos="-0.023037486 -0.022723203 0.0019892713" mass="0.034050827" diaginertia="1.0895711e-05 1.0914987e-05 1.7254339e-05" />
+        <geom type="mesh" mesh="RR_coxa" group="2" contype="0" conaffinity="0" rgba=".18 .50 .70 1" />
+        <body name="RR_tibia" pos="-0.036062446 -0.036062446 0">
+          <joint name="RR_pitch" type="hinge" axis="0.70710678 -0.70710678 0" range="-.52 .52" limited="true" damping=".018" armature=".000035" />
+          <inertial pos="0.0008238933 -0.023504244 -0.014969612" mass="0.0095237787" diaginertia="5.9624289e-06 5.7633769e-06 3.7955815e-06" />
+          <geom type="mesh" mesh="RR_tibia" group="2" contype="0" conaffinity="0" rgba=".28 .34 .41 1" />
+          <geom name="RR_toe" type="sphere" pos="-0.018944805 -0.044047096 -0.054" size=".0058" friction="1 .008 .0001" contype="2" conaffinity="1" group="3" />
+          <geom name="RR_shin" type="capsule" size=".004" fromto="-0.0034100649 -0.0079284772 -0.00972 -0.01648198 -0.038320973 -0.04698" contype="2" conaffinity="1" group="3" />
+          <site name="RR_toe_site" pos="-0.018944805 -0.044047096 -0.054" size=".001" />
+        </body>
+      </body>
+    </body>
+  </worldbody>
+  <actuator>
+    <position name="FL_yaw" joint="FL_yaw" kp="2.5" kv=".05" ctrlrange="-.52 .52" forcerange="-.32 .32" />
+    <position name="FL_pitch" joint="FL_pitch" kp="2.5" kv=".05" ctrlrange="-.52 .52" forcerange="-.32 .32" />
+    <position name="FR_yaw" joint="FR_yaw" kp="2.5" kv=".05" ctrlrange="-.52 .52" forcerange="-.32 .32" />
+    <position name="FR_pitch" joint="FR_pitch" kp="2.5" kv=".05" ctrlrange="-.52 .52" forcerange="-.32 .32" />
+    <position name="RL_yaw" joint="RL_yaw" kp="2.5" kv=".05" ctrlrange="-.52 .52" forcerange="-.32 .32" />
+    <position name="RL_pitch" joint="RL_pitch" kp="2.5" kv=".05" ctrlrange="-.52 .52" forcerange="-.32 .32" />
+    <position name="RR_yaw" joint="RR_yaw" kp="2.5" kv=".05" ctrlrange="-.52 .52" forcerange="-.32 .32" />
+    <position name="RR_pitch" joint="RR_pitch" kp="2.5" kv=".05" ctrlrange="-.52 .52" forcerange="-.32 .32" />
+  </actuator>
+  <sensor>
+    <gyro name="imu_gyro" site="imu" />
+  </sensor>
+</mujoco>

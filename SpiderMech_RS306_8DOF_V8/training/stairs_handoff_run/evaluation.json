@@ -1,0 +1,64 @@
+{
+  "successes": 3,
+  "trials": 5,
+  "runs": [
+    {
+      "seed": 601,
+      "seconds": 11.12,
+      "ascent_seconds": 7.52,
+      "x_m": 1.595,
+      "fall": false,
+      "ascent_contact": false,
+      "descent_contact": false,
+      "route_success": true
+    },
+    {
+      "seed": 602,
+      "seconds": 6.38,
+      "ascent_seconds": null,
+      "x_m": 0.6924,
+      "fall": false,
+      "ascent_contact": true,
+      "descent_contact": false,
+      "route_success": false
+    },
+    {
+      "seed": 603,
+      "seconds": 13.86,
+      "ascent_seconds": 9.72,
+      "x_m": 1.6077,
+      "fall": false,
+      "ascent_contact": false,
+      "descent_contact": false,
+      "route_success": true
+    },
+    {
+      "seed": 604,
+      "seconds": 7.2,
+      "ascent_seconds": 6.5,
+      "x_m": 0.8793,
+      "fall": false,
+      "ascent_contact": true,
+      "descent_contact": false,
+      "route_success": false
+    },
+    {
+      "seed": 605,
+      "seconds": 11.4,
+      "ascent_seconds": 7.52,
+      "x_m": 1.5985,
+      "fall": false,
+      "ascent_contact": false,
+      "descent_contact": false,
+      "route_success": true
+    }
+  ],
+  "steps": 122880,
+  "best_step": 86016,
+  "arrival_states": 32,
+  "phase": 0.75,
+  "command_m_s": 0.052,
+  "handoff_m": 1.0,
+  "rise_mm": 15,
+  "contact_sample_dt_s": 0.002
+}

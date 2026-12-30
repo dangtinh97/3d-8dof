@@ -1,0 +1,89 @@
+{
+  "task": "walk",
+  "steps": 196608,
+  "selected_step": 24576,
+  "baseline": {
+    "episodes": [
+      {
+        "seed": 301,
+        "fall": false,
+        "seconds": 6.0,
+        "displacement_m": 0.30428,
+        "reward": 902.051
+      },
+      {
+        "seed": 302,
+        "fall": false,
+        "seconds": 6.0,
+        "displacement_m": 0.30429,
+        "reward": 902.064
+      },
+      {
+        "seed": 303,
+        "fall": false,
+        "seconds": 6.0,
+        "displacement_m": 0.30429,
+        "reward": 902.061
+      },
+      {
+        "seed": 304,
+        "fall": false,
+        "seconds": 6.0,
+        "displacement_m": 0.30428,
+        "reward": 902.051
+      },
+      {
+        "seed": 305,
+        "fall": false,
+        "seconds": 6.0,
+        "displacement_m": 0.30429,
+        "reward": 902.062
+      }
+    ],
+    "falls": 0,
+    "mean_displacement_m": 0.30429,
+    "mean_reward": 902.058
+  },
+  "policy": {
+    "episodes": [
+      {
+        "seed": 301,
+        "fall": false,
+        "seconds": 6.0,
+        "displacement_m": 0.37812,
+        "reward": 931.756
+      },
+      {
+        "seed": 302,
+        "fall": false,
+        "seconds": 6.0,
+        "displacement_m": 0.37815,
+        "reward": 931.753
+      },
+      {
+        "seed": 303,
+        "fall": false,
+        "seconds": 6.0,
+        "displacement_m": 0.3791,
+        "reward": 932.299
+      },
+      {
+        "seed": 304,
+        "fall": false,
+        "seconds": 6.0,
+        "displacement_m": 0.37812,
+        "reward": 931.75
+      },
+      {
+        "seed": 305,
+        "fall": false,
+        "seconds": 6.0,
+        "displacement_m": 0.37814,
+        "reward": 931.753
+      }
+    ],
+    "falls": 0,
+    "mean_displacement_m": 0.37833,
+    "mean_reward": 931.862
+  }
+}

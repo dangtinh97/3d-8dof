@@ -1,0 +1,60 @@
+{
+  "phase": 0.75,
+  "command_m_s": 0.052,
+  "rise_mm": 15,
+  "contact_sample_dt_s": 0.002,
+  "successes": 2,
+  "trials": 5,
+  "runs": [
+    {
+      "seed": 401,
+      "seconds": 13.18,
+      "ascent_seconds": 9.44,
+      "x_m": 1.6073,
+      "fall": false,
+      "ascent_contact": false,
+      "descent_contact": false,
+      "route_success": true
+    },
+    {
+      "seed": 402,
+      "seconds": 3.8,
+      "ascent_seconds": null,
+      "x_m": 0.5294,
+      "fall": false,
+      "ascent_contact": true,
+      "descent_contact": false,
+      "route_success": false
+    },
+    {
+      "seed": 403,
+      "seconds": 7.94,
+      "ascent_seconds": 6.86,
+      "x_m": 1.0656,
+      "fall": false,
+      "ascent_contact": false,
+      "descent_contact": true,
+      "route_success": false
+    },
+    {
+      "seed": 404,
+      "seconds": 11.92,
+      "ascent_seconds": 8.14,
+      "x_m": 1.6058,
+      "fall": false,
+      "ascent_contact": false,
+      "descent_contact": false,
+      "route_success": true
+    },
+    {
+      "seed": 405,
+      "seconds": 10.72,
+      "ascent_seconds": 8.44,
+      "x_m": 1.31,
+      "fall": false,
+      "ascent_contact": false,
+      "descent_contact": true,
+      "route_success": false
+    }
+  ]
+}

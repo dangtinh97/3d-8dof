@@ -1,0 +1,247 @@
+{
+  "source": "Draft.FCStd",
+  "source_sha256": "2e187593640f964eefd914aa187cc1f887382c1dc5d6fb4ff01e4377a73f7ab6",
+  "units": "mm",
+  "parts": [
+    {
+      "file": "01_BaseChassis.stl",
+      "facets": 26548,
+      "size_mm": [
+        115.03,
+        93.03,
+        28.1
+      ],
+      "closed": true,
+      "components": 1,
+      "volume_error_percent": 0.001
+    },
+    {
+      "file": "02_BatteryTray.stl",
+      "facets": 9236,
+      "size_mm": [
+        76.0,
+        58.49,
+        8.2
+      ],
+      "closed": true,
+      "components": 1,
+      "volume_error_percent": 0.003
+    },
+    {
+      "file": "03_PowerBusShelf.stl",
+      "facets": 4736,
+      "size_mm": [
+        34.0,
+        30.0,
+        24.0
+      ],
+      "closed": true,
+      "components": 1,
+      "volume_error_percent": 0.013
+    },
+    {
+      "file": "04_ScreenMount.stl",
+      "facets": 6568,
+      "size_mm": [
+        33.12,
+        88.0,
+        63.2
+      ],
+      "closed": true,
+      "components": 1,
+      "volume_error_percent": 0.007
+    },
+    {
+      "file": "05_FLCoxa.stl",
+      "facets": 6984,
+      "size_mm": [
+        59.67,
+        59.67,
+        34.7
+      ],
+      "closed": true,
+      "components": 1,
+      "volume_error_percent": 0.006
+    },
+    {
+      "file": "06_FLTibia.stl",
+      "facets": 4592,
+      "size_mm": [
+        25.99,
+        88.68,
+        6.5
+      ],
+      "closed": true,
+      "components": 1,
+      "volume_error_percent": 0.02
+    },
+    {
+      "file": "07_FLHipServoCap.stl",
+      "facets": 4366,
+      "size_mm": [
+        22.75,
+        22.75,
+        3.2
+      ],
+      "closed": true,
+      "components": 1,
+      "volume_error_percent": 0.029
+    },
+    {
+      "file": "08_FLCoxaNoseCap.stl",
+      "facets": 3042,
+      "size_mm": [
+        24.04,
+        24.04,
+        3.2
+      ],
+      "closed": true,
+      "components": 1,
+      "volume_error_percent": 0.003
+    },
+    {
+      "file": "09_FRCoxa.stl",
+      "facets": 6984,
+      "size_mm": [
+        59.67,
+        59.67,
+        34.7
+      ],
+      "closed": true,
+      "components": 1,
+      "volume_error_percent": 0.006
+    },
+    {
+      "file": "10_FRTibia.stl",
+      "facets": 4588,
+      "size_mm": [
+        25.99,
+        88.68,
+        6.5
+      ],
+      "closed": true,
+      "components": 1,
+      "volume_error_percent": 0.02
+    },
+    {
+      "file": "11_FRHipServoCap.stl",
+      "facets": 4360,
+      "size_mm": [
+        22.75,
+        22.75,
+        3.2
+      ],
+      "closed": true,
+      "components": 1,
+      "volume_error_percent": 0.029
+    },
+    {
+      "file": "12_FRCoxaNoseCap.stl",
+      "facets": 3018,
+      "size_mm": [
+        24.04,
+        24.04,
+        3.2
+      ],
+      "closed": true,
+      "components": 1,
+      "volume_error_percent": 0.003
+    },
+    {
+      "file": "13_RLCoxa.stl",
+      "facets": 6978,
+      "size_mm": [
+        59.67,
+        59.66,
+        34.7
+      ],
+      "closed": true,
+      "components": 1,
+      "volume_error_percent": 0.006
+    },
+    {
+      "file": "14_RLTibia.stl",
+      "facets": 4588,
+      "size_mm": [
+        25.99,
+        88.68,
+        6.5
+      ],
+      "closed": true,
+      "components": 1,
+      "volume_error_percent": 0.021
+    },
+    {
+      "file": "15_RLHipServoCap.stl",
+      "facets": 4564,
+      "size_mm": [
+        22.75,
+        22.75,
+        3.2
+      ],
+      "closed": true,
+      "components": 1,
+      "volume_error_percent": 0.026
+    },
+    {
+      "file": "16_RLCoxaNoseCap.stl",
+      "facets": 3044,
+      "size_mm": [
+        24.04,
+        24.04,
+        3.2
+      ],
+      "closed": true,
+      "components": 1,
+      "volume_error_percent": 0.003
+    },
+    {
+      "file": "17_RRCoxa.stl",
+      "facets": 6978,
+      "size_mm": [
+        59.67,
+        59.66,
+        34.7
+      ],
+      "closed": true,
+      "components": 1,
+      "volume_error_percent": 0.006
+    },
+    {
+      "file": "18_RRTibia.stl",
+      "facets": 4592,
+      "size_mm": [
+        25.99,
+        88.68,
+        6.5
+      ],
+      "closed": true,
+      "components": 1,
+      "volume_error_percent": 0.021
+    },
+    {
+      "file": "19_RRHipServoCap.stl",
+      "facets": 4598,
+      "size_mm": [
+        22.75,
+        22.75,
+        3.2
+      ],
+      "closed": true,
+      "components": 1,
+      "volume_error_percent": 0.026
+    },
+    {
+      "file": "20_RRCoxaNoseCap.stl",
+      "facets": 3034,
+      "size_mm": [
+        24.04,
+        24.04,
+        3.2
+      ],
+      "closed": true,
+      "components": 1,
+      "volume_error_percent": 0.003
+    }
+  ]
+}

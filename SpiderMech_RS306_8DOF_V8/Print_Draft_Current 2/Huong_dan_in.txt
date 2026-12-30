@@ -1,0 +1,15 @@
+SpiderMech RS306 — Bộ in từ Draft.FCStd
+Đơn vị mm. 20 STL, mỗi file in 1 chi tiết.
+FL/FR: trước trái/phải. RL/RR: sau trái/phải.
+
+4 phần khung: thân chính, khay pin, khay mạch và gá màn hình.
+8 phần chân: 4 coxa và 4 cẳng chân.
+8 nắp tháo rời: 4 nắp servo hông và 4 nắp ngàm coxa.
+
+Vít M2 × 8, servo, horn và linh kiện là đồ lắp riêng. Hai vít cho mỗi nắp.
+Vít mẫu có đầu Ø4 × 2 mm. Lỗ xuyên nắp Ø2,2 mm, lỗ mồi Ø1,65 mm.
+Nên in thử một nắp và ngàm trước để kiểm tra độ khít và độ ăn ren.
+Kiểm tra hướng đặt và support trong slicer trước khi in.
+
+Lắp servo hông vào khung từ dưới, siết nắp, lắp coxa và lắp cụm pin cuối.
+Khi lắp servo gối, mở nắp coxa và lùi vít tâm horn khoảng 3 mm theo CAD.
