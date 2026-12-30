@@ -1,5 +1,0 @@
-{
-  "poses": 92,
-  "collision_poses": [],
-  "note": "Added parts vs moving legs, discrete samples; not continuous whole-robot sweep or cable/load test"
-}
