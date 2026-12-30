@@ -1,0 +1,342 @@
+{
+  "part": "ODM_body_middle_bottom",
+  "sha256": "4867267df75e786872741da1a9944e5db34ddcc66421fd54204aa9bc7a668532",
+  "tests": [
+    {
+      "side": "L",
+      "axis": "yaw",
+      "angle_deg": -45,
+      "hits": []
+    },
+    {
+      "side": "L",
+      "axis": "yaw",
+      "angle_deg": -40,
+      "hits": []
+    },
+    {
+      "side": "L",
+      "axis": "yaw",
+      "angle_deg": -35,
+      "hits": []
+    },
+    {
+      "side": "L",
+      "axis": "yaw",
+      "angle_deg": -30,
+      "hits": []
+    },
+    {
+      "side": "L",
+      "axis": "yaw",
+      "angle_deg": -25,
+      "hits": []
+    },
+    {
+      "side": "L",
+      "axis": "yaw",
+      "angle_deg": -20,
+      "hits": []
+    },
+    {
+      "side": "L",
+      "axis": "yaw",
+      "angle_deg": -15,
+      "hits": []
+    },
+    {
+      "side": "L",
+      "axis": "yaw",
+      "angle_deg": -10,
+      "hits": []
+    },
+    {
+      "side": "L",
+      "axis": "yaw",
+      "angle_deg": -5,
+      "hits": []
+    },
+    {
+      "side": "L",
+      "axis": "yaw",
+      "angle_deg": 0,
+      "hits": []
+    },
+    {
+      "side": "L",
+      "axis": "yaw",
+      "angle_deg": 5,
+      "hits": []
+    },
+    {
+      "side": "L",
+      "axis": "yaw",
+      "angle_deg": 10,
+      "hits": []
+    },
+    {
+      "side": "L",
+      "axis": "yaw",
+      "angle_deg": 15,
+      "hits": []
+    },
+    {
+      "side": "L",
+      "axis": "yaw",
+      "angle_deg": 20,
+      "hits": []
+    },
+    {
+      "side": "L",
+      "axis": "yaw",
+      "angle_deg": 25,
+      "hits": []
+    },
+    {
+      "side": "L",
+      "axis": "yaw",
+      "angle_deg": 30,
+      "hits": []
+    },
+    {
+      "side": "L",
+      "axis": "yaw",
+      "angle_deg": 35,
+      "hits": []
+    },
+    {
+      "side": "L",
+      "axis": "yaw",
+      "angle_deg": 40,
+      "hits": []
+    },
+    {
+      "side": "L",
+      "axis": "yaw",
+      "angle_deg": 45,
+      "hits": []
+    },
+    {
+      "side": "L",
+      "axis": "roll",
+      "angle_deg": -20,
+      "hits": []
+    },
+    {
+      "side": "L",
+      "axis": "roll",
+      "angle_deg": -15,
+      "hits": []
+    },
+    {
+      "side": "L",
+      "axis": "roll",
+      "angle_deg": -10,
+      "hits": []
+    },
+    {
+      "side": "L",
+      "axis": "roll",
+      "angle_deg": -5,
+      "hits": []
+    },
+    {
+      "side": "L",
+      "axis": "roll",
+      "angle_deg": 0,
+      "hits": []
+    },
+    {
+      "side": "L",
+      "axis": "roll",
+      "angle_deg": 5,
+      "hits": []
+    },
+    {
+      "side": "L",
+      "axis": "roll",
+      "angle_deg": 10,
+      "hits": []
+    },
+    {
+      "side": "L",
+      "axis": "roll",
+      "angle_deg": 15,
+      "hits": []
+    },
+    {
+      "side": "L",
+      "axis": "roll",
+      "angle_deg": 20,
+      "hits": []
+    },
+    {
+      "side": "R",
+      "axis": "yaw",
+      "angle_deg": -45,
+      "hits": []
+    },
+    {
+      "side": "R",
+      "axis": "yaw",
+      "angle_deg": -40,
+      "hits": []
+    },
+    {
+      "side": "R",
+      "axis": "yaw",
+      "angle_deg": -35,
+      "hits": []
+    },
+    {
+      "side": "R",
+      "axis": "yaw",
+      "angle_deg": -30,
+      "hits": []
+    },
+    {
+      "side": "R",
+      "axis": "yaw",
+      "angle_deg": -25,
+      "hits": []
+    },
+    {
+      "side": "R",
+      "axis": "yaw",
+      "angle_deg": -20,
+      "hits": []
+    },
+    {
+      "side": "R",
+      "axis": "yaw",
+      "angle_deg": -15,
+      "hits": []
+    },
+    {
+      "side": "R",
+      "axis": "yaw",
+      "angle_deg": -10,
+      "hits": []
+    },
+    {
+      "side": "R",
+      "axis": "yaw",
+      "angle_deg": -5,
+      "hits": []
+    },
+    {
+      "side": "R",
+      "axis": "yaw",
+      "angle_deg": 0,
+      "hits": []
+    },
+    {
+      "side": "R",
+      "axis": "yaw",
+      "angle_deg": 5,
+      "hits": []
+    },
+    {
+      "side": "R",
+      "axis": "yaw",
+      "angle_deg": 10,
+      "hits": []
+    },
+    {
+      "side": "R",
+      "axis": "yaw",
+      "angle_deg": 15,
+      "hits": []
+    },
+    {
+      "side": "R",
+      "axis": "yaw",
+      "angle_deg": 20,
+      "hits": []
+    },
+    {
+      "side": "R",
+      "axis": "yaw",
+      "angle_deg": 25,
+      "hits": []
+    },
+    {
+      "side": "R",
+      "axis": "yaw",
+      "angle_deg": 30,
+      "hits": []
+    },
+    {
+      "side": "R",
+      "axis": "yaw",
+      "angle_deg": 35,
+      "hits": []
+    },
+    {
+      "side": "R",
+      "axis": "yaw",
+      "angle_deg": 40,
+      "hits": []
+    },
+    {
+      "side": "R",
+      "axis": "yaw",
+      "angle_deg": 45,
+      "hits": []
+    },
+    {
+      "side": "R",
+      "axis": "roll",
+      "angle_deg": -20,
+      "hits": []
+    },
+    {
+      "side": "R",
+      "axis": "roll",
+      "angle_deg": -15,
+      "hits": []
+    },
+    {
+      "side": "R",
+      "axis": "roll",
+      "angle_deg": -10,
+      "hits": []
+    },
+    {
+      "side": "R",
+      "axis": "roll",
+      "angle_deg": -5,
+      "hits": []
+    },
+    {
+      "side": "R",
+      "axis": "roll",
+      "angle_deg": 0,
+      "hits": []
+    },
+    {
+      "side": "R",
+      "axis": "roll",
+      "angle_deg": 5,
+      "hits": []
+    },
+    {
+      "side": "R",
+      "axis": "roll",
+      "angle_deg": 10,
+      "hits": []
+    },
+    {
+      "side": "R",
+      "axis": "roll",
+      "angle_deg": 15,
+      "hits": []
+    },
+    {
+      "side": "R",
+      "axis": "roll",
+      "angle_deg": 20,
+      "hits": []
+    }
+  ]
+}

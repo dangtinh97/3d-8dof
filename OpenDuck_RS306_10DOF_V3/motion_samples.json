@@ -1,0 +1,362 @@
+[
+  {
+    "axis": "L1",
+    "angle": -20,
+    "core": [],
+    "shell": []
+  },
+  {
+    "axis": "L1",
+    "angle": -10,
+    "core": [],
+    "shell": []
+  },
+  {
+    "axis": "L1",
+    "angle": -5,
+    "core": [],
+    "shell": []
+  },
+  {
+    "axis": "L1",
+    "angle": 5,
+    "core": [],
+    "shell": []
+  },
+  {
+    "axis": "L1",
+    "angle": 10,
+    "core": [],
+    "shell": []
+  },
+  {
+    "axis": "L1",
+    "angle": 20,
+    "core": [],
+    "shell": []
+  },
+  {
+    "axis": "L2",
+    "angle": -20,
+    "core": [],
+    "shell": []
+  },
+  {
+    "axis": "L2",
+    "angle": -10,
+    "core": [],
+    "shell": []
+  },
+  {
+    "axis": "L2",
+    "angle": -5,
+    "core": [],
+    "shell": []
+  },
+  {
+    "axis": "L2",
+    "angle": 5,
+    "core": [],
+    "shell": []
+  },
+  {
+    "axis": "L2",
+    "angle": 10,
+    "core": [],
+    "shell": []
+  },
+  {
+    "axis": "L2",
+    "angle": 20,
+    "core": [],
+    "shell": []
+  },
+  {
+    "axis": "L3",
+    "angle": -20,
+    "core": [],
+    "shell": []
+  },
+  {
+    "axis": "L3",
+    "angle": -10,
+    "core": [],
+    "shell": []
+  },
+  {
+    "axis": "L3",
+    "angle": -5,
+    "core": [],
+    "shell": []
+  },
+  {
+    "axis": "L3",
+    "angle": 5,
+    "core": [],
+    "shell": []
+  },
+  {
+    "axis": "L3",
+    "angle": 10,
+    "core": [],
+    "shell": []
+  },
+  {
+    "axis": "L3",
+    "angle": 20,
+    "core": [],
+    "shell": []
+  },
+  {
+    "axis": "L4",
+    "angle": -20,
+    "core": [],
+    "shell": []
+  },
+  {
+    "axis": "L4",
+    "angle": -10,
+    "core": [],
+    "shell": []
+  },
+  {
+    "axis": "L4",
+    "angle": -5,
+    "core": [],
+    "shell": []
+  },
+  {
+    "axis": "L4",
+    "angle": 5,
+    "core": [],
+    "shell": []
+  },
+  {
+    "axis": "L4",
+    "angle": 10,
+    "core": [],
+    "shell": []
+  },
+  {
+    "axis": "L4",
+    "angle": 20,
+    "core": [],
+    "shell": []
+  },
+  {
+    "axis": "L5",
+    "angle": -20,
+    "core": [],
+    "shell": []
+  },
+  {
+    "axis": "L5",
+    "angle": -10,
+    "core": [],
+    "shell": []
+  },
+  {
+    "axis": "L5",
+    "angle": -5,
+    "core": [],
+    "shell": []
+  },
+  {
+    "axis": "L5",
+    "angle": 5,
+    "core": [],
+    "shell": []
+  },
+  {
+    "axis": "L5",
+    "angle": 10,
+    "core": [],
+    "shell": []
+  },
+  {
+    "axis": "L5",
+    "angle": 20,
+    "core": [],
+    "shell": []
+  },
+  {
+    "axis": "R1",
+    "angle": -20,
+    "core": [],
+    "shell": []
+  },
+  {
+    "axis": "R1",
+    "angle": -10,
+    "core": [],
+    "shell": []
+  },
+  {
+    "axis": "R1",
+    "angle": -5,
+    "core": [],
+    "shell": []
+  },
+  {
+    "axis": "R1",
+    "angle": 5,
+    "core": [],
+    "shell": []
+  },
+  {
+    "axis": "R1",
+    "angle": 10,
+    "core": [],
+    "shell": []
+  },
+  {
+    "axis": "R1",
+    "angle": 20,
+    "core": [],
+    "shell": []
+  },
+  {
+    "axis": "R2",
+    "angle": -20,
+    "core": [],
+    "shell": []
+  },
+  {
+    "axis": "R2",
+    "angle": -10,
+    "core": [],
+    "shell": []
+  },
+  {
+    "axis": "R2",
+    "angle": -5,
+    "core": [],
+    "shell": []
+  },
+  {
+    "axis": "R2",
+    "angle": 5,
+    "core": [],
+    "shell": []
+  },
+  {
+    "axis": "R2",
+    "angle": 10,
+    "core": [],
+    "shell": []
+  },
+  {
+    "axis": "R2",
+    "angle": 20,
+    "core": [],
+    "shell": []
+  },
+  {
+    "axis": "R3",
+    "angle": -20,
+    "core": [],
+    "shell": []
+  },
+  {
+    "axis": "R3",
+    "angle": -10,
+    "core": [],
+    "shell": []
+  },
+  {
+    "axis": "R3",
+    "angle": -5,
+    "core": [],
+    "shell": []
+  },
+  {
+    "axis": "R3",
+    "angle": 5,
+    "core": [],
+    "shell": []
+  },
+  {
+    "axis": "R3",
+    "angle": 10,
+    "core": [],
+    "shell": []
+  },
+  {
+    "axis": "R3",
+    "angle": 20,
+    "core": [],
+    "shell": []
+  },
+  {
+    "axis": "R4",
+    "angle": -20,
+    "core": [],
+    "shell": []
+  },
+  {
+    "axis": "R4",
+    "angle": -10,
+    "core": [],
+    "shell": []
+  },
+  {
+    "axis": "R4",
+    "angle": -5,
+    "core": [],
+    "shell": []
+  },
+  {
+    "axis": "R4",
+    "angle": 5,
+    "core": [],
+    "shell": []
+  },
+  {
+    "axis": "R4",
+    "angle": 10,
+    "core": [],
+    "shell": []
+  },
+  {
+    "axis": "R4",
+    "angle": 20,
+    "core": [],
+    "shell": []
+  },
+  {
+    "axis": "R5",
+    "angle": -20,
+    "core": [],
+    "shell": []
+  },
+  {
+    "axis": "R5",
+    "angle": -10,
+    "core": [],
+    "shell": []
+  },
+  {
+    "axis": "R5",
+    "angle": -5,
+    "core": [],
+    "shell": []
+  },
+  {
+    "axis": "R5",
+    "angle": 5,
+    "core": [],
+    "shell": []
+  },
+  {
+    "axis": "R5",
+    "angle": 10,
+    "core": [],
+    "shell": []
+  },
+  {
+    "axis": "R5",
+    "angle": 20,
+    "core": [],
+    "shell": []
+  }
+]

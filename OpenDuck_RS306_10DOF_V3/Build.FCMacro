@@ -1,0 +1,366 @@
+"""Open Duck Mini v2 shell + independent RS306MD 10-axis fit prototype.
+Original shell visual meshes/poses: apirrone/Open_Duck_Mini v2 (Apache-2.0).
+Run using FreeCAD Python. All CAD dimensions in mm.
+"""
+import os, math, json, xml.etree.ElementTree as ET
+from pathlib import Path
+import FreeCAD as A, Part, Mesh, MeshPart, Import
+H=Path(__file__).resolve().parent
+SRC=H/'Reference/ODM/urdf'
+PRINTSRC=H/'Reference/ODM/print'
+V=A.Vector; X=V(1,0,0);Y=V(0,1,0);Z=V(0,0,1)
+SCALE=.8; BODY_DROP=16.; NECK_DROP=30.; TRUNK=134.-BODY_DROP; D=16.; F=11.5; RECESS=1.5; PCD=13.4; OD=19.1
+FRAME=(.17,.18,.20); CASE=(.10,.12,.15); METAL=(.73,.76,.79); WHITE=(.94,.93,.89); ORANGE=(1.,.65,.065); TPU=(.14,.16,.18); GREEN=(.12,.48,.31)
+items=[]; meshes=[]; report=[]; joints={}
+def box(x,y,z,w,d,h):return Part.makeBox(w,d,h,V(x,y,z))
+def cyl(d,h,p,a=Z):return Part.makeCylinder(d/2,h,p,a)
+def rounded(x,y,z,w,d,h,r):
+ s=box(x,y,z,w,d,h);return s.makeFillet(r,[e for e in s.Edges if len(e.Vertexes)==2 and (e.Vertexes[-1].Point-e.Vertexes[0].Point).cross(Z).Length<1e-6])
+def union(ss,tag):
+ s=ss[0].fuse(ss[1:]).removeSplitter() if len(ss)>1 else ss[0]
+ if not s.isValid() or len(s.Solids)!=1:raise ValueError((tag,len(s.Solids),s.isValid()))
+ return s
+def transform(s,r,p):
+ t=s.copy();t.Placement=A.Placement(p,r).multiply(t.Placement);return t
+def group(name,label,parent=None):
+ g=doc.addObject('App::DocumentObjectGroup',name);g.Label=label
+ if parent:parent.addObject(g)
+ return g
+def part(g,n,s,c,role,pr=False,link='Torso'):
+ assert s.isValid() and s.Solids,n
+ o=doc.addObject('Part::Feature',n);o.Shape=s;g.addObject(o);o.Label=n
+ for k,v in [('MechanicalRole',role),('MotionLink',link),('RGB',','.join(map(str,c)))]:
+  o.addProperty('App::PropertyString',k,'Design');setattr(o,k,v)
+ if o.ViewObject:o.ViewObject.ShapeColor=c;o.ViewObject.DisplayMode='Shaded'
+ items.append(dict(name=n,shape=s,color=c,role=role,link=link,obj=o))
+ if pr: export(s,H/'STL/Core'/(n+'.stl'))
+ return o
+def export(s,p):
+ s=s.copy(); b=s.BoundBox;s.translate(V(-b.XMin,-b.YMin,-b.ZMin)); m=MeshPart.meshFromShape(Shape=s,LinearDeflection=.10,AngularDeflection=.22,Relative=False)
+ assert m.isSolid(),p
+ m.write(str(p)); report.append(dict(name=str(p.relative_to(H)),volume_cm3=round(s.Volume/1000,3),size_mm=[round(b.XLength,2),round(b.YLength,2),round(b.ZLength,2)],watertight=True))
+def joint(p,a,near):return dict(p=p,a=a,near=near,r=A.Rotation(a,near.cross(a),near,'ZXY'))
+def placed(s,j):return transform(s,j['r'],j['p'])
+def strap_socket():
+ # Open-tail engagement cup. Case envelope 25 × 19.6; 0.5 mm per-side clearance.
+ # Closed rear wall; four 3.5 × 2.5 strap ports at side of cup, no case screws.
+ s=box(-15.8,-13.1,-30,31.6,26.2,16)
+ s=s.cut(box(-13,-10.3,-27.25,26,20.6,13.6))
+ for x in (-16,12.8):
+  for z in (-24,-17):
+   s=s.cut(box(x,-2,z,3.3,4,2.5))
+ return s.removeSplitter()
+def bar(p,q,d=7):
+ # Simple overlapping rectangle ribs, deliberately no tangent sphere/cylinder seams.
+ w=d-1.2
+ return box(min(p.x,q.x)-w/2,min(p.y,q.y)-w/2,min(p.z,q.z)-w/2,abs(p.x-q.x)+w,abs(p.y-q.y)+w,abs(p.z-q.z)+w)
+def path(points,d=7):
+ return [bar(p,q,d) for p,q in zip(points,points[1:]) if (q-p).Length>.01]
+def disk(j):
+ p,a=j['p'],j['a'];return cyl(25,5.5,p+a*(D-RECESS),a)
+def cut_drive(s,j):
+ p,a=j['p'],j['a'];u=j['near'];v=a.cross(u)
+ s=s.cut(cyl(OD,RECESS+.1,p+a*(D-RECESS-.1),a))
+ s=s.cut(cyl(6,20,p+a*(D-RECESS-.2),a))
+ for i in (-1,1):
+  for k in (-1,1):
+   s=s.cut(cyl(3.3,20,p+a*(D-RECESS-.2)+(u*i+v*k)*(PCD/2/math.sqrt(2)),a))
+ return s.removeSplitter()
+def connect(g,name,j,child,pts,link):
+ s=union([disk(j),placed(SOCKET,child)]+path(pts,7.0),name)
+ s=cut_drive(s,j)
+ return part(g,name,s,FRAME,'structure',True,link)
+def servo_geo():
+ ref=A.openDocument(str(H/'Reference/RS306MD_Reference_RevB.FCStd'))
+ case=Part.makeCompound([ref.getObject(n).Shape.copy() for n in ['MotorCase','OutputCover','RearCover','FrontRaised','RearRaised']])
+ screws=Part.makeCompound([o.Shape.copy() for o in ref.Objects if o.Name.startswith(('CoverScrewF','CoverScrewR'))])
+ A.closeDocument(ref.Name)
+ # Measured aluminum drive horn envelope. No free horn or projecting rear axle.
+ horn=cyl(18.6,1.7,V(D-1.7,0,0),X).fuse(cyl(8.2,D-1.7-11.3,V(11.3,0,0),X))
+ for y in (-1,1):
+  for z in (-1,1):
+   horn=horn.cut(cyl(3,1.9,V(D-1.8,y*PCD/(2*math.sqrt(2)),z*PCD/(2*math.sqrt(2))),X))
+ horn=horn.cut(cyl(3.2,6,V(11,0,0),X))
+ return case,screws,horn
+def motor(g,tag,j,pa,ch):
+ b,sc,horn=GEOS
+ part(g,tag+'_RS306MD',placed(b,j),CASE,'servo',link=pa)
+ part(g,tag+'_CaseScrews',placed(sc,j),METAL,'hardware',link=pa)
+ part(g,tag+'_AlHorn',placed(horn,j),METAL,'horn',link=ch)
+def hull2(pts):
+ pts=sorted(set((round(x,5),round(y,5)) for x,y in pts))
+ def turn(o,a,b):return (a[0]-o[0])*(b[1]-o[1])-(a[1]-o[1])*(b[0]-o[0])
+ lo=[];hi=[]
+ for a in pts:
+  while len(lo)>1 and turn(lo[-2],lo[-1],a)<=1e-8:lo.pop()
+  lo.append(a)
+ for a in reversed(pts):
+  while len(hi)>1 and turn(hi[-2],hi[-1],a)<=1e-8:hi.pop()
+  hi.append(a)
+ return lo[:-1]+hi[:-1]
+def face_extr(points,vec):
+ return Part.Face(Part.makePolygon(points+[points[0]])).extrude(vec)
+def foot_source(side,j,g):
+ s=1 if side=='L' else -1;cx=s*78
+ # Use actual projected original foot silhouette. Narrower than V1 rectangle,
+ # source toe/heel outline, clear anodized horn mount and servo case.
+ m=Mesh.Mesh(str(PRINTSRC/'foot_bottom_tpu.stl'));vs,_=m.Topology
+ raw=[(p.y,-p.x) for p in vs];xmin=min(p[0] for p in raw);xmax=max(p[0] for p in raw);ymin=min(p[1] for p in raw);ymax=max(p[1] for p in raw)
+ fp=hull2([(cx+s*(x-(xmax+xmin)/2)*48/(xmax-xmin),-29+(y-ymin)*82/(ymax-ymin)) for x,y in raw])
+ base=face_extr([V(x,y,3) for x,y in fp],Z*3.2)
+ pad=face_extr([V(x,y,0) for x,y in fp],Z*3)
+ # Actual source side-profile hull, width adjusted to suit actual RS306 body.
+ m=Mesh.Mesh(str(PRINTSRC/'foot_side.stl'));vs,_=m.Topology
+ raw=[(-p.x,p.z) for p in vs];ymin=min(p[0] for p in raw);ymax=max(p[0] for p in raw);zmin=min(p[1] for p in raw);zmax=max(p[1] for p in raw)
+ profile=hull2([(-28+(y-ymin)*80/(ymax-ymin),4.0+(z-zmin)*30.5/(zmax-zmin)) for y,z in raw])
+ def sidewall(x,a,t):return face_extr([V(x,y,z) for y,z in profile],X*(a*t))
+ # Both cheeks extend from the base, slim outer shape in the original yellow.
+ outer=sidewall(cx+s*14.5,s,5.5)
+ inner=sidewall(cx-s*23,s,3.2)
+ # Integrated active plate; inner decorative cheek remains clear of flat servo rear.
+ foot=union([base,outer,inner,disk(j)],side+' authentic wedge foot')
+ foot=cut_drive(foot,j)
+ # Local medial relief at upper rear cheek for ±20° ankle movement.
+ foot=foot.cut(box(92.1 if s>0 else -94.4,18.2,30.6,2.3,9.8,4.4)).removeSplitter()
+ for dx in (-13,13):
+  for y in (-17,41):
+   p=V(cx+dx,y,2.8);foot=foot.cut(cyl(3.2,4,p));pad=pad.cut(cyl(3.2,3.3,V(p.x,p.y,-.1)))
+ part(g,side+'Foot',foot,ORANGE,'structure',True,side+'5')
+ part(g,side+'TPUSole',pad,TPU,'pad',True,side+'5')
+def leg(side):
+ s=1 if side=='L' else -1
+ g=group(side+'Leg',('Left' if s>0 else 'Right')+' • 5 DOF')
+ j=[joint(V(s*27.5,15,170-BODY_DROP),-Z,-Y),joint(V(s*32,12,136-BODY_DROP),Y,-X*s),joint(V(s*78,12,134-BODY_DROP),X*s,-Z),joint(V(s*78,12,70),X*s,-Z),joint(V(s*78,12,22),X*s,-Z)]
+ joints[side]=j
+ for i,q in enumerate(j):motor(g,side+str(i+1),q,'Torso' if i==0 else side+str(i),side+str(i+1))
+ def start(i):return j[i]['p']+j[i]['a']*(D+2)
+ connect(g,side+'YawRoll',j[0],j[1],[start(0),V(s*50,15,152-BODY_DROP),V(s*50,12,149.5-BODY_DROP)],side+'1')
+ # Wide, thin crossbar through the original hip side aperture; outside leg a deeper beam.
+ q=j[1]; x0=min(s*32,s*78)
+ cross=box(x0,28.4,131.5-BODY_DROP,46,4.6,9)
+ rp=union([disk(q),placed(SOCKET,j[2]),cross]+path([V(s*78,30.7,136-BODY_DROP),V(s*78,30.7,165.4-BODY_DROP),V(s*78,12,165.4-BODY_DROP)],7),'roll pitch')
+ part(g,side+'RollPitch',cut_drive(rp,q),ORANGE,'structure',True,side+'2')
+ for i,n in [(2,'Thigh'),(3,'Shin')]:
+  z=j[i+1]['p'].z+31.4
+  connect(g,side+n,j[i],j[i+1],[start(i),V(s*96,12,z),V(s*78,12,z)],side+str(i+1))
+ foot_source(side,j[4],g)
+def torso():
+ # Build internal torso in V2-local coordinates, then move its full geometry.
+ def add(g,n,shape,c,role,pr=False):
+  shape=shape.copy();shape.translate(V(0,0,-BODY_DROP))
+  return part(g,n,shape,c,role,pr)
+ g=group('Torso','Removable internal frame • 2S / ESP32-S3 / MPU6050')
+ # Two actuator cups, separate joining plate above them. No case-fastening screws.
+ ss=[]
+ for s,side in [(1,'L'),(-1,'R')]:
+  q=joints[side][0];q=joint(q['p']+V(0,0,BODY_DROP),q['a'],q['near']);ss.append(placed(SOCKET,q))
+  ss.append(box(s*27.5-10,43,169,20,6,19))
+ deck=rounded(-39,-25,185,78,93,3.6,5)
+ for x in (-32,32):
+  for y in (-12,25):deck=deck.cut(cyl(3.3,4,V(x,y,184.9)))
+ # Cable/tie-down windows and actual deck mounting bores.
+ for x in (-14,10):
+  for y in (20,42):deck=deck.cut(box(x,y,184.9,4,8,3.8))
+ for x in (9,35.5):
+  for y in (-9,12):deck=deck.cut(box(x,y,184.9,3,7,3.8))
+ for x in (-7.62,7.62):
+  deck=deck.fuse(cyl(7,4.2,V(x,34,188.4))).cut(cyl(2.7,8,V(x,34,184.9)))
+ for x in (-25.5,25.5):
+  deck=deck.cut(cyl(3.3,4,V(x,63,184.9)))
+ for x in (-9.5,9.5):
+  for y in (-9.5,9.5):deck=deck.cut(cyl(3.3,4,V(x,y,184.9)))
+ for x in (-10,10):deck=deck.cut(cyl(3.3,4,V(x,-16,184.9)))
+ for x,y,w,d in [(-34,-5,18,18),(-34,30,16,15),(-5,16,10,10),(-10,51,20,9)]:deck=deck.cut(rounded(x,y,184.9,w,d,3.8,2))
+ ss.append(deck)
+ add(g,'TrunkFrame',union(ss,'chassis'),FRAME,'structure',True)
+ # 2S battery vertical in the original rear bay: clearance from moving hip links.
+ tray=rounded(-22,65,131,44,25.5,3.0,2)
+ rails=[box(-22,65,133.8,3.0,25.5,7),box(19,65,133.8,3.0,25.5,7)]
+ # Tall side rails and a front restraint; rear stays open for battery insertion.
+ ribs=[box(x,68.2,133.8,3,3.2,65.0) for x in (-22,19)]
+ flanges=[box(-30,58,182,11,11,3),box(19,58,182,11,11,3)]
+ strap=[box(-22,65,172,44,3.5,5),box(-22,65,192,44,3.5,5)]
+ tray=union([tray]+rails+ribs+flanges+strap,'rear battery carrier')
+ for x in (-25.5,25.5):tray=tray.cut(cyl(3.3,3.2,V(x,63,181.9)))
+ for x in (-20,17):
+  for z in (172.5,192.5):tray=tray.cut(box(x,64.9,z,3,3.7,3.2))
+ add(g,'BatteryTray',tray,FRAME,'structure',True)
+ add(g,'Battery_2S_ENVELOPE',rounded(-18.5,69,134,37,21,70,3),ORANGE,'electronics')
+ add(g,'ESP32S3_ENVELOPE',box(12,-23,188.6,23,51,8),GREEN,'electronics')
+ imu=box(-10.13,31,192.6,20.26,15.56,1.6)
+ for x in (-7.62,7.62):imu=imu.cut(cyl(3,2,V(x,34,192.5)))
+ imu=imu.fuse(box(-5,36,194.2,10,8,3.4))
+ add(g,'MPU6050_ENVELOPE',imu,GREEN,'electronics')
+ # Original shell four-hole attachment (measured STL rings: +/-10 mm square,
+ # scaled .8 and mapped from original CAD datum). M2.5 clearance; drill check required.
+ z0=TRUNK+BODY_DROP+(-88.775+64.89093881237623)*SCALE
+ bosses=[cyl(6.2,3.3,V(x,y,z0)) for x in (-8,8) for y in (7.2,23.2)]
+ bottom=rounded(-12,3,z0+3.0,24,24,3.3,2)
+ arm=box(-7,-17,z0+3.0,14,22,3.3)
+ post=box(-7,-17,z0+6,14,10,181.8-(z0+6))
+ post=post.cut(box(-4,-14,z0+6-.1,8,4,181.8-(z0+6)+.2))
+ flange=rounded(-14,-22,181.4,28,12,3.6,2)
+ mount=union(bosses+[bottom,arm,post,flange],'original shell-to-frame adapter')
+ for x in (-8,8):
+  for y in (7.2,23.2):mount=mount.cut(cyl(2.7,7,V(x,y,z0-.1)))
+ for x in (-10,10):mount=mount.cut(cyl(3.3,4,V(x,-16,181.2)))
+ add(g,'ShellBottomAdapter',mount,FRAME,'structure',True)
+ # Fixed neck: lower mounting flange + hollow column + wide head clamp below head sheet.
+ posts=[]
+ for x in (-11,7):
+  post=box(x,-8,188.6,4,16,82.1-NECK_DROP)
+  post=post.cut(rounded(x-.1,-4,219,4.2,8,15,1.6))
+  posts.append(post)
+ neck=union(posts+[box(-11,-8,188.6,22,16,4),box(-11,-8,214,22,16,4),box(-11,-8,266.7-NECK_DROP,22,16,4)],'open twin neck plates')
+ base=rounded(-12,-12,188.6,24,24,3.2,2)
+ lower=rounded(-57,-7,270.5-NECK_DROP,114,14,3.1,3)
+ neck=union([neck,base,lower],'neck lower clamp')
+ for x in (-9.5,9.5):
+  for y in (-9.5,9.5):neck=neck.cut(cyl(3.3,3.4,V(x,y,188.5)))
+ for x in (-28,28):neck=neck.cut(cyl(3.3,3.3,V(x,0,270.4-NECK_DROP)))
+ add(g,'FixedNeck',neck,FRAME,'structure',True)
+ upper=rounded(-57,-7,276.001-NECK_DROP,114,14,3.6,3)
+ for x in (-28,28):upper=upper.cut(cyl(3.3,3.8,V(x,0,275.9-NECK_DROP)))
+ add(g,'HeadClampUpper',upper,FRAME,'structure',True)
+ for i,x in enumerate((-28,28),1):
+  spacer=cyl(7,2.4,V(x,0,273.601-NECK_DROP)).cut(cyl(3.3,2.6,V(x,0,273.5-NECK_DROP)))
+  add(g,'HeadClampSpacer'+str(i),spacer,FRAME,'structure',True)
+def pose(e,scale=1000):
+ x,y,z=map(float,e.get('xyz').split());r,p,yaw=map(float,e.get('rpy').split())
+ return A.Placement(V(x*scale,y*scale,z*scale),A.Rotation(math.degrees(yaw),math.degrees(p),math.degrees(r)))
+def shell():
+ g=group('Shell','Open Duck Mini V2 • original exterior, lightened from inside')
+ root=ET.parse(SRC/'robot.urdf').getroot(); T={'trunk_assembly':A.Placement()}
+ while len(T)<len(root.findall('link')):
+  for j in root.findall('joint'):
+   pa=j.find('parent').get('link');ch=j.find('child').get('link')
+   if pa in T:T[ch]=T[pa].multiply(pose(j.find('origin'),1000*SCALE))
+ world=A.Placement(V(0,0,TRUNK),A.Rotation(Z,-90))
+ orig=world.multiply(A.Placement(V(-19*SCALE,0,64.89093881237623*SCALE),A.Rotation()))
+ keep=['body_front','body_back','body_middle_bottom','body_middle_top','battery_pack_lid','head','head_bot_sheet','left_antenna_holder','right_antenna_holder','left_eye','right_eye','bulb']
+ for n in keep:
+  file=n+'.stl';light=H/'Reference/ODM/light'/file
+  source=light if light.exists() else PRINTSRC/file
+  pm=Mesh.Mesh(str(source));mat=A.Matrix();mat.scale(SCALE,SCALE,SCALE);pm.transform(mat)
+  m=pm.copy();m.Placement=orig if n.startswith(("body_","battery_")) else A.Placement(V(0,0,-.08-NECK_DROP),A.Rotation()).multiply(orig)
+  o=doc.addObject('Mesh::Feature','ODM_'+n);o.Mesh=m;g.addObject(o);o.Label='ODM exterior • '+n
+  c=ORANGE if 'antenna' in n else ((.13,.17,.20) if 'eye' in n else ((.65,.84,.95) if n=='bulb' else WHITE))
+  o.addProperty('App::PropertyString','RGB','Design');o.RGB=','.join(map(str,c))
+  if o.ViewObject:o.ViewObject.ShapeColor=c
+  meshes.append(dict(name=o.Name,mesh=m,color=c,obj=o))
+  bb=pm.BoundBox;pm.translate(-bb.XMin,-bb.YMin,-bb.ZMin);folder='BodyLite' if light.exists() else 'OriginalShell'
+  pm.write(str(H/'STL'/folder/file))
+  report.append(dict(name='STL/'+folder+'/'+file,watertight=pm.isSolid(),size_mm=[round(bb.XLength,2),round(bb.YLength,2),round(bb.ZLength,2)],source='ODM original scale .8; interior pockets' if light.exists() else 'ODM original scale .8',volume_cm3=round(abs(pm.Volume)/1000,3)))
+ # Passive shortened antenna rods, using original poses; no extra actuators.
+ ant=group('PassiveAntennae','Optional passive 85 mm flexible antenna rods',g)
+ for l in root.findall('link'):
+  for v in l.findall('visual'):
+   n=v.find('geometry/mesh').get('filename').split('/')[-1]
+   if n!='antenna.stl':continue
+   m=Mesh.Mesh(str(SRC/n));mat=A.Matrix();mat.scale(1000*SCALE,1000*SCALE,1000*SCALE);m.transform(mat)
+   m.Placement=world.multiply(T[l.get('name')]).multiply(pose(v.find('origin'),1000*SCALE))
+   pp,_=m.Topology;mn=min(p.z for p in pp);mx=max(p.z for p in pp)
+   blo=[p for p in pp if p.z<mn+2];bhi=[p for p in pp if p.z>mx-2]
+   bot=sum(blo,V())/len(blo);top=sum(bhi,V())/len(bhi);axis=top-bot;axis.normalize()
+   bot=bot-V(0,0,.08+NECK_DROP);rod=cyl(1.7,85,bot,axis);tip=cyl(3.2,3,bot+axis*83,axis)
+   part(ant,('L' if 'left' in l.get('name') else 'R')+'PassiveAntenna',union([rod,tip],'passive rod'),(.30,.32,.34),'reference',False)
+def cosmetic_covers():
+ # Use source cache STL surface and remove the inner bulk and clearance pockets.
+ ns={'__file__':str(H/'LightenShell.py')}
+ exec((H/'LightenShell.py').read_text().split('report=[]')[0],ns)
+ g=group('LegCovers','ODM contoured thigh covers • removable clip interface')
+ for side in 'LR':
+  sign=1 if side=='L' else -1
+  n=('left' if sign>0 else 'right')+'_cache.stl'
+  m=Mesh.Mesh(str(PRINTSRC/n))
+  mat=A.Matrix()
+  mat.A11=0;mat.A12=.8;mat.A13=0;mat.A14=sign*(108-123.05*.8)
+  mat.A21=-.8;mat.A22=0;mat.A23=0;mat.A24=10.1
+  mat.A31=0;mat.A32=0;mat.A33=.6296;mat.A34=50+170.054*.6296
+  m.transform(mat)
+  src=ns['solid'](m)
+  planes=ns['planes'](m)
+  b=m.BoundBox
+  try:
+   pp=[]
+   for n,d in planes[:10]+[(n,max(n.dot(v) for v in m.Topology[0])) for n in (X,-X,Y,-Y,Z,-Z)]:
+    if any(n.dot(q)>.9999 for q,e in pp):continue
+    pp.append((n,d+6 if n.dot(-X*sign)>.9 else d-2.4))
+   cavity=ns['polytope'](pp)
+  except Exception:
+   x0=b.XMin-3 if sign>0 else b.XMin+2.4
+   cavity=box(x0,b.YMin+3,b.ZMin+3,b.XLength+.6,b.YLength-6,b.ZLength-6)
+  cover=src.cut(cavity).removeSplitter()
+  if len(cover.Solids)>1:cover=max(cover.Solids,key=lambda q:q.Volume)
+  # Trim clearance envelopes for servo cases/drive bracket: only internal material is removed.
+  # Rotate opponent components relative to this thigh over the tested joint poses.
+  for it in list(items):
+   if it['role'] not in ('structure','servo','horn','electronics','pad') or it['link'].startswith(('R' if sign>0 else 'L')):continue
+   # Only the side, local components can be near the outer cover.
+   if (it['shape'].BoundBox.XMax<65 if sign>0 else it['shape'].BoundBox.XMin>-65):continue
+   samples=[it['shape']]
+   tag=it['link']
+   if tag==side+'2':
+    for a in (-20,-10,10,20):
+     q=it['shape'].copy();q.rotate(joints[side][2]['p'],joints[side][2]['a'],-a);samples.append(q)
+   if tag in (side+'4',side+'5'):
+    for a in (-20,-10,10,20):
+     q=it['shape'].copy();q.rotate(joints[side][3]['p'],joints[side][3]['a'],a);samples.append(q)
+   for q in samples:
+    b=q.BoundBox;c=cover.BoundBox
+    if min(b.XMax+.65,c.XMax)<max(b.XMin-.65,c.XMin) or min(b.YMax+.65,c.YMax)<max(b.YMin-.65,c.YMin) or min(b.ZMax+.65,c.ZMax)<max(b.ZMin-.65,c.ZMin):continue
+    cutter=box(b.XMin-.65,b.YMin-.65,b.ZMin-.65,b.XLength+1.3,b.YLength+1.3,b.ZLength+1.3)
+    cover=cover.cut(cutter).removeSplitter()
+    if len(cover.Solids)>1: cover=max(cover.Solids,key=lambda q:q.Volume)
+  # Strap clip around the existing 5.8mm thigh rib. Clearance 0.4mm.
+  xlo=min(sign*92,sign*108);cl=box(xlo,6,96,16,12,8.5)
+  xlo2=min(sign*91.0,sign*99.4)
+  cl=cl.cut(box(xlo2,8.7,95.9,8.4,6.6,8.7))
+  # The shortened thigh places the knee socket under the clip: notch its inner lower edge.
+  cl=cl.cut(box(91.9 if sign>0 else -94.45,5.9,95.9,2.55,12.2,4.75)).removeSplitter()
+  try: cover=union([cover,cl],side+'cache clip')
+  except ValueError:
+   print('Clip not connected on',side,flush=True)
+  assert cover.isValid() and len(cover.Solids)==1 and cover.Volume>1000
+  part(g,side+'ThighCover',cover,WHITE,'cosmetic',False,side+'3')
+  export(cover,H/'STL/BodyLite'/(side+'ThighCover.stl'))
+  print('CACHE',side,round(src.Volume/1000,2),round(cover.Volume/1000,2),flush=True)
+def overlap(a,b):
+ aa,bb=a.BoundBox,b.BoundBox
+ if min(aa.XMax,bb.XMax)-max(aa.XMin,bb.XMin)<1e-5 or min(aa.YMax,bb.YMax)-max(aa.YMin,bb.YMin)<1e-5 or min(aa.ZMax,bb.ZMax)-max(aa.ZMin,bb.ZMin)<1e-5:return 0.
+ return a.common(b).Volume
+def validate():
+ cl=[]
+ sel=[i for i in items if i['role'] in ('structure','servo','horn','electronics','pad','cosmetic')]
+ for a,i in enumerate(sel):
+  for j in sel[a+1:]:
+   ov=overlap(i['shape'],j['shape'])
+   if ov>.1:cl.append([i['name'],j['name'],round(ov,2)])
+ return cl
+def dump():
+ out=[]
+ for i in items:
+  vs,fs=i['shape'].tessellate(.28);out.append(dict(name=i['name'],role=i.get('role','shell'),label=i['name'],color=i['color'],v=[list(v) for v in vs],f=[list(f) for f in fs]))
+ for i in meshes:
+  vs,fs=i['mesh'].Topology;out.append(dict(name=i['name'],role=i.get('role','shell'),label=i['name'],color=i['color'],v=[list(v) for v in vs],f=[list(f) for f in fs]))
+ (H/'mesh_preview.json').write_text(json.dumps(out,separators=(',',':')))
+def build():
+ global GEOS,SOCKET,doc
+ GEOS=servo_geo();SOCKET=strap_socket()
+ doc=A.newDocument('OpenDuckRS306V3');doc.Label='Open Duck Mini shell / RS306MD V3 Compact 10DOF'
+ for s in 'LR':leg(s)
+ torso();shell();cosmetic_covers();doc.recompute()
+ export(SOCKET,H/'FitTests/01_TailCup.stl');q=joint(V(),Z,X);export(cut_drive(disk(q),q),H/'FitTests/02_HornFace.stl')
+ coupon=rounded(-13,-13,0,26,26,3,2)
+ for x in (-8,8):
+  for y in (-8,8):coupon=coupon.cut(cyl(2.7,3.2,V(x,y,-.1)))
+ export(coupon,H/'FitTests/03_Body_16mmPattern.stl')
+ doc.saveAs(str(H/'OpenDuck_RS306_10DOF_V3.FCStd'))
+ Import.export([i['obj'] for i in items if i['role'] not in ('cosmetic','reference')],str(H/'Core_RS306_10DOF.step'))
+ cl=validate();dump()
+ b=A.BoundBox()
+ for i in items:b.add(i['shape'].BoundBox)
+ for i in meshes:b.add(i['mesh'].BoundBox)
+ r=dict(status='DRAFT - fit prototype, shell/motion/physical loads not certified',servo_count=10,shell_scale=SCALE,body_drop_mm=BODY_DROP,neck_reduction_mm=NECK_DROP,leg_pitch_length_mm=48,bounds_mm=[round(b.XLength,2),round(b.YLength,2),round(b.ZLength,2)],core_intersections_mm3=cl,components=report,joints={k:[dict(center_mm=list(j['p']),axis=list(j['a'])) for j in v] for k,v in joints.items()})
+ (H/'validation.json').write_text(json.dumps(r,indent=2));print('DONE',r['bounds_mm'],cl,flush=True)
+if __name__=='__main__':build()

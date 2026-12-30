@@ -1,0 +1,8 @@
+Open Duck Mini v2, Antoine Pirrone (apirrone) and contributors.
+Upstream: https://github.com/apirrone/Open_Duck_Mini/tree/v2
+The source subset in urdf/ and print/ is copied from the user's local Open_Duck_Mini-2 project.
+See ../OpenDuck_LICENSE.txt (Apache-2.0). Output STL meshes use uniform 0.8 scale and bed translation; assembly uses URDF placement. No upstream servo mounts are claimed to fit Futaba RS306MD.
+
+V2 modifications: five original shell STL shapes are pocketed from the interior; original thigh cache meshes are locally resized and relieved for the RS306 linkage; source foot sole and side outlines inform the new structural foot. Remaining source STL exterior parts are uniformly scaled 0.8. The new RS306 chassis, joints and mounts are independent adaptations. All source notices and license remain.
+
+V3 Compact: the independent RS306 thigh/shin spacing is shortened from 56 mm to 48 mm; source-derived cosmetic caches are locally shortened and their clip pockets modified. The already-lightened source shell outside geometry remains unchanged at 0.8 uniform scale; head/torso position are lowered to fit the new compact core.

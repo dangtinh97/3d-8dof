@@ -1,0 +1,17 @@
+{
+  "fcstd_objects": 74,
+  "parts": 56,
+  "mesh_shell_parts": 12,
+  "servos": 10,
+  "horns": 10,
+  "all_brep_valid": true,
+  "all_shell_mesh_solid": true,
+  "stls": 36,
+  "all_stl_solid": true,
+  "step_solids": 162,
+  "step_valid": true,
+  "neutral_intersections": [],
+  "shell_crossings": [],
+  "motion_samples": 60,
+  "motion_samples_clear": 60
+}

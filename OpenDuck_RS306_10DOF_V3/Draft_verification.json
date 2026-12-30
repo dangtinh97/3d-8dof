@@ -1,0 +1,1194 @@
+{
+  "source": "Draft.FCStd",
+  "sha256": "4867267df75e786872741da1a9944e5db34ddcc66421fd54204aa9bc7a668532",
+  "objects": 157,
+  "servos": 10,
+  "caps": 10,
+  "valid_brep": true,
+  "valid_shell": true,
+  "stl_count": 49,
+  "closed_stl_count": 49,
+  "poses": [
+    {
+      "name": "neutral",
+      "left_deg": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "right_deg": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "core": [],
+      "shell": [],
+      "soles": [
+        [
+          "LTPUSole",
+          0.0,
+          3.0
+        ],
+        [
+          "RTPUSole",
+          0.0,
+          3.0
+        ]
+      ]
+    },
+    {
+      "name": "squat_20_40",
+      "left_deg": [
+        0,
+        0,
+        -20,
+        40,
+        -20
+      ],
+      "right_deg": [
+        0,
+        0,
+        20,
+        -40,
+        20
+      ],
+      "core": [],
+      "shell": [],
+      "soles": [
+        [
+          "LTPUSole",
+          5.8,
+          8.8
+        ],
+        [
+          "RTPUSole",
+          5.8,
+          8.8
+        ]
+      ]
+    },
+    {
+      "name": "squat_reverse",
+      "left_deg": [
+        0,
+        0,
+        20,
+        -40,
+        20
+      ],
+      "right_deg": [
+        0,
+        0,
+        -20,
+        40,
+        -20
+      ],
+      "core": [],
+      "shell": [],
+      "soles": [
+        [
+          "LTPUSole",
+          5.8,
+          8.8
+        ],
+        [
+          "RTPUSole",
+          5.8,
+          8.8
+        ]
+      ]
+    },
+    {
+      "name": "squat_30_60",
+      "left_deg": [
+        0,
+        0,
+        -30,
+        60,
+        -30
+      ],
+      "right_deg": [
+        0,
+        0,
+        30,
+        -60,
+        30
+      ],
+      "core": [],
+      "shell": [],
+      "soles": [
+        [
+          "LTPUSole",
+          12.9,
+          15.9
+        ],
+        [
+          "RTPUSole",
+          12.9,
+          15.9
+        ]
+      ]
+    },
+    {
+      "name": "lift_one",
+      "left_deg": [
+        0,
+        0,
+        -25,
+        50,
+        -25
+      ],
+      "right_deg": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "core": [],
+      "shell": [],
+      "soles": [
+        [
+          "LTPUSole",
+          9.0,
+          12.0
+        ],
+        [
+          "RTPUSole",
+          0.0,
+          3.0
+        ]
+      ]
+    },
+    {
+      "name": "stride",
+      "left_deg": [
+        0,
+        0,
+        -25,
+        30,
+        -5
+      ],
+      "right_deg": [
+        0,
+        0,
+        -25,
+        -5,
+        30
+      ],
+      "core": [],
+      "shell": [],
+      "soles": [
+        [
+          "LTPUSole",
+          4.7,
+          7.7
+        ],
+        [
+          "RTPUSole",
+          10.9,
+          13.9
+        ]
+      ]
+    },
+    {
+      "name": "roll_20",
+      "left_deg": [
+        0,
+        20,
+        0,
+        0,
+        0
+      ],
+      "right_deg": [
+        0,
+        20,
+        0,
+        0,
+        0
+      ],
+      "core": [],
+      "shell": [],
+      "soles": [
+        [
+          "LTPUSole",
+          -16.4,
+          2.2
+        ],
+        [
+          "RTPUSole",
+          15.1,
+          33.7
+        ]
+      ]
+    },
+    {
+      "name": "yaw_40",
+      "left_deg": [
+        40,
+        0,
+        0,
+        0,
+        0
+      ],
+      "right_deg": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "core": [],
+      "shell": [],
+      "soles": [
+        [
+          "LTPUSole",
+          0.0,
+          3.0
+        ],
+        [
+          "RTPUSole",
+          0.0,
+          3.0
+        ]
+      ]
+    },
+    {
+      "name": "hip_40",
+      "left_deg": [
+        0,
+        0,
+        40,
+        0,
+        0
+      ],
+      "right_deg": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "core": [],
+      "shell": [],
+      "soles": [
+        [
+          "LTPUSole",
+          5.1,
+          52.4
+        ],
+        [
+          "RTPUSole",
+          0.0,
+          3.0
+        ]
+      ]
+    },
+    {
+      "name": "knee_60",
+      "left_deg": [
+        0,
+        0,
+        0,
+        60,
+        0
+      ],
+      "right_deg": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "core": [],
+      "shell": [],
+      "soles": [
+        [
+          "LTPUSole",
+          4.7,
+          66.8
+        ],
+        [
+          "RTPUSole",
+          0.0,
+          3.0
+        ]
+      ]
+    },
+    {
+      "name": "ankle_35",
+      "left_deg": [
+        0,
+        0,
+        0,
+        0,
+        35
+      ],
+      "right_deg": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "core": [],
+      "shell": [],
+      "soles": [
+        [
+          "LTPUSole",
+          -16.1,
+          26.5
+        ],
+        [
+          "RTPUSole",
+          0.0,
+          3.0
+        ]
+      ]
+    },
+    {
+      "name": "yaw_neg40",
+      "left_deg": [
+        -40,
+        0,
+        0,
+        0,
+        0
+      ],
+      "right_deg": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "core": [],
+      "shell": [],
+      "soles": [
+        [
+          "LTPUSole",
+          0.0,
+          3.0
+        ],
+        [
+          "RTPUSole",
+          0.0,
+          3.0
+        ]
+      ]
+    },
+    {
+      "name": "ankle_neg35",
+      "left_deg": [
+        0,
+        0,
+        0,
+        0,
+        -35
+      ],
+      "right_deg": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "core": [],
+      "shell": [],
+      "soles": [
+        [
+          "LTPUSole",
+          -16.1,
+          26.5
+        ],
+        [
+          "RTPUSole",
+          0.0,
+          3.0
+        ]
+      ]
+    },
+    {
+      "name": "mirror_lift",
+      "left_deg": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "right_deg": [
+        0,
+        0,
+        25,
+        -50,
+        25
+      ],
+      "core": [],
+      "shell": [],
+      "soles": [
+        [
+          "LTPUSole",
+          0.0,
+          3.0
+        ],
+        [
+          "RTPUSole",
+          9.0,
+          12.0
+        ]
+      ]
+    },
+    {
+      "name": "roll_neg20",
+      "left_deg": [
+        0,
+        -20,
+        0,
+        0,
+        0
+      ],
+      "right_deg": [
+        0,
+        -20,
+        0,
+        0,
+        0
+      ],
+      "core": [],
+      "shell": [],
+      "soles": [
+        [
+          "LTPUSole",
+          15.1,
+          33.7
+        ],
+        [
+          "RTPUSole",
+          -16.4,
+          2.2
+        ]
+      ]
+    },
+    {
+      "name": "mirror_yaw_40",
+      "left_deg": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "right_deg": [
+        40,
+        0,
+        0,
+        0,
+        0
+      ],
+      "core": [],
+      "shell": [],
+      "soles": [
+        [
+          "LTPUSole",
+          0.0,
+          3.0
+        ],
+        [
+          "RTPUSole",
+          0.0,
+          3.0
+        ]
+      ]
+    },
+    {
+      "name": "mirror_yaw_neg40",
+      "left_deg": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "right_deg": [
+        -40,
+        0,
+        0,
+        0,
+        0
+      ],
+      "core": [],
+      "shell": [],
+      "soles": [
+        [
+          "LTPUSole",
+          0.0,
+          3.0
+        ],
+        [
+          "RTPUSole",
+          0.0,
+          3.0
+        ]
+      ]
+    },
+    {
+      "name": "mirror_ankle_35",
+      "left_deg": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "right_deg": [
+        0,
+        0,
+        0,
+        0,
+        35
+      ],
+      "core": [],
+      "shell": [],
+      "soles": [
+        [
+          "LTPUSole",
+          0.0,
+          3.0
+        ],
+        [
+          "RTPUSole",
+          -16.1,
+          26.5
+        ]
+      ]
+    },
+    {
+      "name": "mirror_ankle_neg35",
+      "left_deg": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "right_deg": [
+        0,
+        0,
+        0,
+        0,
+        -35
+      ],
+      "core": [],
+      "shell": [],
+      "soles": [
+        [
+          "LTPUSole",
+          0.0,
+          3.0
+        ],
+        [
+          "RTPUSole",
+          -16.1,
+          26.5
+        ]
+      ]
+    }
+  ],
+  "assembly": [
+    {
+      "servo": "L1",
+      "keyed": true,
+      "body_axial_overlap_mm3": [
+        0.0,
+        30.34,
+        63.006,
+        40.178,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "body_side_travel_mm": [
+        0,
+        0.25,
+        0.5,
+        1,
+        2,
+        3,
+        5,
+        7,
+        10,
+        12,
+        15,
+        20,
+        25,
+        30
+      ],
+      "body_side_overlap_mm3": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0,
+        0
+      ],
+      "axial_stop_overlap_mm3_at_1mm": 10.0349,
+      "closed_cap_side_block_mm3_at_2mm": 392.1602,
+      "cap_removal_overlap_mm3": [
+        0.0,
+        0.0,
+        0.0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "head_interference": [],
+      "rear_exit_proxy_interference": []
+    },
+    {
+      "servo": "L2",
+      "keyed": true,
+      "body_axial_overlap_mm3": [
+        0.0,
+        30.34,
+        63.006,
+        40.178,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "body_side_travel_mm": [
+        0,
+        0.25,
+        0.5,
+        1,
+        2,
+        3,
+        5,
+        7,
+        10,
+        12,
+        15,
+        20,
+        25,
+        30
+      ],
+      "body_side_overlap_mm3": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0,
+        0
+      ],
+      "axial_stop_overlap_mm3_at_1mm": 10.0349,
+      "closed_cap_side_block_mm3_at_2mm": 392.1602,
+      "cap_removal_overlap_mm3": [
+        0.0,
+        0.0,
+        0.0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "head_interference": [],
+      "rear_exit_proxy_interference": []
+    },
+    {
+      "servo": "L3",
+      "keyed": true,
+      "body_axial_overlap_mm3": [
+        0.0,
+        30.34,
+        63.006,
+        40.178,
+        0.0,
+        0.0,
+        0.0,
+        0
+      ],
+      "body_side_travel_mm": [
+        0,
+        0.25,
+        0.5,
+        1,
+        2,
+        3,
+        5,
+        7,
+        10,
+        12,
+        15,
+        20,
+        25,
+        30
+      ],
+      "body_side_overlap_mm3": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0,
+        0
+      ],
+      "axial_stop_overlap_mm3_at_1mm": 10.0349,
+      "closed_cap_side_block_mm3_at_2mm": 392.1602,
+      "cap_removal_overlap_mm3": [
+        0.0,
+        0.0,
+        0.0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "head_interference": [],
+      "rear_exit_proxy_interference": []
+    },
+    {
+      "servo": "L4",
+      "keyed": true,
+      "body_axial_overlap_mm3": [
+        0.0,
+        30.34,
+        63.006,
+        40.178,
+        0.0,
+        0,
+        0,
+        0
+      ],
+      "body_side_travel_mm": [
+        0,
+        0.25,
+        0.5,
+        1,
+        2,
+        3,
+        5,
+        7,
+        10,
+        12,
+        15,
+        20,
+        25,
+        30
+      ],
+      "body_side_overlap_mm3": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0,
+        0
+      ],
+      "axial_stop_overlap_mm3_at_1mm": 10.0349,
+      "closed_cap_side_block_mm3_at_2mm": 392.1602,
+      "cap_removal_overlap_mm3": [
+        0.0,
+        0.0,
+        0.0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "head_interference": [],
+      "rear_exit_proxy_interference": []
+    },
+    {
+      "servo": "L5",
+      "keyed": true,
+      "body_axial_overlap_mm3": [
+        0.0,
+        30.34,
+        63.006,
+        40.178,
+        0.0,
+        0,
+        0,
+        0
+      ],
+      "body_side_travel_mm": [
+        0,
+        0.25,
+        0.5,
+        1,
+        2,
+        3,
+        5,
+        7,
+        10,
+        12,
+        15,
+        20,
+        25,
+        30
+      ],
+      "body_side_overlap_mm3": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0,
+        0
+      ],
+      "axial_stop_overlap_mm3_at_1mm": 10.0349,
+      "closed_cap_side_block_mm3_at_2mm": 392.1602,
+      "cap_removal_overlap_mm3": [
+        0.0,
+        0.0,
+        0.0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "head_interference": [],
+      "rear_exit_proxy_interference": []
+    },
+    {
+      "servo": "R1",
+      "keyed": true,
+      "body_axial_overlap_mm3": [
+        0.0,
+        30.34,
+        63.006,
+        40.178,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "body_side_travel_mm": [
+        0,
+        0.25,
+        0.5,
+        1,
+        2,
+        3,
+        5,
+        7,
+        10,
+        12,
+        15,
+        20,
+        25,
+        30
+      ],
+      "body_side_overlap_mm3": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0,
+        0
+      ],
+      "axial_stop_overlap_mm3_at_1mm": 10.0349,
+      "closed_cap_side_block_mm3_at_2mm": 392.1602,
+      "cap_removal_overlap_mm3": [
+        0.0,
+        0.0,
+        0.0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "head_interference": [],
+      "rear_exit_proxy_interference": []
+    },
+    {
+      "servo": "R2",
+      "keyed": true,
+      "body_axial_overlap_mm3": [
+        0.0,
+        30.34,
+        63.006,
+        40.178,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "body_side_travel_mm": [
+        0,
+        0.25,
+        0.5,
+        1,
+        2,
+        3,
+        5,
+        7,
+        10,
+        12,
+        15,
+        20,
+        25,
+        30
+      ],
+      "body_side_overlap_mm3": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0,
+        0
+      ],
+      "axial_stop_overlap_mm3_at_1mm": 10.0349,
+      "closed_cap_side_block_mm3_at_2mm": 392.1602,
+      "cap_removal_overlap_mm3": [
+        0.0,
+        0.0,
+        0.0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "head_interference": [],
+      "rear_exit_proxy_interference": []
+    },
+    {
+      "servo": "R3",
+      "keyed": true,
+      "body_axial_overlap_mm3": [
+        0.0,
+        30.34,
+        63.006,
+        40.178,
+        0.0,
+        0.0,
+        0.0,
+        0
+      ],
+      "body_side_travel_mm": [
+        0,
+        0.25,
+        0.5,
+        1,
+        2,
+        3,
+        5,
+        7,
+        10,
+        12,
+        15,
+        20,
+        25,
+        30
+      ],
+      "body_side_overlap_mm3": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0,
+        0
+      ],
+      "axial_stop_overlap_mm3_at_1mm": 10.0349,
+      "closed_cap_side_block_mm3_at_2mm": 392.1602,
+      "cap_removal_overlap_mm3": [
+        0.0,
+        0.0,
+        0.0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "head_interference": [],
+      "rear_exit_proxy_interference": []
+    },
+    {
+      "servo": "R4",
+      "keyed": true,
+      "body_axial_overlap_mm3": [
+        0.0,
+        30.34,
+        63.006,
+        40.178,
+        0.0,
+        0,
+        0,
+        0
+      ],
+      "body_side_travel_mm": [
+        0,
+        0.25,
+        0.5,
+        1,
+        2,
+        3,
+        5,
+        7,
+        10,
+        12,
+        15,
+        20,
+        25,
+        30
+      ],
+      "body_side_overlap_mm3": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0,
+        0
+      ],
+      "axial_stop_overlap_mm3_at_1mm": 10.0349,
+      "closed_cap_side_block_mm3_at_2mm": 392.1602,
+      "cap_removal_overlap_mm3": [
+        0.0,
+        0.0,
+        0.0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "head_interference": [],
+      "rear_exit_proxy_interference": []
+    },
+    {
+      "servo": "R5",
+      "keyed": true,
+      "body_axial_overlap_mm3": [
+        0.0,
+        30.34,
+        63.006,
+        40.178,
+        0.0,
+        0,
+        0,
+        0
+      ],
+      "body_side_travel_mm": [
+        0,
+        0.25,
+        0.5,
+        1,
+        2,
+        3,
+        5,
+        7,
+        10,
+        12,
+        15,
+        20,
+        25,
+        30
+      ],
+      "body_side_overlap_mm3": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0,
+        0
+      ],
+      "axial_stop_overlap_mm3_at_1mm": 10.0349,
+      "closed_cap_side_block_mm3_at_2mm": 392.1602,
+      "cap_removal_overlap_mm3": [
+        0.0,
+        0.0,
+        0.0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "head_interference": [],
+      "rear_exit_proxy_interference": []
+    }
+  ]
+}

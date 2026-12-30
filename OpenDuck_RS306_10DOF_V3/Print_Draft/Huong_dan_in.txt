@@ -1,0 +1,25 @@
+RS306 10 DOF — DRAFT, đơn vị mm.
+45 chi tiết lắp ráp in riêng, 4 mẫu thử trong FitTests. Không scale.
+ĐỪNG IN CẢ BỘ TRƯỚC KHI THỬ MẪU.
+Thử 01_ServoCradle, 02_ServoCap, 03_HornFace với phần cứng thật.
+Nắp bắt 2 vít M2 x 8 mỗi nắp, lỗ thông 2.2 mm, lỗ mồi 1.65 mm;
+đo chiều dài vít và shim đàn hồi. Không siết vít vào case servo.
+Gá servo có hốc gờ trước/sau, sâu danh nghĩa 1,65 mm, khe thân phẳng 0,4 mm.
+Tháo nắp và trượt servo vào từ bên hông; không ép dọc qua gờ.
+In mẫu gá mới và đối chiếu gờ nhựa thật 1–1,5 mm trước.
+Kiểm tra độ giữ dọc trục, chống xoắn, dây dẹt, ren, độ bền và va chạm.
+Mặt horn đã làm phẳng, không có bậc qua đầu vít; giữ hốc và lỗ cũ.
+Đầu M3 thiết kế theo envelope Ø6,5 × 3,2 mm; kiểm tra vít thật.
+Bắt horn trước khi đưa servo kế tiếp vào gá (đặc biệt yaw-roll), tháo vỏ khi vặn.
+L/R AnkleRearGuide tháo rời: mỗi bên 2 M3 x 10 + ê-cu, lắp từ dưới đế,
+đầu vít nằm trong lỗ Ø6,5 của TPU, không nhô xuống sàn.
+Má dày 3,6 mm, khe 0,5 mm, miệng rãnh dây 3,2 mm, hốc tâm Ø6 mm; chỉ dẫn hướng, không phải ổ đỡ. Luồn cạnh mỏng dây dẹt; đo dây thật trước khi in, không ép giắc qua rãnh.
+Đế chân rút gọn 46 x 70 mm; hai gân rộng 8 mm, dày 5,5 tại má horn.
+Giữ nguyên tất cả lỗ bắt horn, má dẫn hướng và TPU. Thử tải và cân bằng với
+đế nhỏ, không in cả bộ trước khi thử một chân.
+Vỏ dưới ODM_body_middle_bottom: ô hông đã bỏ lá nhựa dư, thuôn/bo R2;
+giữ gờ ghép vỏ và 4 trụ bắt vít. Kiểm tra dây và độ chắc khi lắp.
+Kiểm tra thực tế trước khi in cả cụm chân.
+PETG thử khung: nozzle 0.4, layer 0.2, wall 4–5, infill 30–40%.
+TPU cho LTPUSole/RTPUSole. Hướng in và support phải kiểm tra ở slicer.
+Đây là bản thiết kế CAD thử nghiệm, chưa được kiểm chứng lắp thật hay đi bộ.

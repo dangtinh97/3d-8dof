@@ -1,0 +1,18 @@
+"""Open assembly, apply saved colors, and Fit All."""
+import FreeCAD as A, FreeCADGui as G
+from pathlib import Path
+p=Path(__file__).resolve().parent/'Draft.FCStd'
+d=A.activeDocument()
+if not d or d.FileName != str(p):
+ d=A.openDocument(str(p))
+for o in d.Objects:
+ if o.TypeId in ('Part::Feature','Mesh::Feature'):
+  if hasattr(o,'RGB'):
+   try:o.ViewObject.ShapeColor=tuple(map(float,o.RGB.split(',')))
+   except Exception:pass
+  if o.TypeId=='Part::Feature':
+   try:o.ViewObject.DisplayMode='Shaded'
+   except Exception:pass
+  o.ViewObject.Visibility=True
+G.activeDocument().activeView().viewAxonometric()
+G.activeDocument().activeView().fitAll()

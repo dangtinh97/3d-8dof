@@ -1,0 +1,514 @@
+{
+  "status": "DRAFT - fit prototype, shell/motion/physical loads not certified",
+  "servo_count": 10,
+  "shell_scale": 0.8,
+  "body_drop_mm": 16.0,
+  "neck_reduction_mm": 30.0,
+  "leg_pitch_length_mm": 48,
+  "bounds_mm": [
+    216.0,
+    210.72,
+    312.79
+  ],
+  "core_intersections_mm3": [],
+  "components": [
+    {
+      "name": "STL/Core/LYawRoll.stl",
+      "volume_cm3": 8.651,
+      "size_mm": [
+        47.0,
+        31.6,
+        32.6
+      ],
+      "watertight": true
+    },
+    {
+      "name": "STL/Core/LRollPitch.stl",
+      "volume_cm3": 11.121,
+      "size_mm": [
+        74.3,
+        34.7,
+        44.8
+      ],
+      "watertight": true
+    },
+    {
+      "name": "STL/Core/LThigh.stl",
+      "volume_cm3": 8.795,
+      "size_mm": [
+        36.7,
+        26.2,
+        46.5
+      ],
+      "watertight": true
+    },
+    {
+      "name": "STL/Core/LShin.stl",
+      "volume_cm3": 8.795,
+      "size_mm": [
+        36.7,
+        26.2,
+        46.5
+      ],
+      "watertight": true
+    },
+    {
+      "name": "STL/Core/LFoot.stl",
+      "volume_cm3": 23.513,
+      "size_mm": [
+        48.0,
+        82.0,
+        31.5
+      ],
+      "watertight": true
+    },
+    {
+      "name": "STL/Core/LTPUSole.stl",
+      "volume_cm3": 11.705,
+      "size_mm": [
+        48.0,
+        82.0,
+        3.0
+      ],
+      "watertight": true
+    },
+    {
+      "name": "STL/Core/RYawRoll.stl",
+      "volume_cm3": 8.651,
+      "size_mm": [
+        47.0,
+        31.6,
+        32.6
+      ],
+      "watertight": true
+    },
+    {
+      "name": "STL/Core/RRollPitch.stl",
+      "volume_cm3": 11.121,
+      "size_mm": [
+        74.3,
+        34.7,
+        44.8
+      ],
+      "watertight": true
+    },
+    {
+      "name": "STL/Core/RThigh.stl",
+      "volume_cm3": 8.795,
+      "size_mm": [
+        36.7,
+        26.2,
+        46.5
+      ],
+      "watertight": true
+    },
+    {
+      "name": "STL/Core/RShin.stl",
+      "volume_cm3": 8.795,
+      "size_mm": [
+        36.7,
+        26.2,
+        46.5
+      ],
+      "watertight": true
+    },
+    {
+      "name": "STL/Core/RFoot.stl",
+      "volume_cm3": 23.513,
+      "size_mm": [
+        48.0,
+        82.0,
+        31.5
+      ],
+      "watertight": true
+    },
+    {
+      "name": "STL/Core/RTPUSole.stl",
+      "volume_cm3": 11.705,
+      "size_mm": [
+        48.0,
+        82.0,
+        3.0
+      ],
+      "watertight": true
+    },
+    {
+      "name": "STL/Core/TrunkFrame.stl",
+      "volume_cm3": 36.423,
+      "size_mm": [
+        81.2,
+        93.0,
+        38.4
+      ],
+      "watertight": true
+    },
+    {
+      "name": "STL/Core/BatteryTray.stl",
+      "volume_cm3": 7.557,
+      "size_mm": [
+        60.0,
+        32.5,
+        67.8
+      ],
+      "watertight": true
+    },
+    {
+      "name": "STL/Core/ShellBottomAdapter.stl",
+      "volume_cm3": 10.686,
+      "size_mm": [
+        28.0,
+        49.0,
+        70.11
+      ],
+      "watertight": true
+    },
+    {
+      "name": "STL/Core/FixedNeck.stl",
+      "volume_cm3": 13.853,
+      "size_mm": [
+        114.0,
+        24.0,
+        55.0
+      ],
+      "watertight": true
+    },
+    {
+      "name": "STL/Core/HeadClampUpper.stl",
+      "volume_cm3": 5.656,
+      "size_mm": [
+        114.0,
+        14.0,
+        3.6
+      ],
+      "watertight": true
+    },
+    {
+      "name": "STL/Core/HeadClampSpacer1.stl",
+      "volume_cm3": 0.072,
+      "size_mm": [
+        7.0,
+        7.0,
+        2.4
+      ],
+      "watertight": true
+    },
+    {
+      "name": "STL/Core/HeadClampSpacer2.stl",
+      "volume_cm3": 0.072,
+      "size_mm": [
+        7.0,
+        7.0,
+        2.4
+      ],
+      "watertight": true
+    },
+    {
+      "name": "STL/BodyLite/body_front.stl",
+      "watertight": true,
+      "size_mm": [
+        8.0,
+        88.0,
+        114.4
+      ],
+      "source": "ODM original scale .8; interior pockets",
+      "volume_cm3": 39.825
+    },
+    {
+      "name": "STL/BodyLite/body_back.stl",
+      "watertight": true,
+      "size_mm": [
+        32.0,
+        88.0,
+        100.0
+      ],
+      "source": "ODM original scale .8; interior pockets",
+      "volume_cm3": 27.295
+    },
+    {
+      "name": "STL/BodyLite/body_middle_bottom.stl",
+      "watertight": true,
+      "size_mm": [
+        120.0,
+        88.0,
+        68.98
+      ],
+      "source": "ODM original scale .8; interior pockets",
+      "volume_cm3": 40.248
+    },
+    {
+      "name": "STL/BodyLite/body_middle_top.stl",
+      "watertight": true,
+      "size_mm": [
+        120.0,
+        88.0,
+        45.42
+      ],
+      "source": "ODM original scale .8; interior pockets",
+      "volume_cm3": 34.257
+    },
+    {
+      "name": "STL/OriginalShell/battery_pack_lid.stl",
+      "watertight": true,
+      "size_mm": [
+        6.0,
+        41.12,
+        69.12
+      ],
+      "source": "ODM original scale .8",
+      "volume_cm3": 12.104
+    },
+    {
+      "name": "STL/BodyLite/head.stl",
+      "watertight": true,
+      "size_mm": [
+        159.88,
+        157.85,
+        47.52
+      ],
+      "source": "ODM original scale .8; interior pockets",
+      "volume_cm3": 81.502
+    },
+    {
+      "name": "STL/OriginalShell/head_bot_sheet.stl",
+      "watertight": true,
+      "size_mm": [
+        155.04,
+        153.29,
+        2.4
+      ],
+      "source": "ODM original scale .8",
+      "volume_cm3": 33.745
+    },
+    {
+      "name": "STL/OriginalShell/left_antenna_holder.stl",
+      "watertight": true,
+      "size_mm": [
+        21.52,
+        16.01,
+        33.36
+      ],
+      "source": "ODM original scale .8",
+      "volume_cm3": 1.502
+    },
+    {
+      "name": "STL/OriginalShell/right_antenna_holder.stl",
+      "watertight": true,
+      "size_mm": [
+        21.52,
+        16.01,
+        33.36
+      ],
+      "source": "ODM original scale .8",
+      "volume_cm3": 1.502
+    },
+    {
+      "name": "STL/OriginalShell/left_eye.stl",
+      "watertight": true,
+      "size_mm": [
+        3.44,
+        28.0,
+        28.0
+      ],
+      "source": "ODM original scale .8",
+      "volume_cm3": 0.731
+    },
+    {
+      "name": "STL/OriginalShell/right_eye.stl",
+      "watertight": true,
+      "size_mm": [
+        6.72,
+        32.0,
+        32.0
+      ],
+      "source": "ODM original scale .8",
+      "volume_cm3": 2.37
+    },
+    {
+      "name": "STL/OriginalShell/bulb.stl",
+      "watertight": true,
+      "size_mm": [
+        1.6,
+        28.0,
+        28.0
+      ],
+      "source": "ODM original scale .8",
+      "volume_cm3": 0.868
+    },
+    {
+      "name": "STL/BodyLite/LThighCover.stl",
+      "volume_cm3": 18.344,
+      "size_mm": [
+        32.0,
+        71.97,
+        96.09
+      ],
+      "watertight": true
+    },
+    {
+      "name": "STL/BodyLite/RThighCover.stl",
+      "volume_cm3": 18.344,
+      "size_mm": [
+        32.0,
+        71.97,
+        96.09
+      ],
+      "watertight": true
+    },
+    {
+      "name": "FitTests/01_TailCup.stl",
+      "volume_cm3": 6.038,
+      "size_mm": [
+        31.6,
+        26.2,
+        16.0
+      ],
+      "watertight": true
+    },
+    {
+      "name": "FitTests/02_HornFace.stl",
+      "volume_cm3": 2.02,
+      "size_mm": [
+        25.0,
+        25.0,
+        5.5
+      ],
+      "watertight": true
+    },
+    {
+      "name": "FitTests/03_Body_16mmPattern.stl",
+      "volume_cm3": 1.949,
+      "size_mm": [
+        26.0,
+        26.0,
+        3.0
+      ],
+      "watertight": true
+    }
+  ],
+  "joints": {
+    "L": [
+      {
+        "center_mm": [
+          27.5,
+          15.0,
+          154.0
+        ],
+        "axis": [
+          -0.0,
+          -0.0,
+          -1.0
+        ]
+      },
+      {
+        "center_mm": [
+          32.0,
+          12.0,
+          120.0
+        ],
+        "axis": [
+          0.0,
+          1.0,
+          0.0
+        ]
+      },
+      {
+        "center_mm": [
+          78.0,
+          12.0,
+          118.0
+        ],
+        "axis": [
+          1.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "center_mm": [
+          78.0,
+          12.0,
+          70.0
+        ],
+        "axis": [
+          1.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "center_mm": [
+          78.0,
+          12.0,
+          22.0
+        ],
+        "axis": [
+          1.0,
+          0.0,
+          0.0
+        ]
+      }
+    ],
+    "R": [
+      {
+        "center_mm": [
+          -27.5,
+          15.0,
+          154.0
+        ],
+        "axis": [
+          -0.0,
+          -0.0,
+          -1.0
+        ]
+      },
+      {
+        "center_mm": [
+          -32.0,
+          12.0,
+          120.0
+        ],
+        "axis": [
+          0.0,
+          1.0,
+          0.0
+        ]
+      },
+      {
+        "center_mm": [
+          -78.0,
+          12.0,
+          118.0
+        ],
+        "axis": [
+          -1.0,
+          -0.0,
+          -0.0
+        ]
+      },
+      {
+        "center_mm": [
+          -78.0,
+          12.0,
+          70.0
+        ],
+        "axis": [
+          -1.0,
+          -0.0,
+          -0.0
+        ]
+      },
+      {
+        "center_mm": [
+          -78.0,
+          12.0,
+          22.0
+        ],
+        "axis": [
+          -1.0,
+          -0.0,
+          -0.0
+        ]
+      }
+    ]
+  }
+}

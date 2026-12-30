@@ -1,0 +1,675 @@
+{
+  "units": "mm",
+  "coordinate_convention": {
+    "servo": "Joint axis = local +X, drive = +X, rear = -X. Origin = joint center at body mid-plane; +Z toward near end.",
+    "boards": "PCB underside at Z=0, X length, Y width, origin centered on board.",
+    "horn": "Same axis and origin as RS306MD so both can be placed with the same joint transform.",
+    "fasteners": "Screw origin = underside of head, +Z head, -Z shank (length excludes head); nut bottom Z=0, axis Z. Detailed visual threads, simplified nominal CAD collision solid."
+  },
+  "components": {
+    "RS306MD": {
+      "label": "Futaba RS306MD body, flat rear",
+      "status": "family_reference_not_physically_verified",
+      "length": 35.8,
+      "width": 19.6,
+      "core_thickness": 22.0,
+      "raised_height": 1.5,
+      "axis_from_near_end": 8.8,
+      "near_radius": 5.0,
+      "far_radius": 3.0,
+      "cover_thickness": 3.0,
+      "body_screw_near_edge": 2.6,
+      "body_screw_far_edge": 2.1,
+      "front_raised_from_tail": 4.3,
+      "front_raised_length": 15.7,
+      "rear_raised_from_tail": 4.3,
+      "rear_raised_length": 8.5,
+      "drive_face_x": 16.0,
+      "rear_flat_plane_x": -11.0,
+      "ribbon_exit_proxy": {
+        "width": 5,
+        "thickness": 2,
+        "length": 8
+      },
+      "sources": [
+        "trash/components/RS306MD/README.md",
+        "OpenDuck_RS306_10DOF_V3/Reference/RS306MD_Reference_RevB.FCStd",
+        "Futaba RS303MR / RS304MD v1.18 Fig. 5.1 family drawing; RS306MD user report in RoboZak 2011-07"
+      ],
+      "verify": [
+        "overall actual L/W/T",
+        "shaft center from end",
+        "height/length of raised front/rear regions",
+        "rear cover and ribbon exit",
+        "case screw pattern"
+      ]
+    },
+    "Horn_Aluminum_25T": {
+      "label": "Purchased aluminum 25T horn, M3 x4",
+      "status": "photo_and_previous_fit_design_nominal",
+      "outer_diameter": 18.6,
+      "pcd": 13.4,
+      "flange_thickness": 1.7,
+      "hub_diameter": 8.2,
+      "hub_start_x": 11.3,
+      "mating_face_x": 16.0,
+      "mount_hole_diameter_proxy": 3.0,
+      "center_clearance_diameter": 3.2,
+      "tooth_count_reported": 25,
+      "bracket_seat_diameter": 19.1,
+      "bracket_seat_depth": 1.5,
+      "bracket_clearance_hole_diameter": 3.3,
+      "head_envelope_diameter": 6.5,
+      "head_envelope_height": 3.2,
+      "sources": [
+        "SpiderMech_RS306_8DOF_V8/README.md",
+        "OpenDuck_RS306_10DOF_V3/Draft.FCStd",
+        "user reports aluminum 25T horn and M3 mounting hardware"
+      ],
+      "verify": [
+        "OD and PCD",
+        "flange and hub thickness",
+        "shaft spline bore/engagement (not modeled)",
+        "M3 fastener fit and length",
+        "installed drive face x"
+      ]
+    },
+    "Horn_BS0168_Reference": {
+      "label": "Optional BS0168-style passive rear horn",
+      "status": "family_reference_optional_not_used",
+      "outer_diameter": 17.0,
+      "bore": 5.8,
+      "slot_width": 2.5,
+      "flange_thickness": 1.5,
+      "hub_diameter": 8.0,
+      "hub_thickness": 2.0,
+      "mount_hole_diameter": 1.7,
+      "mount_square_pitch": 8.8,
+      "rear_face_x": -14.5,
+      "sources": [
+        "Futaba RS303MR / RS304MD manual v1.18 Fig. 5.3",
+        "trash/components/RS306MD/README.md"
+      ],
+      "verify": [
+        "whether spare rear support is actually BS0168",
+        "hole diameter and M2 screw compatibility",
+        "axial installation span",
+        "cable slot"
+      ]
+    },
+    "ES3C28P": {
+      "label": "LCDWIKI ESP32-S3 2.8 inch ES3C28P",
+      "status": "manufacturer_drawing_outline_not_measured",
+      "pcb_length": 86,
+      "pcb_width": 50,
+      "pcb_thickness": 1.6,
+      "corner_radius": 3.5,
+      "hole_grid": [
+        78,
+        42
+      ],
+      "hole_diameter": 3.2,
+      "lcd_size": [
+        69.2,
+        50
+      ],
+      "lcd_center": [
+        0.22,
+        0
+      ],
+      "front_height": 5.9,
+      "active_area": [
+        57.6,
+        43.2
+      ],
+      "active_center": [
+        3.08,
+        -0.2
+      ],
+      "rear_smd_max_height": 4.7,
+      "rear_keepout_size": [
+        66,
+        38
+      ],
+      "usb_envelope": [
+        36.2,
+        -4.6,
+        -3.8,
+        7.2,
+        9.2,
+        3.8
+      ],
+      "button_centers_y": [
+        -11.6,
+        11.6
+      ],
+      "sources": [
+        "LCDWIKI CR2025-MI6872 V1.0 page 12 (reference recorded in SpiderMech V8)",
+        "https://www.lcdwiki.com/res/ES3C28P/ES3C28P_ES3N28P%E4%BA%A7%E5%93%81%E8%A7%84%E6%A0%BC%E4%B9%A6_V1.0.pdf#page=12"
+      ],
+      "verify": [
+        "actual board revision and four mounting holes",
+        "rear connector/button/cable locations",
+        "speaker, small cell and plugs",
+        "required USB-C access space"
+      ]
+    },
+    "GY521_MPU6050": {
+      "label": "GY-521 / MPU6050 8-pin module",
+      "status": "drawing_reference_hole_pitch_inferred",
+      "pcb_length": 20.26,
+      "pcb_width": 15.56,
+      "pcb_thickness": 1.6,
+      "corner_radius": 0.3,
+      "hole_diameter": 3.0,
+      "hole_pitch": 15.24,
+      "hole_edge_offset": 2.54,
+      "header_pitch": 2.54,
+      "header_edge_offset": 1.5,
+      "header_count": 8,
+      "pin_section": 0.64,
+      "pin_height": 10.5,
+      "pin_below_pcb": 1.0,
+      "standoff_height_nominal": 4.0,
+      "sources": [
+        "SpiderMech_RS306_8DOF_V8/README.md",
+        "https://manuals.plus/asin/B008BOPN40.pdf#page=7"
+      ],
+      "verify": [
+        "actual PCB clone length/width",
+        "hole pitch and edge offset",
+        "header orientation and pin protrusion",
+        "connector and solder clearance"
+      ]
+    },
+    "Battery_2S_Envelope": {
+      "label": "2S battery pack, provisional reserved volume",
+      "status": "placeholder_not_measured",
+      "size": [
+        70,
+        40,
+        21
+      ],
+      "sources": [
+        "SpiderMech_RS306_8DOF_V8/validation.json"
+      ],
+      "verify": [
+        "actual wrapped pack dimensions and plug",
+        "lead exit and clearance",
+        "mass"
+      ]
+    },
+    "Battery_1S_Envelope": {
+      "label": "Small 3.7 V cell, provisional reserved volume",
+      "status": "placeholder_not_measured",
+      "size": [
+        30,
+        20,
+        5
+      ],
+      "sources": [
+        "SpiderMech_RS306_8DOF_V8/BuildSpider.FCMacro"
+      ],
+      "verify": [
+        "actual wrapped cell and connector dimensions"
+      ]
+    },
+    "Speaker_Envelope": {
+      "label": "Speaker, provisional reserved volume",
+      "status": "placeholder_not_measured",
+      "diameter": 20,
+      "height": 5,
+      "sources": [
+        "SpiderMech_RS306_8DOF_V8/BuildSpider.FCMacro"
+      ],
+      "verify": [
+        "actual speaker diameter, thickness, cable"
+      ]
+    },
+    "ESP32S3_Generic_Envelope": {
+      "label": "Unidentified ESP32-S3 dev board, placeholder only",
+      "status": "placeholder_not_ES3C28P",
+      "size": [
+        51,
+        23,
+        8
+      ],
+      "sources": [
+        "OpenDuck_RS306_10DOF_V3/Build.FCMacro"
+      ],
+      "verify": [
+        "board model, PCB outline, mounting holes and USB position"
+      ]
+    },
+    "ServoBus_74HC126": {
+      "label": "Servo bus / 74HC126 circuit",
+      "status": "awaiting_exact_board_no_geometry",
+      "verify": [
+        "IC package or finished PCB model",
+        "actual PCB dimensions",
+        "holes",
+        "connector sizes and position"
+      ]
+    },
+    "Power_Regulator_BMS": {
+      "label": "Power regulator / BMS circuit",
+      "status": "awaiting_exact_board_no_geometry",
+      "verify": [
+        "actual board model",
+        "dimensions",
+        "hole grid",
+        "terminal and cable position"
+      ]
+    },
+    "Screw_M2x4_Socket": {
+      "label": "M2×4 socket head cap screw",
+      "status": "standard_nominal_reference",
+      "kind": "screw",
+      "head_type": "socket_cap",
+      "diameter": 2,
+      "pitch": 0.4,
+      "length": 4,
+      "head_diameter": 3.8,
+      "head_height": 2,
+      "hex_socket": 1.5,
+      "socket_depth": 1,
+      "standard": "ISO 4762 / DIN 912",
+      "sources": [
+        "https://www.wasishop.de/pdf_datenblatt/din912_en.pdf#page=1"
+      ],
+      "verify": [
+        "measure actual head and length",
+        "verify grip/thread engagement"
+      ]
+    },
+    "Screw_M2x5_Socket": {
+      "label": "M2×5 socket head cap screw",
+      "status": "standard_nominal_reference",
+      "kind": "screw",
+      "head_type": "socket_cap",
+      "diameter": 2,
+      "pitch": 0.4,
+      "length": 5,
+      "head_diameter": 3.8,
+      "head_height": 2,
+      "hex_socket": 1.5,
+      "socket_depth": 1,
+      "standard": "ISO 4762 / DIN 912",
+      "sources": [
+        "https://www.wasishop.de/pdf_datenblatt/din912_en.pdf#page=1"
+      ],
+      "verify": [
+        "measure actual head and length",
+        "verify grip/thread engagement"
+      ]
+    },
+    "Screw_M2x6_Socket": {
+      "label": "M2×6 socket head cap screw",
+      "status": "standard_nominal_reference",
+      "kind": "screw",
+      "head_type": "socket_cap",
+      "diameter": 2,
+      "pitch": 0.4,
+      "length": 6,
+      "head_diameter": 3.8,
+      "head_height": 2,
+      "hex_socket": 1.5,
+      "socket_depth": 1,
+      "standard": "ISO 4762 / DIN 912",
+      "sources": [
+        "https://www.wasishop.de/pdf_datenblatt/din912_en.pdf#page=1"
+      ],
+      "verify": [
+        "measure actual head and length",
+        "verify grip/thread engagement"
+      ]
+    },
+    "Screw_M2x8_Socket": {
+      "label": "M2×8 socket head cap screw",
+      "status": "standard_nominal_reference",
+      "kind": "screw",
+      "head_type": "socket_cap",
+      "diameter": 2,
+      "pitch": 0.4,
+      "length": 8,
+      "head_diameter": 3.8,
+      "head_height": 2,
+      "hex_socket": 1.5,
+      "socket_depth": 1,
+      "standard": "ISO 4762 / DIN 912",
+      "sources": [
+        "https://www.wasishop.de/pdf_datenblatt/din912_en.pdf#page=1"
+      ],
+      "verify": [
+        "measure actual head and length",
+        "verify grip/thread engagement"
+      ]
+    },
+    "Screw_M2x10_Socket": {
+      "label": "M2×10 socket head cap screw",
+      "status": "standard_nominal_reference",
+      "kind": "screw",
+      "head_type": "socket_cap",
+      "diameter": 2,
+      "pitch": 0.4,
+      "length": 10,
+      "head_diameter": 3.8,
+      "head_height": 2,
+      "hex_socket": 1.5,
+      "socket_depth": 1,
+      "standard": "ISO 4762 / DIN 912",
+      "sources": [
+        "https://www.wasishop.de/pdf_datenblatt/din912_en.pdf#page=1"
+      ],
+      "verify": [
+        "measure actual head and length",
+        "verify grip/thread engagement"
+      ]
+    },
+    "Screw_M2x12_Socket": {
+      "label": "M2×12 socket head cap screw",
+      "status": "standard_nominal_reference",
+      "kind": "screw",
+      "head_type": "socket_cap",
+      "diameter": 2,
+      "pitch": 0.4,
+      "length": 12,
+      "head_diameter": 3.8,
+      "head_height": 2,
+      "hex_socket": 1.5,
+      "socket_depth": 1,
+      "standard": "ISO 4762 / DIN 912",
+      "sources": [
+        "https://www.wasishop.de/pdf_datenblatt/din912_en.pdf#page=1"
+      ],
+      "verify": [
+        "measure actual head and length",
+        "verify grip/thread engagement"
+      ]
+    },
+    "Nut_M2_Hex": {
+      "label": "M2 hex nut",
+      "status": "standard_nominal_reference",
+      "kind": "nut",
+      "diameter": 2,
+      "pitch": 0.4,
+      "across_flats": 4,
+      "height": 1.6,
+      "standard": "DIN 934 (similar to ISO 4032)",
+      "sources": [
+        "https://eshop.boellhoff.de/out/media/pdf/DIN_934_Stahl_8___en.pdf#page=1"
+      ],
+      "verify": [
+        "measure actual hex nut width/height"
+      ]
+    },
+    "Screw_M3x4_Socket": {
+      "label": "M3×4 socket head cap screw",
+      "status": "standard_nominal_reference",
+      "kind": "screw",
+      "head_type": "socket_cap",
+      "diameter": 3,
+      "pitch": 0.5,
+      "length": 4,
+      "head_diameter": 5.5,
+      "head_height": 3,
+      "hex_socket": 2.5,
+      "socket_depth": 1.3,
+      "standard": "ISO 4762 / DIN 912",
+      "sources": [
+        "https://www.wasishop.de/pdf_datenblatt/din912_en.pdf#page=1"
+      ],
+      "verify": [
+        "measure actual head and length",
+        "verify grip/thread engagement"
+      ]
+    },
+    "Screw_M3x5_Socket": {
+      "label": "M3×5 socket head cap screw",
+      "status": "standard_nominal_reference",
+      "kind": "screw",
+      "head_type": "socket_cap",
+      "diameter": 3,
+      "pitch": 0.5,
+      "length": 5,
+      "head_diameter": 5.5,
+      "head_height": 3,
+      "hex_socket": 2.5,
+      "socket_depth": 1.3,
+      "standard": "ISO 4762 / DIN 912",
+      "sources": [
+        "https://www.wasishop.de/pdf_datenblatt/din912_en.pdf#page=1"
+      ],
+      "verify": [
+        "measure actual head and length",
+        "verify grip/thread engagement"
+      ]
+    },
+    "Screw_M3x6_Socket": {
+      "label": "M3×6 socket head cap screw",
+      "status": "standard_nominal_reference",
+      "kind": "screw",
+      "head_type": "socket_cap",
+      "diameter": 3,
+      "pitch": 0.5,
+      "length": 6,
+      "head_diameter": 5.5,
+      "head_height": 3,
+      "hex_socket": 2.5,
+      "socket_depth": 1.3,
+      "standard": "ISO 4762 / DIN 912",
+      "sources": [
+        "https://www.wasishop.de/pdf_datenblatt/din912_en.pdf#page=1"
+      ],
+      "verify": [
+        "measure actual head and length",
+        "verify grip/thread engagement"
+      ]
+    },
+    "Screw_M3x8_Socket": {
+      "label": "M3×8 socket head cap screw",
+      "status": "standard_nominal_reference",
+      "kind": "screw",
+      "head_type": "socket_cap",
+      "diameter": 3,
+      "pitch": 0.5,
+      "length": 8,
+      "head_diameter": 5.5,
+      "head_height": 3,
+      "hex_socket": 2.5,
+      "socket_depth": 1.3,
+      "standard": "ISO 4762 / DIN 912",
+      "sources": [
+        "https://www.wasishop.de/pdf_datenblatt/din912_en.pdf#page=1"
+      ],
+      "verify": [
+        "measure actual head and length",
+        "verify grip/thread engagement"
+      ]
+    },
+    "Screw_M3x10_Socket": {
+      "label": "M3×10 socket head cap screw",
+      "status": "standard_nominal_reference",
+      "kind": "screw",
+      "head_type": "socket_cap",
+      "diameter": 3,
+      "pitch": 0.5,
+      "length": 10,
+      "head_diameter": 5.5,
+      "head_height": 3,
+      "hex_socket": 2.5,
+      "socket_depth": 1.3,
+      "standard": "ISO 4762 / DIN 912",
+      "sources": [
+        "https://www.wasishop.de/pdf_datenblatt/din912_en.pdf#page=1"
+      ],
+      "verify": [
+        "measure actual head and length",
+        "verify grip/thread engagement"
+      ]
+    },
+    "Screw_M3x12_Socket": {
+      "label": "M3×12 socket head cap screw",
+      "status": "standard_nominal_reference",
+      "kind": "screw",
+      "head_type": "socket_cap",
+      "diameter": 3,
+      "pitch": 0.5,
+      "length": 12,
+      "head_diameter": 5.5,
+      "head_height": 3,
+      "hex_socket": 2.5,
+      "socket_depth": 1.3,
+      "standard": "ISO 4762 / DIN 912",
+      "sources": [
+        "https://www.wasishop.de/pdf_datenblatt/din912_en.pdf#page=1"
+      ],
+      "verify": [
+        "measure actual head and length",
+        "verify grip/thread engagement"
+      ]
+    },
+    "Screw_M3x16_Socket": {
+      "label": "M3×16 socket head cap screw",
+      "status": "standard_nominal_reference",
+      "kind": "screw",
+      "head_type": "socket_cap",
+      "diameter": 3,
+      "pitch": 0.5,
+      "length": 16,
+      "head_diameter": 5.5,
+      "head_height": 3,
+      "hex_socket": 2.5,
+      "socket_depth": 1.3,
+      "standard": "ISO 4762 / DIN 912",
+      "sources": [
+        "https://www.wasishop.de/pdf_datenblatt/din912_en.pdf#page=1"
+      ],
+      "verify": [
+        "measure actual head and length",
+        "verify grip/thread engagement"
+      ]
+    },
+    "Nut_M3_Hex": {
+      "label": "M3 hex nut",
+      "status": "standard_nominal_reference",
+      "kind": "nut",
+      "diameter": 3,
+      "pitch": 0.5,
+      "across_flats": 5.5,
+      "height": 2.4,
+      "standard": "DIN 934 (similar to ISO 4032)",
+      "sources": [
+        "https://eshop.boellhoff.de/out/media/pdf/DIN_934_Stahl_8___en.pdf#page=1"
+      ],
+      "verify": [
+        "measure actual hex nut width/height"
+      ]
+    },
+    "Screw_M3x5_Button": {
+      "label": "M3×5 button head socket screw",
+      "status": "standard_nominal_reference",
+      "kind": "screw",
+      "head_type": "button",
+      "diameter": 3,
+      "pitch": 0.5,
+      "length": 5,
+      "head_diameter": 5.7,
+      "head_height": 1.65,
+      "hex_socket": 2,
+      "socket_depth": 1.0,
+      "standard": "ISO 7380-1",
+      "sources": [
+        "https://www.keller-kalmbach.com/products/fasteners/screws/round-head-screws/din-en-iso-7380-1-button-head-screw/p/25738035",
+        "https://www.metal-ad.co.il/data-sheets/approved/Metal-Ad-ISO7380.pdf"
+      ],
+      "verify": [
+        "measure actual screw head and hex depth"
+      ]
+    },
+    "Screw_M3x6_Button": {
+      "label": "M3×6 button head socket screw",
+      "status": "standard_nominal_reference",
+      "kind": "screw",
+      "head_type": "button",
+      "diameter": 3,
+      "pitch": 0.5,
+      "length": 6,
+      "head_diameter": 5.7,
+      "head_height": 1.65,
+      "hex_socket": 2,
+      "socket_depth": 1.0,
+      "standard": "ISO 7380-1",
+      "sources": [
+        "https://www.keller-kalmbach.com/products/fasteners/screws/round-head-screws/din-en-iso-7380-1-button-head-screw/p/25738035",
+        "https://www.metal-ad.co.il/data-sheets/approved/Metal-Ad-ISO7380.pdf"
+      ],
+      "verify": [
+        "measure actual screw head and hex depth"
+      ]
+    },
+    "Screw_M3x8_Button": {
+      "label": "M3×8 button head socket screw",
+      "status": "standard_nominal_reference",
+      "kind": "screw",
+      "head_type": "button",
+      "diameter": 3,
+      "pitch": 0.5,
+      "length": 8,
+      "head_diameter": 5.7,
+      "head_height": 1.65,
+      "hex_socket": 2,
+      "socket_depth": 1.0,
+      "standard": "ISO 7380-1",
+      "sources": [
+        "https://www.keller-kalmbach.com/products/fasteners/screws/round-head-screws/din-en-iso-7380-1-button-head-screw/p/25738035",
+        "https://www.metal-ad.co.il/data-sheets/approved/Metal-Ad-ISO7380.pdf"
+      ],
+      "verify": [
+        "measure actual screw head and hex depth"
+      ]
+    },
+    "Screw_M3x10_Button": {
+      "label": "M3×10 button head socket screw",
+      "status": "standard_nominal_reference",
+      "kind": "screw",
+      "head_type": "button",
+      "diameter": 3,
+      "pitch": 0.5,
+      "length": 10,
+      "head_diameter": 5.7,
+      "head_height": 1.65,
+      "hex_socket": 2,
+      "socket_depth": 1.0,
+      "standard": "ISO 7380-1",
+      "sources": [
+        "https://www.keller-kalmbach.com/products/fasteners/screws/round-head-screws/din-en-iso-7380-1-button-head-screw/p/25738035",
+        "https://www.metal-ad.co.il/data-sheets/approved/Metal-Ad-ISO7380.pdf"
+      ],
+      "verify": [
+        "measure actual screw head and hex depth"
+      ]
+    },
+    "Screw_M3x12_Button": {
+      "label": "M3×12 button head socket screw",
+      "status": "standard_nominal_reference",
+      "kind": "screw",
+      "head_type": "button",
+      "diameter": 3,
+      "pitch": 0.5,
+      "length": 12,
+      "head_diameter": 5.7,
+      "head_height": 1.65,
+      "hex_socket": 2,
+      "socket_depth": 1.0,
+      "standard": "ISO 7380-1",
+      "sources": [
+        "https://www.keller-kalmbach.com/products/fasteners/screws/round-head-screws/din-en-iso-7380-1-button-head-screw/p/25738035",
+        "https://www.metal-ad.co.il/data-sheets/approved/Metal-Ad-ISO7380.pdf"
+      ],
+      "verify": [
+        "measure actual screw head and hex depth"
+      ]
+    }
+  }
+}

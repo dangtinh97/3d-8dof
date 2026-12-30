@@ -1,0 +1,37 @@
+[
+  {
+    "part": "body_front",
+    "original_cm3": 73.02954400000003,
+    "light_cm3": 39.82537200000001,
+    "percent_reduced": 45.47,
+    "status": "lightened"
+  },
+  {
+    "part": "body_back",
+    "original_cm3": 54.028948000000014,
+    "light_cm3": 27.29509000000001,
+    "percent_reduced": 49.48,
+    "status": "lightened"
+  },
+  {
+    "part": "body_middle_bottom",
+    "original_cm3": 75.51575200000002,
+    "light_cm3": 40.24808400000001,
+    "percent_reduced": 46.7,
+    "status": "lightened"
+  },
+  {
+    "part": "body_middle_top",
+    "original_cm3": 39.04513200000001,
+    "light_cm3": 34.25680400000001,
+    "percent_reduced": 12.26,
+    "status": "lightened"
+  },
+  {
+    "part": "head",
+    "original_cm3": 117.42057600000003,
+    "light_cm3": 81.51544800000002,
+    "percent_reduced": 30.58,
+    "status": "lightened"
+  }
+]
