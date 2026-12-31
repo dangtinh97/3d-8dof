@@ -5,8 +5,15 @@ H=Path(__file__).resolve().parent; P=H/'Print_Draft'
 d=A.openDocument(str(H/'Draft.FCStd'))
 js=json.loads((H/'validation.json').read_text())['joints']
 br=json.loads((H/'Draft_build.json').read_text())
+# Intended bearing-face contacts only, backed by exact local BRep checks of THIS saved CAD.
+neck_path=H/'Draft_neck_verification.json'
+neck_contacts=set()
+if br.get('neck_direct_mount') and neck_path.is_file():
+ nr=json.loads(neck_path.read_text())
+ if nr.get('sha256')==hashlib.sha256((H/'Draft.FCStd').read_bytes()).hexdigest():
+  neck_contacts={q['nut'] for q in nr.get('bolt_fit',[]) if q.get('ok') and q.get('nut_seat_overlap_mm3',1)<.01}
 core=[o for o in d.Objects if o.TypeId=='Part::Feature' and o.MechanicalRole in ('structure','electronics','servo','horn','pad','cosmetic','hardware')]
-shell=[o for o in d.Objects if o.TypeId=='Mesh::Feature']
+shell=[o for o in d.Objects if o.TypeId=='Mesh::Feature' and getattr(o,'MechanicalRole','shell')!='visual_fastener']
 V=A.Vector
 def bb(a,b):return all(min(getattr(a,k+'Max'),getattr(b,k+'Max'))-max(getattr(a,k+'Min'),getattr(b,k+'Min'))>1e-5 for k in 'XYZ')
 def coll(a,b):return a.common(b).Volume if bb(a.BoundBox,b.BoundBox) else 0
@@ -26,17 +33,24 @@ def test_pose(name,l,r):
    # Cap screw projections, case screw shapes are just reference proxies.
    ov=coll(shapes[o.Name],shapes[f.Name])
    if ov>.15:hits.append([o.Name,f.Name,round(ov,2)])
- sh=[]
+ sh=[];intentional=[]
  for o in core:
   if name!='neutral' and (o.MotionLink=='Torso' or not any(l if o.MotionLink[0]=='L' else r)):continue
   s=shapes[o.Name];c=[f for f in shell if bb(s.BoundBox,f.Mesh.BoundBox)]
   if not c:continue
   m=MeshPart.meshFromShape(Shape=s,LinearDeflection=.27,AngularDeflection=.35,Relative=False)
   for f in c:
-   if m.section(f.Mesh):sh.append([o.Name,f.Name])
+   sections=m.section(f.Mesh)
+   if sections:
+    # The four nuts intentionally sit on the floor of their captive pockets.
+    # Only ignore a purely coplanar section at the exact verified bearing plane,
+    # never a sidewall crossing, mismatched CAD, or any other part.
+    if name=='neutral' and o.Name in neck_contacts and f.Name=='ODM_head_bot_sheet' and all(abs(v.z-s.BoundBox.ZMin)<.01 for q in sections for v in q):
+     intentional.append([o.Name,f.Name,'verified nut bearing face'])
+    else:sh.append([o.Name,f.Name])
  soles=[[x,round(shapes[x].BoundBox.ZMin,1),round(shapes[x].BoundBox.ZMax,1)] for x in ('LTPUSole','RTPUSole')]
  print(name,'core',hits,'shell',sh,flush=True)
- return dict(name=name,left_deg=l,right_deg=r,core=hits,shell=sh,soles=soles)
+ return dict(name=name,left_deg=l,right_deg=r,core=hits,shell=sh,soles=soles,intended_contacts=intentional)
 tests=[('neutral',[0]*5,[0]*5),
  ('squat_20_40',[0,0,-20,40,-20],[0,0,20,-40,20]),
  ('squat_reverse',[0,0,20,-40,20],[0,0,-20,40,-20]),

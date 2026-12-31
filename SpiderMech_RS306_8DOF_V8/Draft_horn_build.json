@@ -1,0 +1,1697 @@
+{
+  "prior_cad_sha256": "2e187593640f964eefd914aa187cc1f887382c1dc5d6fb4ff01e4377a73f7ab6",
+  "hardware_od_mm": 20.0,
+  "seat_od_mm": 21.0,
+  "depth_mm": 2.0,
+  "radial_clearance_mm": 0.5,
+  "parts": [
+    {
+      "part": "FLCoxa",
+      "recess_diameter_mm": 21.0,
+      "depth_mm": 2.0,
+      "old_mouth_datum_mm": 14.5,
+      "new_mouth_datum_mm": 14.0,
+      "unchanged_floor_datum_mm": 16.0,
+      "floor_thickness_mm": 1.5,
+      "pcd_mm": 14.0,
+      "through_hole_mm": 3.3,
+      "center_hole_mm": 6.0,
+      "added_volume_mm3": 59.18471,
+      "added_rim_area_mm2": 118.36943,
+      "neutral_intersections": []
+    },
+    {
+      "part": "FLTibia",
+      "recess_diameter_mm": 21.0,
+      "depth_mm": 2.0,
+      "old_mouth_datum_mm": 14.5,
+      "new_mouth_datum_mm": 14.0,
+      "unchanged_floor_datum_mm": 16.0,
+      "floor_thickness_mm": 5.0,
+      "pcd_mm": 14.0,
+      "through_hole_mm": 3.3,
+      "center_hole_mm": 6.0,
+      "added_volume_mm3": 92.28428,
+      "added_rim_area_mm2": 184.56857,
+      "neutral_intersections": []
+    },
+    {
+      "part": "FRCoxa",
+      "recess_diameter_mm": 21.0,
+      "depth_mm": 2.0,
+      "old_mouth_datum_mm": 14.5,
+      "new_mouth_datum_mm": 14.0,
+      "unchanged_floor_datum_mm": 16.0,
+      "floor_thickness_mm": 1.5,
+      "pcd_mm": 14.0,
+      "through_hole_mm": 3.3,
+      "center_hole_mm": 6.0,
+      "added_volume_mm3": 59.18471,
+      "added_rim_area_mm2": 118.36943,
+      "neutral_intersections": []
+    },
+    {
+      "part": "FRTibia",
+      "recess_diameter_mm": 21.0,
+      "depth_mm": 2.0,
+      "old_mouth_datum_mm": 14.5,
+      "new_mouth_datum_mm": 14.0,
+      "unchanged_floor_datum_mm": 16.0,
+      "floor_thickness_mm": 5.0,
+      "pcd_mm": 14.0,
+      "through_hole_mm": 3.3,
+      "center_hole_mm": 6.0,
+      "added_volume_mm3": 92.28428,
+      "added_rim_area_mm2": 184.56857,
+      "neutral_intersections": []
+    },
+    {
+      "part": "RLCoxa",
+      "recess_diameter_mm": 21.0,
+      "depth_mm": 2.0,
+      "old_mouth_datum_mm": 14.5,
+      "new_mouth_datum_mm": 14.0,
+      "unchanged_floor_datum_mm": 16.0,
+      "floor_thickness_mm": 1.5,
+      "pcd_mm": 14.0,
+      "through_hole_mm": 3.3,
+      "center_hole_mm": 6.0,
+      "added_volume_mm3": 59.18471,
+      "added_rim_area_mm2": 118.36943,
+      "neutral_intersections": []
+    },
+    {
+      "part": "RLTibia",
+      "recess_diameter_mm": 21.0,
+      "depth_mm": 2.0,
+      "old_mouth_datum_mm": 14.5,
+      "new_mouth_datum_mm": 14.0,
+      "unchanged_floor_datum_mm": 16.0,
+      "floor_thickness_mm": 5.0,
+      "pcd_mm": 14.0,
+      "through_hole_mm": 3.3,
+      "center_hole_mm": 6.0,
+      "added_volume_mm3": 92.28428,
+      "added_rim_area_mm2": 184.56857,
+      "neutral_intersections": []
+    },
+    {
+      "part": "RRCoxa",
+      "recess_diameter_mm": 21.0,
+      "depth_mm": 2.0,
+      "old_mouth_datum_mm": 14.5,
+      "new_mouth_datum_mm": 14.0,
+      "unchanged_floor_datum_mm": 16.0,
+      "floor_thickness_mm": 1.5,
+      "pcd_mm": 14.0,
+      "through_hole_mm": 3.3,
+      "center_hole_mm": 6.0,
+      "added_volume_mm3": 59.18471,
+      "added_rim_area_mm2": 118.36943,
+      "neutral_intersections": []
+    },
+    {
+      "part": "RRTibia",
+      "recess_diameter_mm": 21.0,
+      "depth_mm": 2.0,
+      "old_mouth_datum_mm": 14.5,
+      "new_mouth_datum_mm": 14.0,
+      "unchanged_floor_datum_mm": 16.0,
+      "floor_thickness_mm": 5.0,
+      "pcd_mm": 14.0,
+      "through_hole_mm": 3.3,
+      "center_hole_mm": 6.0,
+      "added_volume_mm3": 92.28428,
+      "added_rim_area_mm2": 184.56857,
+      "neutral_intersections": []
+    }
+  ],
+  "stl_parts": [
+    {
+      "file": "01_BaseChassis.stl",
+      "facets": 26548,
+      "size_mm": [
+        115.03,
+        93.03,
+        28.1
+      ],
+      "closed": true,
+      "components": 1,
+      "volume_error_percent": 0.001
+    },
+    {
+      "file": "02_BatteryTray.stl",
+      "facets": 9236,
+      "size_mm": [
+        76.0,
+        58.49,
+        8.2
+      ],
+      "closed": true,
+      "components": 1,
+      "volume_error_percent": 0.003
+    },
+    {
+      "file": "03_PowerBusShelf.stl",
+      "facets": 4736,
+      "size_mm": [
+        34.0,
+        30.0,
+        24.0
+      ],
+      "closed": true,
+      "components": 1,
+      "volume_error_percent": 0.013
+    },
+    {
+      "file": "04_ScreenMount.stl",
+      "facets": 6568,
+      "size_mm": [
+        33.12,
+        88.0,
+        63.2
+      ],
+      "closed": true,
+      "components": 1,
+      "volume_error_percent": 0.007
+    },
+    {
+      "file": "05_FLCoxa.stl",
+      "facets": 13762,
+      "size_mm": [
+        59.67,
+        59.67,
+        34.7
+      ],
+      "closed": true,
+      "components": 1,
+      "volume_error_percent": 0.0004
+    },
+    {
+      "file": "06_FLTibia.stl",
+      "facets": 8586,
+      "size_mm": [
+        88.68,
+        30.68,
+        7.0
+      ],
+      "closed": true,
+      "components": 1,
+      "volume_error_percent": 0.012
+    },
+    {
+      "file": "07_FLHipServoCap.stl",
+      "facets": 4366,
+      "size_mm": [
+        22.75,
+        22.75,
+        3.2
+      ],
+      "closed": true,
+      "components": 1,
+      "volume_error_percent": 0.029
+    },
+    {
+      "file": "08_FLCoxaNoseCap.stl",
+      "facets": 6970,
+      "size_mm": [
+        26.04,
+        26.04,
+        3.2
+      ],
+      "closed": true,
+      "components": 1,
+      "volume_error_percent": 0.0004
+    },
+    {
+      "file": "09_FRCoxa.stl",
+      "facets": 13782,
+      "size_mm": [
+        59.67,
+        59.67,
+        34.7
+      ],
+      "closed": true,
+      "components": 1,
+      "volume_error_percent": 0.0003
+    },
+    {
+      "file": "10_FRTibia.stl",
+      "facets": 8586,
+      "size_mm": [
+        88.68,
+        30.68,
+        7.0
+      ],
+      "closed": true,
+      "components": 1,
+      "volume_error_percent": 0.0119
+    },
+    {
+      "file": "11_FRHipServoCap.stl",
+      "facets": 4360,
+      "size_mm": [
+        22.75,
+        22.75,
+        3.2
+      ],
+      "closed": true,
+      "components": 1,
+      "volume_error_percent": 0.029
+    },
+    {
+      "file": "12_FRCoxaNoseCap.stl",
+      "facets": 6970,
+      "size_mm": [
+        26.04,
+        26.04,
+        3.2
+      ],
+      "closed": true,
+      "components": 1,
+      "volume_error_percent": 0.0004
+    },
+    {
+      "file": "13_RLCoxa.stl",
+      "facets": 13760,
+      "size_mm": [
+        59.67,
+        59.67,
+        34.7
+      ],
+      "closed": true,
+      "components": 1,
+      "volume_error_percent": 0.0011
+    },
+    {
+      "file": "14_RLTibia.stl",
+      "facets": 8582,
+      "size_mm": [
+        88.68,
+        30.68,
+        7.0
+      ],
+      "closed": true,
+      "components": 1,
+      "volume_error_percent": 0.012
+    },
+    {
+      "file": "15_RLHipServoCap.stl",
+      "facets": 4564,
+      "size_mm": [
+        22.75,
+        22.75,
+        3.2
+      ],
+      "closed": true,
+      "components": 1,
+      "volume_error_percent": 0.026
+    },
+    {
+      "file": "16_RLCoxaNoseCap.stl",
+      "facets": 6970,
+      "size_mm": [
+        26.04,
+        26.04,
+        3.2
+      ],
+      "closed": true,
+      "components": 1,
+      "volume_error_percent": 0.0005
+    },
+    {
+      "file": "17_RRCoxa.stl",
+      "facets": 13760,
+      "size_mm": [
+        59.67,
+        59.67,
+        34.7
+      ],
+      "closed": true,
+      "components": 1,
+      "volume_error_percent": 0.0012
+    },
+    {
+      "file": "18_RRTibia.stl",
+      "facets": 8582,
+      "size_mm": [
+        88.68,
+        30.68,
+        7.0
+      ],
+      "closed": true,
+      "components": 1,
+      "volume_error_percent": 0.0101
+    },
+    {
+      "file": "19_RRHipServoCap.stl",
+      "facets": 4598,
+      "size_mm": [
+        22.75,
+        22.75,
+        3.2
+      ],
+      "closed": true,
+      "components": 1,
+      "volume_error_percent": 0.026
+    },
+    {
+      "file": "20_RRCoxaNoseCap.stl",
+      "facets": 6970,
+      "size_mm": [
+        26.04,
+        26.04,
+        3.2
+      ],
+      "closed": true,
+      "components": 1,
+      "volume_error_percent": 0.0004
+    }
+  ],
+  "fit_coupon": {
+    "file": "DriveHorn_Face.stl",
+    "size_mm": [
+      26.0,
+      26.0,
+      7.0
+    ],
+    "closed": true,
+    "facets": 4808,
+    "components": 1,
+    "volume_error_percent": 0.0269
+  },
+  "horn_pcd14": {
+    "prior_cad_sha256": "c34fb6fa05be52ed562da3f3462e2b8006890ccfaffe3032003f00dc0308e5e7",
+    "source": "User provided dimensioned horn image OD20, 14mm opposite centers, 4xM3; user requested \u00d821 recess",
+    "nominal_horn_od_mm": 20,
+    "measured_horn_od_mm": 19.6,
+    "printed_seat_mm": 21,
+    "depth_mm": 1.5,
+    "pcd_mm": 14,
+    "nominal_radial_clearance_mm": 0.5,
+    "measured_radial_clearance_mm": 0.7,
+    "parts": [
+      {
+        "part": "FLCoxa",
+        "horn_od_nominal_mm": 20,
+        "physical_od_reported_mm": 19.6,
+        "recess_mm": 21,
+        "depth_mm": 1.5,
+        "pcd_mm": 14,
+        "through_hole_mm": 3.3,
+        "center_hole_mm": 6,
+        "slot_radial_tolerance_mm": 0.35,
+        "radial_rim_mm": 2.5,
+        "side_entry_width_mm": 21,
+        "removed_net_mm3": 18.09699
+      },
+      {
+        "part": "FLTibia",
+        "horn_od_nominal_mm": 20,
+        "physical_od_reported_mm": 19.6,
+        "recess_mm": 21,
+        "depth_mm": 1.5,
+        "pcd_mm": 14,
+        "through_hole_mm": 3.3,
+        "center_hole_mm": 6,
+        "slot_radial_tolerance_mm": 0.35,
+        "radial_rim_mm": 2.5,
+        "side_entry_width_mm": null,
+        "removed_net_mm3": 24.44552
+      },
+      {
+        "part": "FRCoxa",
+        "horn_od_nominal_mm": 20,
+        "physical_od_reported_mm": 19.6,
+        "recess_mm": 21,
+        "depth_mm": 1.5,
+        "pcd_mm": 14,
+        "through_hole_mm": 3.3,
+        "center_hole_mm": 6,
+        "slot_radial_tolerance_mm": 0.35,
+        "radial_rim_mm": 2.5,
+        "side_entry_width_mm": 21,
+        "removed_net_mm3": 18.09699
+      },
+      {
+        "part": "FRTibia",
+        "horn_od_nominal_mm": 20,
+        "physical_od_reported_mm": 19.6,
+        "recess_mm": 21,
+        "depth_mm": 1.5,
+        "pcd_mm": 14,
+        "through_hole_mm": 3.3,
+        "center_hole_mm": 6,
+        "slot_radial_tolerance_mm": 0.35,
+        "radial_rim_mm": 2.5,
+        "side_entry_width_mm": null,
+        "removed_net_mm3": 24.44552
+      },
+      {
+        "part": "RLCoxa",
+        "horn_od_nominal_mm": 20,
+        "physical_od_reported_mm": 19.6,
+        "recess_mm": 21,
+        "depth_mm": 1.5,
+        "pcd_mm": 14,
+        "through_hole_mm": 3.3,
+        "center_hole_mm": 6,
+        "slot_radial_tolerance_mm": 0.35,
+        "radial_rim_mm": 2.5,
+        "side_entry_width_mm": 21,
+        "removed_net_mm3": 18.09699
+      },
+      {
+        "part": "RLTibia",
+        "horn_od_nominal_mm": 20,
+        "physical_od_reported_mm": 19.6,
+        "recess_mm": 21,
+        "depth_mm": 1.5,
+        "pcd_mm": 14,
+        "through_hole_mm": 3.3,
+        "center_hole_mm": 6,
+        "slot_radial_tolerance_mm": 0.35,
+        "radial_rim_mm": 2.5,
+        "side_entry_width_mm": null,
+        "removed_net_mm3": 24.44552
+      },
+      {
+        "part": "RRCoxa",
+        "horn_od_nominal_mm": 20,
+        "physical_od_reported_mm": 19.6,
+        "recess_mm": 21,
+        "depth_mm": 1.5,
+        "pcd_mm": 14,
+        "through_hole_mm": 3.3,
+        "center_hole_mm": 6,
+        "slot_radial_tolerance_mm": 0.35,
+        "radial_rim_mm": 2.5,
+        "side_entry_width_mm": 21,
+        "removed_net_mm3": 18.09699
+      },
+      {
+        "part": "RRTibia",
+        "horn_od_nominal_mm": 20,
+        "physical_od_reported_mm": 19.6,
+        "recess_mm": 21,
+        "depth_mm": 1.5,
+        "pcd_mm": 14,
+        "through_hole_mm": 3.3,
+        "center_hole_mm": 6,
+        "slot_radial_tolerance_mm": 0.35,
+        "radial_rim_mm": 2.5,
+        "side_entry_width_mm": null,
+        "removed_net_mm3": 24.44552
+      }
+    ],
+    "fit_coupon": {
+      "file": "DriveHorn_Face.stl",
+      "size_mm": [
+        26.0,
+        26.0,
+        6.5
+      ],
+      "closed": true,
+      "facets": 4808,
+      "components": 1,
+      "volume_error_percent": 0.0264
+    }
+  },
+  "previous_horn_configuration": {
+    "hardware_od_mm": 19.6,
+    "seat_od_mm": 20.5,
+    "depth_mm": 1.5,
+    "radial_clearance_mm": 0.45,
+    "parts": [
+      {
+        "part": "FLCoxa",
+        "old_diameter_mm": 19.1,
+        "diameter_mm": 20.5,
+        "depth_mm": 1.5,
+        "pcd_mm": 13.4,
+        "through_holes_nominal_mm": 3.3,
+        "center_bore_mm": 6,
+        "outer_disk_mm": 26,
+        "nominal_radial_rim_mm": 2.75,
+        "side_entry_width_mm": 20.5,
+        "removed_mm3": 50.3384
+      },
+      {
+        "part": "FLTibia",
+        "old_diameter_mm": 19.1,
+        "diameter_mm": 20.5,
+        "depth_mm": 1.5,
+        "pcd_mm": 13.4,
+        "through_holes_nominal_mm": 3.3,
+        "center_bore_mm": 6,
+        "outer_disk_mm": 26,
+        "nominal_radial_rim_mm": 2.75,
+        "side_entry_width_mm": null,
+        "removed_mm3": 65.3137
+      },
+      {
+        "part": "FRCoxa",
+        "old_diameter_mm": 19.1,
+        "diameter_mm": 20.5,
+        "depth_mm": 1.5,
+        "pcd_mm": 13.4,
+        "through_holes_nominal_mm": 3.3,
+        "center_bore_mm": 6,
+        "outer_disk_mm": 26,
+        "nominal_radial_rim_mm": 2.75,
+        "side_entry_width_mm": 20.5,
+        "removed_mm3": 50.3384
+      },
+      {
+        "part": "FRTibia",
+        "old_diameter_mm": 19.1,
+        "diameter_mm": 20.5,
+        "depth_mm": 1.5,
+        "pcd_mm": 13.4,
+        "through_holes_nominal_mm": 3.3,
+        "center_bore_mm": 6,
+        "outer_disk_mm": 26,
+        "nominal_radial_rim_mm": 2.75,
+        "side_entry_width_mm": null,
+        "removed_mm3": 65.3137
+      },
+      {
+        "part": "RLCoxa",
+        "old_diameter_mm": 19.1,
+        "diameter_mm": 20.5,
+        "depth_mm": 1.5,
+        "pcd_mm": 13.4,
+        "through_holes_nominal_mm": 3.3,
+        "center_bore_mm": 6,
+        "outer_disk_mm": 26,
+        "nominal_radial_rim_mm": 2.75,
+        "side_entry_width_mm": 20.5,
+        "removed_mm3": 50.3384
+      },
+      {
+        "part": "RLTibia",
+        "old_diameter_mm": 19.1,
+        "diameter_mm": 20.5,
+        "depth_mm": 1.5,
+        "pcd_mm": 13.4,
+        "through_holes_nominal_mm": 3.3,
+        "center_bore_mm": 6,
+        "outer_disk_mm": 26,
+        "nominal_radial_rim_mm": 2.75,
+        "side_entry_width_mm": null,
+        "removed_mm3": 65.3137
+      },
+      {
+        "part": "RRCoxa",
+        "old_diameter_mm": 19.1,
+        "diameter_mm": 20.5,
+        "depth_mm": 1.5,
+        "pcd_mm": 13.4,
+        "through_holes_nominal_mm": 3.3,
+        "center_bore_mm": 6,
+        "outer_disk_mm": 26,
+        "nominal_radial_rim_mm": 2.75,
+        "side_entry_width_mm": 20.5,
+        "removed_mm3": 50.3384
+      },
+      {
+        "part": "RRTibia",
+        "old_diameter_mm": 19.1,
+        "diameter_mm": 20.5,
+        "depth_mm": 1.5,
+        "pcd_mm": 13.4,
+        "through_holes_nominal_mm": 3.3,
+        "center_bore_mm": 6,
+        "outer_disk_mm": 26,
+        "nominal_radial_rim_mm": 2.75,
+        "side_entry_width_mm": null,
+        "removed_mm3": 65.3137
+      }
+    ]
+  },
+  "measured_hardware_od_mm": 19.6,
+  "pcd_mm": 14.0,
+  "radial_clearance_actual_od_mm": 0.7,
+  "horn_depth_2mm": {
+    "prior_cad_sha256": "77d0ce880c1b67f0e96e9924928a419adfcefef761315c679de915879dc4a5a6",
+    "printed_seat_mm": 21.0,
+    "depth_mm": 2.0,
+    "pcd_mm": 14.0,
+    "method": "Extend the exact original mouth rim 0.5mm toward servo, keep bearing plane and all hardware locations, old solid not cut",
+    "parts": [
+      {
+        "part": "FLCoxa",
+        "recess_diameter_mm": 21.0,
+        "depth_mm": 2.0,
+        "old_mouth_datum_mm": 14.5,
+        "new_mouth_datum_mm": 14.0,
+        "unchanged_floor_datum_mm": 16.0,
+        "floor_thickness_mm": 3.6,
+        "pcd_mm": 14.0,
+        "through_hole_mm": 3.3,
+        "center_hole_mm": 6.0,
+        "added_volume_mm3": 59.18471,
+        "added_rim_area_mm2": 118.36943,
+        "neutral_intersections": []
+      },
+      {
+        "part": "FLTibia",
+        "recess_diameter_mm": 21.0,
+        "depth_mm": 2.0,
+        "old_mouth_datum_mm": 14.5,
+        "new_mouth_datum_mm": 14.0,
+        "unchanged_floor_datum_mm": 16.0,
+        "floor_thickness_mm": 5.0,
+        "pcd_mm": 14.0,
+        "through_hole_mm": 3.3,
+        "center_hole_mm": 6.0,
+        "added_volume_mm3": 92.28428,
+        "added_rim_area_mm2": 184.56857,
+        "neutral_intersections": []
+      },
+      {
+        "part": "FRCoxa",
+        "recess_diameter_mm": 21.0,
+        "depth_mm": 2.0,
+        "old_mouth_datum_mm": 14.5,
+        "new_mouth_datum_mm": 14.0,
+        "unchanged_floor_datum_mm": 16.0,
+        "floor_thickness_mm": 3.6,
+        "pcd_mm": 14.0,
+        "through_hole_mm": 3.3,
+        "center_hole_mm": 6.0,
+        "added_volume_mm3": 59.18471,
+        "added_rim_area_mm2": 118.36943,
+        "neutral_intersections": []
+      },
+      {
+        "part": "FRTibia",
+        "recess_diameter_mm": 21.0,
+        "depth_mm": 2.0,
+        "old_mouth_datum_mm": 14.5,
+        "new_mouth_datum_mm": 14.0,
+        "unchanged_floor_datum_mm": 16.0,
+        "floor_thickness_mm": 5.0,
+        "pcd_mm": 14.0,
+        "through_hole_mm": 3.3,
+        "center_hole_mm": 6.0,
+        "added_volume_mm3": 92.28428,
+        "added_rim_area_mm2": 184.56857,
+        "neutral_intersections": []
+      },
+      {
+        "part": "RLCoxa",
+        "recess_diameter_mm": 21.0,
+        "depth_mm": 2.0,
+        "old_mouth_datum_mm": 14.5,
+        "new_mouth_datum_mm": 14.0,
+        "unchanged_floor_datum_mm": 16.0,
+        "floor_thickness_mm": 3.6,
+        "pcd_mm": 14.0,
+        "through_hole_mm": 3.3,
+        "center_hole_mm": 6.0,
+        "added_volume_mm3": 59.18471,
+        "added_rim_area_mm2": 118.36943,
+        "neutral_intersections": []
+      },
+      {
+        "part": "RLTibia",
+        "recess_diameter_mm": 21.0,
+        "depth_mm": 2.0,
+        "old_mouth_datum_mm": 14.5,
+        "new_mouth_datum_mm": 14.0,
+        "unchanged_floor_datum_mm": 16.0,
+        "floor_thickness_mm": 5.0,
+        "pcd_mm": 14.0,
+        "through_hole_mm": 3.3,
+        "center_hole_mm": 6.0,
+        "added_volume_mm3": 92.28428,
+        "added_rim_area_mm2": 184.56857,
+        "neutral_intersections": []
+      },
+      {
+        "part": "RRCoxa",
+        "recess_diameter_mm": 21.0,
+        "depth_mm": 2.0,
+        "old_mouth_datum_mm": 14.5,
+        "new_mouth_datum_mm": 14.0,
+        "unchanged_floor_datum_mm": 16.0,
+        "floor_thickness_mm": 3.6,
+        "pcd_mm": 14.0,
+        "through_hole_mm": 3.3,
+        "center_hole_mm": 6.0,
+        "added_volume_mm3": 59.18471,
+        "added_rim_area_mm2": 118.36943,
+        "neutral_intersections": []
+      },
+      {
+        "part": "RRTibia",
+        "recess_diameter_mm": 21.0,
+        "depth_mm": 2.0,
+        "old_mouth_datum_mm": 14.5,
+        "new_mouth_datum_mm": 14.0,
+        "unchanged_floor_datum_mm": 16.0,
+        "floor_thickness_mm": 5.0,
+        "pcd_mm": 14.0,
+        "through_hole_mm": 3.3,
+        "center_hole_mm": 6.0,
+        "added_volume_mm3": 92.28428,
+        "added_rim_area_mm2": 184.56857,
+        "neutral_intersections": []
+      }
+    ],
+    "fit_coupon": {
+      "file": "DriveHorn_Face.stl",
+      "size_mm": [
+        26.0,
+        26.0,
+        7.0
+      ],
+      "closed": true,
+      "facets": 4808,
+      "components": 1,
+      "volume_error_percent": 0.0269
+    }
+  },
+  "tibia_web_35mm": {
+    "prior_cad_sha256": "b93b7b3896cdad668e6bb1ad373748b4155a1c629cba91005d33f3f068767c16",
+    "parts": [
+      {
+        "part": "FLTibia",
+        "web_thickness_mm": 3.5,
+        "old_web_thickness_mm": 6.5,
+        "web_datum_limits_mm": [
+          16,
+          19.5
+        ],
+        "horn_disk_thickness_mm": 7.0,
+        "horn_floor_thickness_mm": 5.0,
+        "full_thickness_radial_limit_mm": 14.5,
+        "web_thickness_radial_start_mm": 25.0,
+        "taper_length_mm": 10.5,
+        "old_volume_cm3": 7.73271,
+        "new_volume_cm3": 5.73252,
+        "removed_volume_cm3": 2.00019,
+        "reduction_percent": 25.867,
+        "section_samples": [
+          {
+            "radial_x_mm": 16,
+            "old_area_mm2": 100.797,
+            "new_area_mm2": 78.842
+          },
+          {
+            "radial_x_mm": 20,
+            "old_area_mm2": 101.12,
+            "new_area_mm2": 61.019
+          },
+          {
+            "radial_x_mm": 25,
+            "old_area_mm2": 121.911,
+            "new_area_mm2": 65.644
+          },
+          {
+            "radial_x_mm": 30,
+            "old_area_mm2": 105.847,
+            "new_area_mm2": 56.995
+          },
+          {
+            "radial_x_mm": 35,
+            "old_area_mm2": 180.046,
+            "new_area_mm2": 96.948
+          },
+          {
+            "radial_x_mm": 40,
+            "old_area_mm2": 146.514,
+            "new_area_mm2": 78.892
+          },
+          {
+            "radial_x_mm": 45,
+            "old_area_mm2": 121.158,
+            "new_area_mm2": 65.239
+          }
+        ]
+      },
+      {
+        "part": "FRTibia",
+        "web_thickness_mm": 3.5,
+        "old_web_thickness_mm": 6.5,
+        "web_datum_limits_mm": [
+          16,
+          19.5
+        ],
+        "horn_disk_thickness_mm": 7.0,
+        "horn_floor_thickness_mm": 5.0,
+        "full_thickness_radial_limit_mm": 14.5,
+        "web_thickness_radial_start_mm": 25.0,
+        "taper_length_mm": 10.5,
+        "old_volume_cm3": 7.73271,
+        "new_volume_cm3": 5.73252,
+        "removed_volume_cm3": 2.00019,
+        "reduction_percent": 25.867,
+        "section_samples": [
+          {
+            "radial_x_mm": 16,
+            "old_area_mm2": 100.797,
+            "new_area_mm2": 78.842
+          },
+          {
+            "radial_x_mm": 20,
+            "old_area_mm2": 101.12,
+            "new_area_mm2": 61.019
+          },
+          {
+            "radial_x_mm": 25,
+            "old_area_mm2": 121.911,
+            "new_area_mm2": 65.644
+          },
+          {
+            "radial_x_mm": 30,
+            "old_area_mm2": 105.847,
+            "new_area_mm2": 56.995
+          },
+          {
+            "radial_x_mm": 35,
+            "old_area_mm2": 180.046,
+            "new_area_mm2": 96.948
+          },
+          {
+            "radial_x_mm": 40,
+            "old_area_mm2": 146.514,
+            "new_area_mm2": 78.892
+          },
+          {
+            "radial_x_mm": 45,
+            "old_area_mm2": 121.158,
+            "new_area_mm2": 65.239
+          }
+        ]
+      },
+      {
+        "part": "RLTibia",
+        "web_thickness_mm": 3.5,
+        "old_web_thickness_mm": 6.5,
+        "web_datum_limits_mm": [
+          16,
+          19.5
+        ],
+        "horn_disk_thickness_mm": 7.0,
+        "horn_floor_thickness_mm": 5.0,
+        "full_thickness_radial_limit_mm": 14.5,
+        "web_thickness_radial_start_mm": 25.0,
+        "taper_length_mm": 10.5,
+        "old_volume_cm3": 7.73271,
+        "new_volume_cm3": 5.73252,
+        "removed_volume_cm3": 2.00019,
+        "reduction_percent": 25.867,
+        "section_samples": [
+          {
+            "radial_x_mm": 16,
+            "old_area_mm2": 100.797,
+            "new_area_mm2": 78.842
+          },
+          {
+            "radial_x_mm": 20,
+            "old_area_mm2": 101.12,
+            "new_area_mm2": 61.019
+          },
+          {
+            "radial_x_mm": 25,
+            "old_area_mm2": 121.911,
+            "new_area_mm2": 65.644
+          },
+          {
+            "radial_x_mm": 30,
+            "old_area_mm2": 105.847,
+            "new_area_mm2": 56.995
+          },
+          {
+            "radial_x_mm": 35,
+            "old_area_mm2": 180.046,
+            "new_area_mm2": 96.948
+          },
+          {
+            "radial_x_mm": 40,
+            "old_area_mm2": 146.514,
+            "new_area_mm2": 78.892
+          },
+          {
+            "radial_x_mm": 45,
+            "old_area_mm2": 121.158,
+            "new_area_mm2": 65.239
+          }
+        ]
+      },
+      {
+        "part": "RRTibia",
+        "web_thickness_mm": 3.5,
+        "old_web_thickness_mm": 6.5,
+        "web_datum_limits_mm": [
+          16,
+          19.5
+        ],
+        "horn_disk_thickness_mm": 7.0,
+        "horn_floor_thickness_mm": 5.0,
+        "full_thickness_radial_limit_mm": 14.5,
+        "web_thickness_radial_start_mm": 25.0,
+        "taper_length_mm": 10.5,
+        "old_volume_cm3": 7.73271,
+        "new_volume_cm3": 5.73252,
+        "removed_volume_cm3": 2.00019,
+        "reduction_percent": 25.867,
+        "section_samples": [
+          {
+            "radial_x_mm": 16,
+            "old_area_mm2": 100.797,
+            "new_area_mm2": 78.842
+          },
+          {
+            "radial_x_mm": 20,
+            "old_area_mm2": 101.12,
+            "new_area_mm2": 61.019
+          },
+          {
+            "radial_x_mm": 25,
+            "old_area_mm2": 121.911,
+            "new_area_mm2": 65.644
+          },
+          {
+            "radial_x_mm": 30,
+            "old_area_mm2": 105.847,
+            "new_area_mm2": 56.995
+          },
+          {
+            "radial_x_mm": 35,
+            "old_area_mm2": 180.046,
+            "new_area_mm2": 96.948
+          },
+          {
+            "radial_x_mm": 40,
+            "old_area_mm2": 146.514,
+            "new_area_mm2": 78.892
+          },
+          {
+            "radial_x_mm": 45,
+            "old_area_mm2": 121.158,
+            "new_area_mm2": 65.239
+          }
+        ]
+      }
+    ],
+    "total_removed_cm3": 8.00076,
+    "notes": "Preserves full mounting pad and center web/toe hole; strictly removes geometry outside tapered keep. Reduced sectional area/stiffness, no load test."
+  },
+  "coxa_web_and_cap": {
+    "prior_cad_sha256": "112f4a8adacd032b50c17af722f707813df045f187ff0121ad4cd1ffa6639b78",
+    "legs": [
+      {
+        "coxa": {
+          "part": "FLCoxa",
+          "old_web_mm": 5.1,
+          "new_web_mm": 3.6,
+          "full_disk_mm": 5.6,
+          "pocket_floor_mm": 3.6,
+          "inner_face_z_local_mm": 14.5,
+          "flat_web_radial_mm": [
+            15.8,
+            19
+          ],
+          "taper_radial_mm": [
+            [
+              13,
+              15.8
+            ],
+            [
+              19,
+              22.5
+            ]
+          ],
+          "old_volume_cm3": 10.797955,
+          "new_volume_cm3": 10.606244
+        },
+        "cap": {
+          "part": "FLCoxaNoseCap",
+          "plate_thickness_mm": 3.2,
+          "overall_length_old_mm": 26,
+          "overall_length_new_mm": 30,
+          "holes_diameter_mm": 2.2,
+          "hole_pitch_mm": 23.2,
+          "end_ligament_old_mm": 0.3,
+          "end_ligament_new_mm": 2.3,
+          "head_bearing_diameter_mm": 4.2,
+          "corner_radius_mm": 1,
+          "old_volume_cm3": 0.604887,
+          "new_volume_cm3": 0.680812
+        }
+      },
+      {
+        "coxa": {
+          "part": "FRCoxa",
+          "old_web_mm": 5.1,
+          "new_web_mm": 3.6,
+          "full_disk_mm": 5.6,
+          "pocket_floor_mm": 3.6,
+          "inner_face_z_local_mm": 14.5,
+          "flat_web_radial_mm": [
+            15.8,
+            19
+          ],
+          "taper_radial_mm": [
+            [
+              13,
+              15.8
+            ],
+            [
+              19,
+              22.5
+            ]
+          ],
+          "old_volume_cm3": 10.797955,
+          "new_volume_cm3": 10.606244
+        },
+        "cap": {
+          "part": "FRCoxaNoseCap",
+          "plate_thickness_mm": 3.2,
+          "overall_length_old_mm": 26,
+          "overall_length_new_mm": 30,
+          "holes_diameter_mm": 2.2,
+          "hole_pitch_mm": 23.2,
+          "end_ligament_old_mm": 0.3,
+          "end_ligament_new_mm": 2.3,
+          "head_bearing_diameter_mm": 4.2,
+          "corner_radius_mm": 1,
+          "old_volume_cm3": 0.604887,
+          "new_volume_cm3": 0.680812
+        }
+      },
+      {
+        "coxa": {
+          "part": "RLCoxa",
+          "old_web_mm": 5.1,
+          "new_web_mm": 3.6,
+          "full_disk_mm": 5.6,
+          "pocket_floor_mm": 3.6,
+          "inner_face_z_local_mm": 14.5,
+          "flat_web_radial_mm": [
+            15.8,
+            19
+          ],
+          "taper_radial_mm": [
+            [
+              13,
+              15.8
+            ],
+            [
+              19,
+              22.5
+            ]
+          ],
+          "old_volume_cm3": 10.797955,
+          "new_volume_cm3": 10.606244
+        },
+        "cap": {
+          "part": "RLCoxaNoseCap",
+          "plate_thickness_mm": 3.2,
+          "overall_length_old_mm": 26,
+          "overall_length_new_mm": 30,
+          "holes_diameter_mm": 2.2,
+          "hole_pitch_mm": 23.2,
+          "end_ligament_old_mm": 0.3,
+          "end_ligament_new_mm": 2.3,
+          "head_bearing_diameter_mm": 4.2,
+          "corner_radius_mm": 1,
+          "old_volume_cm3": 0.604887,
+          "new_volume_cm3": 0.680812
+        }
+      },
+      {
+        "coxa": {
+          "part": "RRCoxa",
+          "old_web_mm": 5.1,
+          "new_web_mm": 3.6,
+          "full_disk_mm": 5.6,
+          "pocket_floor_mm": 3.6,
+          "inner_face_z_local_mm": 14.5,
+          "flat_web_radial_mm": [
+            15.8,
+            19
+          ],
+          "taper_radial_mm": [
+            [
+              13,
+              15.8
+            ],
+            [
+              19,
+              22.5
+            ]
+          ],
+          "old_volume_cm3": 10.797955,
+          "new_volume_cm3": 10.606244
+        },
+        "cap": {
+          "part": "RRCoxaNoseCap",
+          "plate_thickness_mm": 3.2,
+          "overall_length_old_mm": 26,
+          "overall_length_new_mm": 30,
+          "holes_diameter_mm": 2.2,
+          "hole_pitch_mm": 23.2,
+          "end_ligament_old_mm": 0.3,
+          "end_ligament_new_mm": 2.3,
+          "head_bearing_diameter_mm": 4.2,
+          "corner_radius_mm": 1,
+          "old_volume_cm3": 0.604887,
+          "new_volume_cm3": 0.680812
+        }
+      }
+    ],
+    "notes": "Removed outer web material only; retained disk and inner face. Nose cap ends enlarged without screw moves or change in thickness; geometric checks not a physical load or fit test."
+  },
+  "final_leg_thickness": {
+    "prior_cad_sha256": "cd0e331a3faf4b9731cacd664212bec1e207afcd9ec771acfb3686e7096fa0d5",
+    "original_tibia_cad_sha256": "b93b7b3896cdad668e6bb1ad373748b4155a1c629cba91005d33f3f068767c16",
+    "legs": [
+      {
+        "coxa": {
+          "part": "FLCoxa",
+          "web_thickness_mm": 3.6,
+          "disk_outer_thickness_mm": 3.5,
+          "pocket_depth_mm": 2.0,
+          "pocket_floor_mm": 1.5,
+          "rear_thickness_mm": 2.8,
+          "rear_head_diameter_mm": 12.0,
+          "rear_head_previous_diameter_mm": 15.0,
+          "rear_inner_datum_mm": -11.5,
+          "rear_root_taper_radial_mm": [
+            20.5,
+            23.5
+          ],
+          "old_intermediate_volume_cm3": 10.606244,
+          "new_volume_cm3": 9.092149
+        },
+        "tibia": {
+          "part": "FLTibia",
+          "web_thickness_mm": 3.6,
+          "old_web_thickness_mm": 3.5,
+          "web_datum_limits_mm": [
+            15.95,
+            19.55
+          ],
+          "horn_disk_thickness_mm": 7.0,
+          "horn_floor_thickness_mm": 5.0,
+          "original_volume_cm3": 7.732709,
+          "new_volume_cm3": 5.799193,
+          "added_from_35_cm3": 0.066673,
+          "reduction_vs_65_percent": 25.004
+        }
+      },
+      {
+        "coxa": {
+          "part": "FRCoxa",
+          "web_thickness_mm": 3.6,
+          "disk_outer_thickness_mm": 3.5,
+          "pocket_depth_mm": 2.0,
+          "pocket_floor_mm": 1.5,
+          "rear_thickness_mm": 2.8,
+          "rear_head_diameter_mm": 12.0,
+          "rear_head_previous_diameter_mm": 15.0,
+          "rear_inner_datum_mm": -11.5,
+          "rear_root_taper_radial_mm": [
+            20.5,
+            23.5
+          ],
+          "old_intermediate_volume_cm3": 10.606244,
+          "new_volume_cm3": 9.092149
+        },
+        "tibia": {
+          "part": "FRTibia",
+          "web_thickness_mm": 3.6,
+          "old_web_thickness_mm": 3.5,
+          "web_datum_limits_mm": [
+            15.95,
+            19.55
+          ],
+          "horn_disk_thickness_mm": 7.0,
+          "horn_floor_thickness_mm": 5.0,
+          "original_volume_cm3": 7.732709,
+          "new_volume_cm3": 5.799193,
+          "added_from_35_cm3": 0.066673,
+          "reduction_vs_65_percent": 25.004
+        }
+      },
+      {
+        "coxa": {
+          "part": "RLCoxa",
+          "web_thickness_mm": 3.6,
+          "disk_outer_thickness_mm": 3.5,
+          "pocket_depth_mm": 2.0,
+          "pocket_floor_mm": 1.5,
+          "rear_thickness_mm": 2.8,
+          "rear_head_diameter_mm": 12.0,
+          "rear_head_previous_diameter_mm": 15.0,
+          "rear_inner_datum_mm": -11.5,
+          "rear_root_taper_radial_mm": [
+            20.5,
+            23.5
+          ],
+          "old_intermediate_volume_cm3": 10.606244,
+          "new_volume_cm3": 9.092149
+        },
+        "tibia": {
+          "part": "RLTibia",
+          "web_thickness_mm": 3.6,
+          "old_web_thickness_mm": 3.5,
+          "web_datum_limits_mm": [
+            15.95,
+            19.55
+          ],
+          "horn_disk_thickness_mm": 7.0,
+          "horn_floor_thickness_mm": 5.0,
+          "original_volume_cm3": 7.732709,
+          "new_volume_cm3": 5.799193,
+          "added_from_35_cm3": 0.066673,
+          "reduction_vs_65_percent": 25.004
+        }
+      },
+      {
+        "coxa": {
+          "part": "RRCoxa",
+          "web_thickness_mm": 3.6,
+          "disk_outer_thickness_mm": 3.5,
+          "pocket_depth_mm": 2.0,
+          "pocket_floor_mm": 1.5,
+          "rear_thickness_mm": 2.8,
+          "rear_head_diameter_mm": 12.0,
+          "rear_head_previous_diameter_mm": 15.0,
+          "rear_inner_datum_mm": -11.5,
+          "rear_root_taper_radial_mm": [
+            20.5,
+            23.5
+          ],
+          "old_intermediate_volume_cm3": 10.606244,
+          "new_volume_cm3": 9.092149
+        },
+        "tibia": {
+          "part": "RRTibia",
+          "web_thickness_mm": 3.6,
+          "old_web_thickness_mm": 3.5,
+          "web_datum_limits_mm": [
+            15.95,
+            19.55
+          ],
+          "horn_disk_thickness_mm": 7.0,
+          "horn_floor_thickness_mm": 5.0,
+          "original_volume_cm3": 7.732709,
+          "new_volume_cm3": 5.799193,
+          "added_from_35_cm3": 0.066673,
+          "reduction_vs_65_percent": 25.004
+        }
+      }
+    ],
+    "warning": "Coxa horn floor only 1.5 mm after requested 3.5mm total disk. Load/fatigue/fastener length unverified; test a single printed leg before full set."
+  },
+  "coxa_tab_root_reinforcement": {
+    "prior_cad_sha256": "c1c7b35c4dff6f690b31aec95d8e729fca3dcadd034da310ca5d6c8beddd27b3",
+    "parts": [
+      {
+        "part": "FLCoxa",
+        "old_tab_tip_mm": 0.8,
+        "new_tab_tip_mm": 2.5,
+        "tab_count": 2,
+        "cap_side_tab_width_mm": 8,
+        "old_root_gap_mm": 1.5,
+        "new_root_gap_mm": 0.0,
+        "root_extended_radial_mm": [
+          20.5,
+          26
+        ],
+        "tabs_added_mm3": 37.2,
+        "root_added_mm3": 65.12425,
+        "total_added_mm3": 102.32425,
+        "knee_servo_slide": [
+          {
+            "offset_mm": 0,
+            "new_material_overlaps": []
+          },
+          {
+            "offset_mm": 0.5,
+            "new_material_overlaps": []
+          },
+          {
+            "offset_mm": 1,
+            "new_material_overlaps": []
+          },
+          {
+            "offset_mm": 2,
+            "new_material_overlaps": []
+          },
+          {
+            "offset_mm": 4,
+            "new_material_overlaps": []
+          },
+          {
+            "offset_mm": 6,
+            "new_material_overlaps": []
+          },
+          {
+            "offset_mm": 8,
+            "new_material_overlaps": []
+          },
+          {
+            "offset_mm": 10,
+            "new_material_overlaps": []
+          },
+          {
+            "offset_mm": 15,
+            "new_material_overlaps": []
+          },
+          {
+            "offset_mm": 20,
+            "new_material_overlaps": []
+          },
+          {
+            "offset_mm": 25,
+            "new_material_overlaps": []
+          },
+          {
+            "offset_mm": 30,
+            "new_material_overlaps": []
+          }
+        ]
+      },
+      {
+        "part": "FRCoxa",
+        "old_tab_tip_mm": 0.8,
+        "new_tab_tip_mm": 2.5,
+        "tab_count": 2,
+        "cap_side_tab_width_mm": 8,
+        "old_root_gap_mm": 1.5,
+        "new_root_gap_mm": 0.0,
+        "root_extended_radial_mm": [
+          20.5,
+          26
+        ],
+        "tabs_added_mm3": 37.2,
+        "root_added_mm3": 65.12425,
+        "total_added_mm3": 102.32425,
+        "knee_servo_slide": [
+          {
+            "offset_mm": 0,
+            "new_material_overlaps": []
+          },
+          {
+            "offset_mm": 0.5,
+            "new_material_overlaps": []
+          },
+          {
+            "offset_mm": 1,
+            "new_material_overlaps": []
+          },
+          {
+            "offset_mm": 2,
+            "new_material_overlaps": []
+          },
+          {
+            "offset_mm": 4,
+            "new_material_overlaps": []
+          },
+          {
+            "offset_mm": 6,
+            "new_material_overlaps": []
+          },
+          {
+            "offset_mm": 8,
+            "new_material_overlaps": []
+          },
+          {
+            "offset_mm": 10,
+            "new_material_overlaps": []
+          },
+          {
+            "offset_mm": 15,
+            "new_material_overlaps": []
+          },
+          {
+            "offset_mm": 20,
+            "new_material_overlaps": []
+          },
+          {
+            "offset_mm": 25,
+            "new_material_overlaps": []
+          },
+          {
+            "offset_mm": 30,
+            "new_material_overlaps": []
+          }
+        ]
+      },
+      {
+        "part": "RLCoxa",
+        "old_tab_tip_mm": 0.8,
+        "new_tab_tip_mm": 2.5,
+        "tab_count": 2,
+        "cap_side_tab_width_mm": 8,
+        "old_root_gap_mm": 1.5,
+        "new_root_gap_mm": 0.0,
+        "root_extended_radial_mm": [
+          20.5,
+          26
+        ],
+        "tabs_added_mm3": 37.2,
+        "root_added_mm3": 65.12425,
+        "total_added_mm3": 102.32425,
+        "knee_servo_slide": [
+          {
+            "offset_mm": 0,
+            "new_material_overlaps": []
+          },
+          {
+            "offset_mm": 0.5,
+            "new_material_overlaps": []
+          },
+          {
+            "offset_mm": 1,
+            "new_material_overlaps": []
+          },
+          {
+            "offset_mm": 2,
+            "new_material_overlaps": []
+          },
+          {
+            "offset_mm": 4,
+            "new_material_overlaps": []
+          },
+          {
+            "offset_mm": 6,
+            "new_material_overlaps": []
+          },
+          {
+            "offset_mm": 8,
+            "new_material_overlaps": []
+          },
+          {
+            "offset_mm": 10,
+            "new_material_overlaps": []
+          },
+          {
+            "offset_mm": 15,
+            "new_material_overlaps": []
+          },
+          {
+            "offset_mm": 20,
+            "new_material_overlaps": []
+          },
+          {
+            "offset_mm": 25,
+            "new_material_overlaps": []
+          },
+          {
+            "offset_mm": 30,
+            "new_material_overlaps": []
+          }
+        ]
+      },
+      {
+        "part": "RRCoxa",
+        "old_tab_tip_mm": 0.8,
+        "new_tab_tip_mm": 2.5,
+        "tab_count": 2,
+        "cap_side_tab_width_mm": 8,
+        "old_root_gap_mm": 1.5,
+        "new_root_gap_mm": 0.0,
+        "root_extended_radial_mm": [
+          20.5,
+          26
+        ],
+        "tabs_added_mm3": 37.2,
+        "root_added_mm3": 65.12425,
+        "total_added_mm3": 102.32425,
+        "knee_servo_slide": [
+          {
+            "offset_mm": 0,
+            "new_material_overlaps": []
+          },
+          {
+            "offset_mm": 0.5,
+            "new_material_overlaps": []
+          },
+          {
+            "offset_mm": 1,
+            "new_material_overlaps": []
+          },
+          {
+            "offset_mm": 2,
+            "new_material_overlaps": []
+          },
+          {
+            "offset_mm": 4,
+            "new_material_overlaps": []
+          },
+          {
+            "offset_mm": 6,
+            "new_material_overlaps": []
+          },
+          {
+            "offset_mm": 8,
+            "new_material_overlaps": []
+          },
+          {
+            "offset_mm": 10,
+            "new_material_overlaps": []
+          },
+          {
+            "offset_mm": 15,
+            "new_material_overlaps": []
+          },
+          {
+            "offset_mm": 20,
+            "new_material_overlaps": []
+          },
+          {
+            "offset_mm": 25,
+            "new_material_overlaps": []
+          },
+          {
+            "offset_mm": 30,
+            "new_material_overlaps": []
+          }
+        ]
+      }
+    ],
+    "notes": "Two cap-side retaining ears reinforced on external side, and crown-to-cheek root fused. No physical print test or fatigue test."
+  },
+  "coxa_cap_lip_3mm": {
+    "prior_cad_sha256": "2ad65733dc453527c89c408e4792dc2d227fbd0243b479d00ffc27b13ae55c8d",
+    "parts": [
+      {
+        "part": "FLCoxa",
+        "lip_thickness_checks": [
+          {
+            "side": -1,
+            "old_mm": 0.6,
+            "new_mm": 3.0
+          },
+          {
+            "side": 1,
+            "old_mm": 0.6,
+            "new_mm": 3.0
+          }
+        ],
+        "cap_side_lip_radial_bounds_mm": [
+          32.4,
+          35.4
+        ],
+        "old_bounds_mm": [
+          32.4,
+          33.0
+        ],
+        "added_volume_mm3": 79.9606,
+        "cap_removal_samples": 7,
+        "knee_servo_slide_samples": 12
+      },
+      {
+        "part": "FRCoxa",
+        "lip_thickness_checks": [
+          {
+            "side": -1,
+            "old_mm": 0.6,
+            "new_mm": 3.0
+          },
+          {
+            "side": 1,
+            "old_mm": 0.6,
+            "new_mm": 3.0
+          }
+        ],
+        "cap_side_lip_radial_bounds_mm": [
+          32.4,
+          35.4
+        ],
+        "old_bounds_mm": [
+          32.4,
+          33.0
+        ],
+        "added_volume_mm3": 79.9606,
+        "cap_removal_samples": 7,
+        "knee_servo_slide_samples": 12
+      },
+      {
+        "part": "RLCoxa",
+        "lip_thickness_checks": [
+          {
+            "side": -1,
+            "old_mm": 0.6,
+            "new_mm": 3.0
+          },
+          {
+            "side": 1,
+            "old_mm": 0.6,
+            "new_mm": 3.0
+          }
+        ],
+        "cap_side_lip_radial_bounds_mm": [
+          32.4,
+          35.4
+        ],
+        "old_bounds_mm": [
+          32.4,
+          33.0
+        ],
+        "added_volume_mm3": 79.9606,
+        "cap_removal_samples": 7,
+        "knee_servo_slide_samples": 12
+      },
+      {
+        "part": "RRCoxa",
+        "lip_thickness_checks": [
+          {
+            "side": -1,
+            "old_mm": 0.6,
+            "new_mm": 3.0
+          },
+          {
+            "side": 1,
+            "old_mm": 0.6,
+            "new_mm": 3.0
+          }
+        ],
+        "cap_side_lip_radial_bounds_mm": [
+          32.4,
+          35.4
+        ],
+        "old_bounds_mm": [
+          32.4,
+          33.0
+        ],
+        "added_volume_mm3": 79.9606,
+        "cap_removal_samples": 7,
+        "knee_servo_slide_samples": 12
+      }
+    ],
+    "notes": "Draft review only; no new print export or ZIP on user request."
+  },
+  "pending_print_export": {
+    "reason": "User requested no ZIP yet; CAD-only review; existing Print_Draft and Print_Draft.zip remain at preceding verified revision.",
+    "last_print_source_sha256": "2ad65733dc453527c89c408e4792dc2d227fbd0243b479d00ffc27b13ae55c8d",
+    "current_draft_sha256": "7958afee0d31da0fee0c3565625107622c2905c46a73896973e570cb242b7e5c"
+  }
+}

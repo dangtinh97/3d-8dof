@@ -1,0 +1,82 @@
+{
+  "source": "Draft.FCStd",
+  "source_sha256": "7958afee0d31da0fee0c3565625107622c2905c46a73896973e570cb242b7e5c",
+  "prior_source_sha256": "2ad65733dc453527c89c408e4792dc2d227fbd0243b479d00ffc27b13ae55c8d",
+  "status": "CAD review only; Print_Draft and Print_Draft.zip NOT regenerated",
+  "parts": [
+    {
+      "part": "FLCoxa",
+      "lip_mm": [
+        3.0,
+        3.0
+      ],
+      "new_material_mm3": 79.9606,
+      "brep_valid": true,
+      "tessellation_closed": true,
+      "cap_removal_samples": 7,
+      "knee_case_slide_samples": 12
+    },
+    {
+      "part": "FRCoxa",
+      "lip_mm": [
+        3.0,
+        3.0
+      ],
+      "new_material_mm3": 79.9606,
+      "brep_valid": true,
+      "tessellation_closed": true,
+      "cap_removal_samples": 7,
+      "knee_case_slide_samples": 12
+    },
+    {
+      "part": "RLCoxa",
+      "lip_mm": [
+        3.0,
+        3.0
+      ],
+      "new_material_mm3": 79.9606,
+      "brep_valid": true,
+      "tessellation_closed": true,
+      "cap_removal_samples": 7,
+      "knee_case_slide_samples": 12
+    },
+    {
+      "part": "RRCoxa",
+      "lip_mm": [
+        3.0,
+        3.0
+      ],
+      "new_material_mm3": 79.9606,
+      "brep_valid": true,
+      "tessellation_closed": true,
+      "cap_removal_samples": 7,
+      "knee_case_slide_samples": 12
+    }
+  ],
+  "poses": [
+    {
+      "pose": "neutral",
+      "added_material_overlaps": []
+    },
+    {
+      "pose": "yaw_positive",
+      "added_material_overlaps": []
+    },
+    {
+      "pose": "yaw_negative",
+      "added_material_overlaps": []
+    },
+    {
+      "pose": "pitch_lift",
+      "added_material_overlaps": []
+    },
+    {
+      "pose": "pitch_lower",
+      "added_material_overlaps": []
+    },
+    {
+      "pose": "diagonal",
+      "added_material_overlaps": []
+    }
+  ]
+}

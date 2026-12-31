@@ -1,0 +1,146 @@
+{
+  "source": "Draft.FCStd",
+  "source_sha256": "7958afee0d31da0fee0c3565625107622c2905c46a73896973e570cb242b7e5c",
+  "folder": "print-v2",
+  "stl_count": 8,
+  "all_closed_connected": true,
+  "parts": [
+    {
+      "file": "05_FLCoxa.stl",
+      "part": "FLCoxa",
+      "size_mm": [
+        59.669,
+        59.669,
+        34.7
+      ],
+      "volume_cm3": 9.27443,
+      "mesh_volume_error_percent": 0.00035,
+      "closed": true,
+      "components": 1,
+      "sha256": "4ca915d9dc831795fd7bc1d863eab15aacb9ad7cb820f07b5a73a12511227a80",
+      "lip_mesh_mm": 3.0,
+      "horn_disk_and_rear_mm": [
+        3.5,
+        2.8
+      ]
+    },
+    {
+      "file": "06_FLTibia.stl",
+      "part": "FLTibia",
+      "size_mm": [
+        88.68,
+        30.678,
+        7.0
+      ],
+      "volume_cm3": 5.79919,
+      "mesh_volume_error_percent": 0.01193,
+      "closed": true,
+      "components": 1,
+      "sha256": "813936ef24011226d8b376ca6f6aedbdc089947f8a7f2e76c072789eadc6f4cd",
+      "web_mesh_mm": 3.6
+    },
+    {
+      "file": "09_FRCoxa.stl",
+      "part": "FRCoxa",
+      "size_mm": [
+        59.669,
+        59.669,
+        34.7
+      ],
+      "volume_cm3": 9.27443,
+      "mesh_volume_error_percent": 0.00016,
+      "closed": true,
+      "components": 1,
+      "sha256": "f73ead7cc6da8806aa11a72884d18a94ed20e57fca837c07178fdd1c3a9008bb",
+      "lip_mesh_mm": 3.0,
+      "horn_disk_and_rear_mm": [
+        3.5,
+        2.8
+      ]
+    },
+    {
+      "file": "10_FRTibia.stl",
+      "part": "FRTibia",
+      "size_mm": [
+        88.68,
+        30.678,
+        7.0
+      ],
+      "volume_cm3": 5.79919,
+      "mesh_volume_error_percent": 0.01191,
+      "closed": true,
+      "components": 1,
+      "sha256": "365253e7d141af2c024bc482d87bc1eacb9f6945dc7d3d073078fbb64e42c9c1",
+      "web_mesh_mm": 3.6
+    },
+    {
+      "file": "13_RLCoxa.stl",
+      "part": "RLCoxa",
+      "size_mm": [
+        59.669,
+        59.669,
+        34.7
+      ],
+      "volume_cm3": 9.27443,
+      "mesh_volume_error_percent": 0.0011,
+      "closed": true,
+      "components": 1,
+      "sha256": "e8a889c73040fc537513f94f4693417198cb6c9f5aa0e118e192ded667e47e1c",
+      "lip_mesh_mm": 3.0,
+      "horn_disk_and_rear_mm": [
+        3.5,
+        2.8
+      ]
+    },
+    {
+      "file": "14_RLTibia.stl",
+      "part": "RLTibia",
+      "size_mm": [
+        88.68,
+        30.678,
+        7.0
+      ],
+      "volume_cm3": 5.79919,
+      "mesh_volume_error_percent": 0.01193,
+      "closed": true,
+      "components": 1,
+      "sha256": "cb708a34ae8eec7111b5f105bc3bb806901703619c5bbf864bd9b5d2e0e2d7c1",
+      "web_mesh_mm": 3.6
+    },
+    {
+      "file": "17_RRCoxa.stl",
+      "part": "RRCoxa",
+      "size_mm": [
+        59.669,
+        59.669,
+        34.7
+      ],
+      "volume_cm3": 9.27443,
+      "mesh_volume_error_percent": 0.00097,
+      "closed": true,
+      "components": 1,
+      "sha256": "522d47888b62b934d715340793eecbccc1b37c57bb7681e487c08cd7a1c2a231",
+      "lip_mesh_mm": 3.0,
+      "horn_disk_and_rear_mm": [
+        3.5,
+        2.8
+      ]
+    },
+    {
+      "file": "18_RRTibia.stl",
+      "part": "RRTibia",
+      "size_mm": [
+        88.68,
+        30.678,
+        7.0
+      ],
+      "volume_cm3": 5.79919,
+      "mesh_volume_error_percent": 0.01007,
+      "closed": true,
+      "components": 1,
+      "sha256": "b424287fd0f6c322225b394bc0661292f700d92176613b709a2adb004bd7eae3",
+      "web_mesh_mm": 3.6
+    }
+  ],
+  "excluded": "All caps, hardware and body parts; use existing parts. No ZIP created."
+}

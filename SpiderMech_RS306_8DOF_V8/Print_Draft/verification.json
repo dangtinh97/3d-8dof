@@ -1,215 +1,1241 @@
 {
   "source": "Draft.FCStd",
-  "sha256": "4467857c57b2d3a72e703bcf2e573a3e6e904a950191293fc23aca357473c961",
-  "units": "mm",
-  "files": [
+  "source_sha256": "2ad65733dc453527c89c408e4792dc2d227fbd0243b479d00ffc27b13ae55c8d",
+  "pockets": [
+    {
+      "part": "FLCoxa",
+      "diameter_mm": 21.0,
+      "depth_mm": 2.0,
+      "pcd_mm": 14.0,
+      "floor_thickness_mm": 1.5,
+      "mesh_diameter_min_mm": 20.99581
+    },
+    {
+      "part": "FLTibia",
+      "diameter_mm": 21.0,
+      "depth_mm": 2.0,
+      "pcd_mm": 14.0,
+      "floor_thickness_mm": 5.0,
+      "mesh_diameter_min_mm": 20.99585
+    },
+    {
+      "part": "FRCoxa",
+      "diameter_mm": 21.0,
+      "depth_mm": 2.0,
+      "pcd_mm": 14.0,
+      "floor_thickness_mm": 1.5,
+      "mesh_diameter_min_mm": 20.99581
+    },
+    {
+      "part": "FRTibia",
+      "diameter_mm": 21.0,
+      "depth_mm": 2.0,
+      "pcd_mm": 14.0,
+      "floor_thickness_mm": 5.0,
+      "mesh_diameter_min_mm": 20.99585
+    },
+    {
+      "part": "RLCoxa",
+      "diameter_mm": 21.0,
+      "depth_mm": 2.0,
+      "pcd_mm": 14.0,
+      "floor_thickness_mm": 1.5,
+      "mesh_diameter_min_mm": 20.99585
+    },
+    {
+      "part": "RLTibia",
+      "diameter_mm": 21.0,
+      "depth_mm": 2.0,
+      "pcd_mm": 14.0,
+      "floor_thickness_mm": 5.0,
+      "mesh_diameter_min_mm": 20.99584
+    },
+    {
+      "part": "RRCoxa",
+      "diameter_mm": 21.0,
+      "depth_mm": 2.0,
+      "pcd_mm": 14.0,
+      "floor_thickness_mm": 1.5,
+      "mesh_diameter_min_mm": 20.99584
+    },
+    {
+      "part": "RRTibia",
+      "diameter_mm": 21.0,
+      "depth_mm": 2.0,
+      "pcd_mm": 14.0,
+      "floor_thickness_mm": 5.0,
+      "mesh_diameter_min_mm": 20.99584
+    }
+  ],
+  "thin_tibia_checks": [
+    {
+      "part": "FLTibia",
+      "mesh_body_thickness_mm": 3.6,
+      "horn_disk_preserved": true,
+      "center_slab_preserved": true,
+      "volume_difference_from_prior_cm3": 0.0
+    },
+    {
+      "part": "FRTibia",
+      "mesh_body_thickness_mm": 3.6,
+      "horn_disk_preserved": true,
+      "center_slab_preserved": true,
+      "volume_difference_from_prior_cm3": 0.0
+    },
+    {
+      "part": "RLTibia",
+      "mesh_body_thickness_mm": 3.6,
+      "horn_disk_preserved": true,
+      "center_slab_preserved": true,
+      "volume_difference_from_prior_cm3": 0.0
+    },
+    {
+      "part": "RRTibia",
+      "mesh_body_thickness_mm": 3.6,
+      "horn_disk_preserved": true,
+      "center_slab_preserved": true,
+      "volume_difference_from_prior_cm3": 0.0
+    }
+  ],
+  "coxa_checks": [
+    {
+      "part": "FLCoxa",
+      "web_mm": 3.6,
+      "disk_mm": 3.5,
+      "floor_mm": 1.5,
+      "rear_mm": 2.8,
+      "rear_tip_outer_diameter_mm": 12.0,
+      "rear_inner_datum_mm": -11.5
+    },
+    {
+      "part": "FRCoxa",
+      "web_mm": 3.6,
+      "disk_mm": 3.5,
+      "floor_mm": 1.5,
+      "rear_mm": 2.8,
+      "rear_tip_outer_diameter_mm": 12.0,
+      "rear_inner_datum_mm": -11.5
+    },
+    {
+      "part": "RLCoxa",
+      "web_mm": 3.6,
+      "disk_mm": 3.5,
+      "floor_mm": 1.5,
+      "rear_mm": 2.8,
+      "rear_tip_outer_diameter_mm": 12.0,
+      "rear_inner_datum_mm": -11.5
+    },
+    {
+      "part": "RRCoxa",
+      "web_mm": 3.6,
+      "disk_mm": 3.5,
+      "floor_mm": 1.5,
+      "rear_mm": 2.8,
+      "rear_tip_outer_diameter_mm": 12.0,
+      "rear_inner_datum_mm": -11.5
+    }
+  ],
+  "cap_checks": [
+    {
+      "part": "FLCoxaNoseCap",
+      "mesh_length_mm": 30.0,
+      "mesh_thickness_mm": 3.2,
+      "end_ligament_mm": 2.3,
+      "full_flat_head_bearing_mm": 4.2,
+      "removal_samples": [
+        {
+          "offset_mm": 0,
+          "overlaps": []
+        },
+        {
+          "offset_mm": 0.5,
+          "overlaps": []
+        },
+        {
+          "offset_mm": 1,
+          "overlaps": []
+        },
+        {
+          "offset_mm": 2,
+          "overlaps": []
+        },
+        {
+          "offset_mm": 4,
+          "overlaps": []
+        },
+        {
+          "offset_mm": 6,
+          "overlaps": []
+        },
+        {
+          "offset_mm": 10,
+          "overlaps": []
+        }
+      ]
+    },
+    {
+      "part": "FRCoxaNoseCap",
+      "mesh_length_mm": 30.0,
+      "mesh_thickness_mm": 3.2,
+      "end_ligament_mm": 2.3,
+      "full_flat_head_bearing_mm": 4.2,
+      "removal_samples": [
+        {
+          "offset_mm": 0,
+          "overlaps": []
+        },
+        {
+          "offset_mm": 0.5,
+          "overlaps": []
+        },
+        {
+          "offset_mm": 1,
+          "overlaps": []
+        },
+        {
+          "offset_mm": 2,
+          "overlaps": []
+        },
+        {
+          "offset_mm": 4,
+          "overlaps": []
+        },
+        {
+          "offset_mm": 6,
+          "overlaps": []
+        },
+        {
+          "offset_mm": 10,
+          "overlaps": []
+        }
+      ]
+    },
+    {
+      "part": "RLCoxaNoseCap",
+      "mesh_length_mm": 30.0,
+      "mesh_thickness_mm": 3.2,
+      "end_ligament_mm": 2.3,
+      "full_flat_head_bearing_mm": 4.2,
+      "removal_samples": [
+        {
+          "offset_mm": 0,
+          "overlaps": []
+        },
+        {
+          "offset_mm": 0.5,
+          "overlaps": []
+        },
+        {
+          "offset_mm": 1,
+          "overlaps": []
+        },
+        {
+          "offset_mm": 2,
+          "overlaps": []
+        },
+        {
+          "offset_mm": 4,
+          "overlaps": []
+        },
+        {
+          "offset_mm": 6,
+          "overlaps": []
+        },
+        {
+          "offset_mm": 10,
+          "overlaps": []
+        }
+      ]
+    },
+    {
+      "part": "RRCoxaNoseCap",
+      "mesh_length_mm": 30.0,
+      "mesh_thickness_mm": 3.2,
+      "end_ligament_mm": 2.3,
+      "full_flat_head_bearing_mm": 4.2,
+      "removal_samples": [
+        {
+          "offset_mm": 0,
+          "overlaps": []
+        },
+        {
+          "offset_mm": 0.5,
+          "overlaps": []
+        },
+        {
+          "offset_mm": 1,
+          "overlaps": []
+        },
+        {
+          "offset_mm": 2,
+          "overlaps": []
+        },
+        {
+          "offset_mm": 4,
+          "overlaps": []
+        },
+        {
+          "offset_mm": 6,
+          "overlaps": []
+        },
+        {
+          "offset_mm": 10,
+          "overlaps": []
+        }
+      ]
+    }
+  ],
+  "reinforced_checks": [
+    {
+      "part": "FLCoxa",
+      "tab_tip_mesh_mm": [
+        2.5,
+        2.5
+      ],
+      "crown_gap_mm": 0,
+      "root_radial_coverage_mm": 5.5,
+      "new_material_mm3": 102.32427,
+      "knee_slide": [
+        {
+          "offset_mm": 0,
+          "new_material_overlaps": []
+        },
+        {
+          "offset_mm": 0.5,
+          "new_material_overlaps": []
+        },
+        {
+          "offset_mm": 1,
+          "new_material_overlaps": []
+        },
+        {
+          "offset_mm": 2,
+          "new_material_overlaps": []
+        },
+        {
+          "offset_mm": 4,
+          "new_material_overlaps": []
+        },
+        {
+          "offset_mm": 6,
+          "new_material_overlaps": []
+        },
+        {
+          "offset_mm": 8,
+          "new_material_overlaps": []
+        },
+        {
+          "offset_mm": 10,
+          "new_material_overlaps": []
+        },
+        {
+          "offset_mm": 15,
+          "new_material_overlaps": []
+        },
+        {
+          "offset_mm": 20,
+          "new_material_overlaps": []
+        },
+        {
+          "offset_mm": 25,
+          "new_material_overlaps": []
+        },
+        {
+          "offset_mm": 30,
+          "new_material_overlaps": []
+        }
+      ]
+    },
+    {
+      "part": "FRCoxa",
+      "tab_tip_mesh_mm": [
+        2.5,
+        2.5
+      ],
+      "crown_gap_mm": 0,
+      "root_radial_coverage_mm": 5.5,
+      "new_material_mm3": 102.32427,
+      "knee_slide": [
+        {
+          "offset_mm": 0,
+          "new_material_overlaps": []
+        },
+        {
+          "offset_mm": 0.5,
+          "new_material_overlaps": []
+        },
+        {
+          "offset_mm": 1,
+          "new_material_overlaps": []
+        },
+        {
+          "offset_mm": 2,
+          "new_material_overlaps": []
+        },
+        {
+          "offset_mm": 4,
+          "new_material_overlaps": []
+        },
+        {
+          "offset_mm": 6,
+          "new_material_overlaps": []
+        },
+        {
+          "offset_mm": 8,
+          "new_material_overlaps": []
+        },
+        {
+          "offset_mm": 10,
+          "new_material_overlaps": []
+        },
+        {
+          "offset_mm": 15,
+          "new_material_overlaps": []
+        },
+        {
+          "offset_mm": 20,
+          "new_material_overlaps": []
+        },
+        {
+          "offset_mm": 25,
+          "new_material_overlaps": []
+        },
+        {
+          "offset_mm": 30,
+          "new_material_overlaps": []
+        }
+      ]
+    },
+    {
+      "part": "RLCoxa",
+      "tab_tip_mesh_mm": [
+        2.5,
+        2.5
+      ],
+      "crown_gap_mm": 0,
+      "root_radial_coverage_mm": 5.5,
+      "new_material_mm3": 102.32427,
+      "knee_slide": [
+        {
+          "offset_mm": 0,
+          "new_material_overlaps": []
+        },
+        {
+          "offset_mm": 0.5,
+          "new_material_overlaps": []
+        },
+        {
+          "offset_mm": 1,
+          "new_material_overlaps": []
+        },
+        {
+          "offset_mm": 2,
+          "new_material_overlaps": []
+        },
+        {
+          "offset_mm": 4,
+          "new_material_overlaps": []
+        },
+        {
+          "offset_mm": 6,
+          "new_material_overlaps": []
+        },
+        {
+          "offset_mm": 8,
+          "new_material_overlaps": []
+        },
+        {
+          "offset_mm": 10,
+          "new_material_overlaps": []
+        },
+        {
+          "offset_mm": 15,
+          "new_material_overlaps": []
+        },
+        {
+          "offset_mm": 20,
+          "new_material_overlaps": []
+        },
+        {
+          "offset_mm": 25,
+          "new_material_overlaps": []
+        },
+        {
+          "offset_mm": 30,
+          "new_material_overlaps": []
+        }
+      ]
+    },
+    {
+      "part": "RRCoxa",
+      "tab_tip_mesh_mm": [
+        2.5,
+        2.5
+      ],
+      "crown_gap_mm": 0,
+      "root_radial_coverage_mm": 5.5,
+      "new_material_mm3": 102.32427,
+      "knee_slide": [
+        {
+          "offset_mm": 0,
+          "new_material_overlaps": []
+        },
+        {
+          "offset_mm": 0.5,
+          "new_material_overlaps": []
+        },
+        {
+          "offset_mm": 1,
+          "new_material_overlaps": []
+        },
+        {
+          "offset_mm": 2,
+          "new_material_overlaps": []
+        },
+        {
+          "offset_mm": 4,
+          "new_material_overlaps": []
+        },
+        {
+          "offset_mm": 6,
+          "new_material_overlaps": []
+        },
+        {
+          "offset_mm": 8,
+          "new_material_overlaps": []
+        },
+        {
+          "offset_mm": 10,
+          "new_material_overlaps": []
+        },
+        {
+          "offset_mm": 15,
+          "new_material_overlaps": []
+        },
+        {
+          "offset_mm": 20,
+          "new_material_overlaps": []
+        },
+        {
+          "offset_mm": 25,
+          "new_material_overlaps": []
+        },
+        {
+          "offset_mm": 30,
+          "new_material_overlaps": []
+        }
+      ]
+    }
+  ],
+  "poses": [
+    {
+      "name": "neutral",
+      "angles_deg": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "overlaps_with_prior_mm3": [],
+      "new_or_increased_hits": []
+    },
+    {
+      "name": "yaw_positive",
+      "angles_deg": [
+        20,
+        0,
+        20,
+        0,
+        20,
+        0,
+        20,
+        0
+      ],
+      "overlaps_with_prior_mm3": [],
+      "new_or_increased_hits": []
+    },
+    {
+      "name": "yaw_negative",
+      "angles_deg": [
+        -20,
+        0,
+        -20,
+        0,
+        -20,
+        0,
+        -20,
+        0
+      ],
+      "overlaps_with_prior_mm3": [],
+      "new_or_increased_hits": []
+    },
+    {
+      "name": "pitch_lift",
+      "angles_deg": [
+        0,
+        -20,
+        0,
+        20,
+        0,
+        20,
+        0,
+        -20
+      ],
+      "overlaps_with_prior_mm3": [],
+      "new_or_increased_hits": []
+    },
+    {
+      "name": "pitch_lower",
+      "angles_deg": [
+        0,
+        20,
+        0,
+        -20,
+        0,
+        -20,
+        0,
+        20
+      ],
+      "overlaps_with_prior_mm3": [],
+      "new_or_increased_hits": []
+    },
+    {
+      "name": "diagonal",
+      "angles_deg": [
+        20,
+        -20,
+        0,
+        0,
+        0,
+        0,
+        -20,
+        -20
+      ],
+      "overlaps_with_prior_mm3": [],
+      "new_or_increased_hits": []
+    }
+  ],
+  "assembly_slide": [
+    {
+      "part": "FLCoxa",
+      "samples": [
+        {
+          "offset_mm": 30,
+          "overlaps_mm3": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "offset_mm": 25,
+          "overlaps_mm3": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "offset_mm": 20,
+          "overlaps_mm3": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "offset_mm": 15,
+          "overlaps_mm3": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "offset_mm": 10,
+          "overlaps_mm3": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "offset_mm": 8,
+          "overlaps_mm3": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "offset_mm": 6,
+          "overlaps_mm3": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "offset_mm": 4,
+          "overlaps_mm3": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "offset_mm": 2,
+          "overlaps_mm3": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "offset_mm": 1,
+          "overlaps_mm3": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "offset_mm": 0,
+          "overlaps_mm3": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        }
+      ]
+    },
+    {
+      "part": "FRCoxa",
+      "samples": [
+        {
+          "offset_mm": 30,
+          "overlaps_mm3": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "offset_mm": 25,
+          "overlaps_mm3": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "offset_mm": 20,
+          "overlaps_mm3": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "offset_mm": 15,
+          "overlaps_mm3": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "offset_mm": 10,
+          "overlaps_mm3": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "offset_mm": 8,
+          "overlaps_mm3": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "offset_mm": 6,
+          "overlaps_mm3": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "offset_mm": 4,
+          "overlaps_mm3": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "offset_mm": 2,
+          "overlaps_mm3": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "offset_mm": 1,
+          "overlaps_mm3": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "offset_mm": 0,
+          "overlaps_mm3": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        }
+      ]
+    },
+    {
+      "part": "RLCoxa",
+      "samples": [
+        {
+          "offset_mm": 30,
+          "overlaps_mm3": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "offset_mm": 25,
+          "overlaps_mm3": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "offset_mm": 20,
+          "overlaps_mm3": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "offset_mm": 15,
+          "overlaps_mm3": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "offset_mm": 10,
+          "overlaps_mm3": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "offset_mm": 8,
+          "overlaps_mm3": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "offset_mm": 6,
+          "overlaps_mm3": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "offset_mm": 4,
+          "overlaps_mm3": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "offset_mm": 2,
+          "overlaps_mm3": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "offset_mm": 1,
+          "overlaps_mm3": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "offset_mm": 0,
+          "overlaps_mm3": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        }
+      ]
+    },
+    {
+      "part": "RRCoxa",
+      "samples": [
+        {
+          "offset_mm": 30,
+          "overlaps_mm3": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "offset_mm": 25,
+          "overlaps_mm3": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "offset_mm": 20,
+          "overlaps_mm3": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "offset_mm": 15,
+          "overlaps_mm3": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "offset_mm": 10,
+          "overlaps_mm3": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "offset_mm": 8,
+          "overlaps_mm3": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "offset_mm": 6,
+          "overlaps_mm3": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "offset_mm": 4,
+          "overlaps_mm3": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "offset_mm": 2,
+          "overlaps_mm3": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "offset_mm": 1,
+          "overlaps_mm3": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "offset_mm": 0,
+          "overlaps_mm3": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        }
+      ]
+    }
+  ],
+  "stl_count": 21,
+  "all_closed_connected": true,
+  "fit_coupon_min_mesh_diameter_mm": 20.99585,
+  "parts": [
     {
       "file": "01_BaseChassis.stl",
-      "part": "BaseChassis",
-      "qty": 1,
-      "bounds_mm": [
-        115.04,
-        93.04,
+      "facets": 26548,
+      "size_mm": [
+        115.03,
+        93.03,
         28.1
       ],
-      "solid_cm3": 21.188,
-      "mesh_cm3": 21.187,
-      "volume_difference_pct": 0.005,
-      "facets": 10484,
-      "watertight": true,
-      "orientation": "Horizontal; support central plate and smooth rear pockets; preserve spring clip tips.",
-      "sha256": "d82b61b2b6c3ed03c80cdaa6d17c0d48d298c3d60b7c9d16a04a3f81433b4079"
+      "closed": true,
+      "components": 1,
+      "volume_error_percent": 0.001
     },
     {
       "file": "02_BatteryTray.stl",
-      "part": "BatteryTray",
-      "qty": 1,
-      "bounds_mm": [
+      "facets": 9236,
+      "size_mm": [
         76.0,
-        58.5,
+        58.49,
         8.2
       ],
-      "solid_cm3": 10.949,
-      "mesh_cm3": 10.949,
-      "volume_difference_pct": 0.002,
-      "facets": 8236,
-      "watertight": true,
-      "orientation": "Bottom face on bed; no support expected except if slicer detects an overhang.",
-      "sha256": "0ac2265a5130143ca7917ecdf1016900f9667dc95527330702f5f0869089799d"
+      "closed": true,
+      "components": 1,
+      "volume_error_percent": 0.003
     },
     {
       "file": "03_PowerBusShelf.stl",
-      "part": "PowerBusShelf",
-      "qty": 1,
-      "bounds_mm": [
+      "facets": 4736,
+      "size_mm": [
         34.0,
         30.0,
         24.0
       ],
-      "solid_cm3": 5.197,
-      "mesh_cm3": 5.196,
-      "volume_difference_pct": 0.013,
-      "facets": 4392,
-      "watertight": true,
-      "orientation": "Shelf top face on bed; posts point upward.",
-      "sha256": "258b973efa58760757dfc0da4ad9c3d7c0f745f77166d003a0bb1e843a3c3fea"
+      "closed": true,
+      "components": 1,
+      "volume_error_percent": 0.013
     },
     {
       "file": "04_ScreenMount.stl",
-      "part": "ScreenMount",
-      "qty": 1,
-      "bounds_mm": [
-        64.0,
+      "facets": 6568,
+      "size_mm": [
+        33.12,
         88.0,
-        28.2
+        63.2
       ],
-      "solid_cm3": 11.573,
-      "mesh_cm3": 11.572,
-      "volume_difference_pct": 0.008,
-      "facets": 6136,
-      "watertight": true,
-      "orientation": "Back of display ring facing down; operator check supports for gussets/foot.",
-      "sha256": "f88d7503e479ee90dcfa5c33a19fb90af2816bd58f4761717cc7c345732a2358"
+      "closed": true,
+      "components": 1,
+      "volume_error_percent": 0.007
     },
     {
       "file": "05_FLCoxa.stl",
-      "part": "FLCoxa",
-      "qty": 1,
-      "bounds_mm": [
-        47.44,
-        47.44,
+      "facets": 13762,
+      "size_mm": [
+        59.67,
+        59.67,
         34.7
       ],
-      "solid_cm3": 10.061,
-      "mesh_cm3": 10.06,
-      "volume_difference_pct": 0.01,
-      "facets": 6504,
-      "watertight": true,
-      "orientation": "Flat outer drive cheek down, horn recess faces up; support other cheek and cup.",
-      "sha256": "89cfbbaafc5b7a15586685382c6d1507a73cb22ffa4487ec8db7681d59eae415"
+      "closed": true,
+      "components": 1,
+      "volume_error_percent": 0.0004
     },
     {
       "file": "06_FLTibia.stl",
-      "part": "FLTibia",
-      "qty": 1,
-      "bounds_mm": [
+      "facets": 8586,
+      "size_mm": [
         88.68,
-        26.0,
-        6.5
+        30.68,
+        7.0
       ],
-      "solid_cm3": 7.73,
-      "mesh_cm3": 7.728,
-      "volume_difference_pct": 0.023,
-      "facets": 4276,
-      "watertight": true,
-      "orientation": "Flat outer face down, horn recess facing up; flat print.",
-      "sha256": "f768e6c4f348139d8ef738969a3ed637fb9d23450bc173f38a4bb7bd58180225"
+      "closed": true,
+      "components": 1,
+      "volume_error_percent": 0.012
     },
     {
-      "file": "07_FRCoxa.stl",
-      "part": "FRCoxa",
-      "qty": 1,
-      "bounds_mm": [
-        47.44,
-        47.44,
+      "file": "07_FLHipServoCap.stl",
+      "facets": 4366,
+      "size_mm": [
+        22.75,
+        22.75,
+        3.2
+      ],
+      "closed": true,
+      "components": 1,
+      "volume_error_percent": 0.029
+    },
+    {
+      "file": "08_FLCoxaNoseCap.stl",
+      "facets": 6970,
+      "size_mm": [
+        26.04,
+        26.04,
+        3.2
+      ],
+      "closed": true,
+      "components": 1,
+      "volume_error_percent": 0.0004
+    },
+    {
+      "file": "09_FRCoxa.stl",
+      "facets": 13782,
+      "size_mm": [
+        59.67,
+        59.67,
         34.7
       ],
-      "solid_cm3": 10.061,
-      "mesh_cm3": 10.06,
-      "volume_difference_pct": 0.01,
-      "facets": 6504,
-      "watertight": true,
-      "orientation": "Flat outer drive cheek down, horn recess faces up; support other cheek and cup.",
-      "sha256": "6df69784841224694075541f57bad402bc5a390d183e32d9f6c05cad255ddd55"
+      "closed": true,
+      "components": 1,
+      "volume_error_percent": 0.0003
     },
     {
-      "file": "08_FRTibia.stl",
-      "part": "FRTibia",
-      "qty": 1,
-      "bounds_mm": [
+      "file": "10_FRTibia.stl",
+      "facets": 8586,
+      "size_mm": [
         88.68,
-        26.0,
-        6.5
+        30.68,
+        7.0
       ],
-      "solid_cm3": 7.73,
-      "mesh_cm3": 7.728,
-      "volume_difference_pct": 0.023,
-      "facets": 4272,
-      "watertight": true,
-      "orientation": "Flat outer face down, horn recess facing up; flat print.",
-      "sha256": "d3f4bcbfe8bbffa03b6677d1b113aaf22b1850818c6ee7f78ffdb8d4548e03d9"
+      "closed": true,
+      "components": 1,
+      "volume_error_percent": 0.0119
     },
     {
-      "file": "09_RLCoxa.stl",
-      "part": "RLCoxa",
-      "qty": 1,
-      "bounds_mm": [
-        47.44,
-        47.44,
+      "file": "11_FRHipServoCap.stl",
+      "facets": 4360,
+      "size_mm": [
+        22.75,
+        22.75,
+        3.2
+      ],
+      "closed": true,
+      "components": 1,
+      "volume_error_percent": 0.029
+    },
+    {
+      "file": "12_FRCoxaNoseCap.stl",
+      "facets": 6970,
+      "size_mm": [
+        26.04,
+        26.04,
+        3.2
+      ],
+      "closed": true,
+      "components": 1,
+      "volume_error_percent": 0.0004
+    },
+    {
+      "file": "13_RLCoxa.stl",
+      "facets": 13760,
+      "size_mm": [
+        59.67,
+        59.67,
         34.7
       ],
-      "solid_cm3": 10.061,
-      "mesh_cm3": 10.06,
-      "volume_difference_pct": 0.01,
-      "facets": 6496,
-      "watertight": true,
-      "orientation": "Flat outer drive cheek down, horn recess faces up; support other cheek and cup.",
-      "sha256": "4c8afe589cb791234a5f05791baf21315106da1355e6df01e75b94617f57832b"
+      "closed": true,
+      "components": 1,
+      "volume_error_percent": 0.0011
     },
     {
-      "file": "10_RLTibia.stl",
-      "part": "RLTibia",
-      "qty": 1,
-      "bounds_mm": [
+      "file": "14_RLTibia.stl",
+      "facets": 8582,
+      "size_mm": [
         88.68,
-        26.0,
-        6.5
+        30.68,
+        7.0
       ],
-      "solid_cm3": 7.73,
-      "mesh_cm3": 7.728,
-      "volume_difference_pct": 0.023,
-      "facets": 4272,
-      "watertight": true,
-      "orientation": "Flat outer face down, horn recess facing up; flat print.",
-      "sha256": "0954c94e34855660664207eb1e8c254ec99bde900cfea2cb92a3f3e54769cd96"
+      "closed": true,
+      "components": 1,
+      "volume_error_percent": 0.012
     },
     {
-      "file": "11_RRCoxa.stl",
-      "part": "RRCoxa",
-      "qty": 1,
-      "bounds_mm": [
-        47.44,
-        47.44,
+      "file": "15_RLHipServoCap.stl",
+      "facets": 4564,
+      "size_mm": [
+        22.75,
+        22.75,
+        3.2
+      ],
+      "closed": true,
+      "components": 1,
+      "volume_error_percent": 0.026
+    },
+    {
+      "file": "16_RLCoxaNoseCap.stl",
+      "facets": 6970,
+      "size_mm": [
+        26.04,
+        26.04,
+        3.2
+      ],
+      "closed": true,
+      "components": 1,
+      "volume_error_percent": 0.0005
+    },
+    {
+      "file": "17_RRCoxa.stl",
+      "facets": 13760,
+      "size_mm": [
+        59.67,
+        59.67,
         34.7
       ],
-      "solid_cm3": 10.061,
-      "mesh_cm3": 10.06,
-      "volume_difference_pct": 0.01,
-      "facets": 6496,
-      "watertight": true,
-      "orientation": "Flat outer drive cheek down, horn recess faces up; support other cheek and cup.",
-      "sha256": "8919233e42332c73ba9b53cab7bc59dc7258f81e10d18775250d412ae2428591"
+      "closed": true,
+      "components": 1,
+      "volume_error_percent": 0.0012
     },
     {
-      "file": "12_RRTibia.stl",
-      "part": "RRTibia",
-      "qty": 1,
-      "bounds_mm": [
+      "file": "18_RRTibia.stl",
+      "facets": 8582,
+      "size_mm": [
         88.68,
-        26.0,
-        6.5
+        30.68,
+        7.0
       ],
-      "solid_cm3": 7.73,
-      "mesh_cm3": 7.728,
-      "volume_difference_pct": 0.023,
-      "facets": 4276,
-      "watertight": true,
-      "orientation": "Flat outer face down, horn recess facing up; flat print.",
-      "sha256": "8917cfa443f5fded7b1ca95a3b3cb0ddec2f23aa6ac63e389b4e26e23affbb5e"
+      "closed": true,
+      "components": 1,
+      "volume_error_percent": 0.0101
+    },
+    {
+      "file": "19_RRHipServoCap.stl",
+      "facets": 4598,
+      "size_mm": [
+        22.75,
+        22.75,
+        3.2
+      ],
+      "closed": true,
+      "components": 1,
+      "volume_error_percent": 0.026
+    },
+    {
+      "file": "20_RRCoxaNoseCap.stl",
+      "facets": 6970,
+      "size_mm": [
+        26.04,
+        26.04,
+        3.2
+      ],
+      "closed": true,
+      "components": 1,
+      "volume_error_percent": 0.0004
     }
-  ],
-  "total_quantity": 12,
-  "total_solid_cm3": 120.071,
-  "physical_validation": "Not performed. Sample fit before full production.",
-  "base_mount": "Four pairs of snappable arms with smooth screwless tail seats. Elastic snap, fatigue and strength not physically verified."
+  ]
 }

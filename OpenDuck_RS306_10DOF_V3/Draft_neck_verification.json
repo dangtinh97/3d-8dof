@@ -1,0 +1,53 @@
+{
+  "source": "Draft.FCStd",
+  "sha256": "de7ff2a792b0b2b3adc1c40733f615855295fe7847b7a6950237f157a264884e",
+  "valid_single_neck_brep": true,
+  "valid_closed_connected_head_plate": true,
+  "neck_bounds_mm": [
+    44.0,
+    41.0,
+    55.0
+  ],
+  "bearing_area_probe_mm2": 431.42,
+  "bolt_fit": [
+    {
+      "x": -16,
+      "y": -14.5,
+      "ok": true,
+      "nut": "NeckMount1Nut",
+      "nut_seat_overlap_mm3": 0.0
+    },
+    {
+      "x": -16,
+      "y": 14.5,
+      "ok": true,
+      "nut": "NeckMount2Nut",
+      "nut_seat_overlap_mm3": 0.0
+    },
+    {
+      "x": 16,
+      "y": -14.5,
+      "ok": true,
+      "nut": "NeckMount3Nut",
+      "nut_seat_overlap_mm3": 0.0
+    },
+    {
+      "x": 16,
+      "y": 14.5,
+      "ok": true,
+      "nut": "NeckMount4Nut",
+      "nut_seat_overlap_mm3": 0.0
+    }
+  ],
+  "base_driver_overlap_mm3": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+  ],
+  "cable_proxy_mm": [
+    12,
+    8
+  ],
+  "new_stls_closed_connected": true
+}

@@ -1,5 +1,5 @@
 RS306 10 DOF — DRAFT, đơn vị mm.
-45 chi tiết lắp ráp in riêng, 4 mẫu thử trong FitTests. Không scale.
+40 chi tiết lắp ráp in riêng, 4 mẫu thử trong FitTests. Không scale.
 ĐỪNG IN CẢ BỘ TRƯỚC KHI THỬ MẪU.
 Thử 01_ServoCradle, 02_ServoCap, 03_HornFace với phần cứng thật.
 Nắp bắt 2 vít M2 x 8 mỗi nắp, lỗ thông 2.2 mm, lỗ mồi 1.65 mm;
@@ -23,3 +23,22 @@ Kiểm tra thực tế trước khi in cả cụm chân.
 PETG thử khung: nozzle 0.4, layer 0.2, wall 4–5, infill 30–40%.
 TPU cho LTPUSole/RTPUSole. Hướng in và support phải kiểm tra ở slicer.
 Đây là bản thiết kế CAD thử nghiệm, chưa được kiểm chứng lắp thật hay đi bộ.
+
+Tối ưu 8 chi tiết vỏ: hốc nông ở mặt trong, giữ lỗ vít/gờ ghép/ngàm.
+Giảm thêm 14.099 cm3 CAD; vùng hốc mới dày danh nghĩa 1,8–2,0 mm.
+Không scale, thử 4 wall nozzle 0,4 mm, layer 0,2 mm; thử độ cứng và lắp thật.
+
+Bỏ anten và 2 gá anten; chỉ vỏ đầu đã vá kín. Bàn chân: má liền 5,5 mm, R11, bo chân gân R0,9, giữ 46 x 70 mm. Hai đế TPU mới khớp outline.
+Má liền tăng tiết diện; thử tải, mỏi, tiếp xúc sàn thật. Vít M3x10 đầu trụ danh nghĩa có đáy đầu vít ngang đáy TPU, cần kiểm tra vít thật không nhô.
+
+Cổ: mặt bích 44 × 41 mm, 4 vít M3×10 và 4 ê-cu M3, lỗ Ø3,3 mm;
+4 tay gia cường liền đáy đầu. Không dùng thanh kẹp và 2 spacer cũ.
+Lắp vỏ thân trên trước cổ; tháo cổ trước khi nhấc vỏ thân trên.
+Đặt ê-cu từ phía trong đầu, đưa vít từ dưới lên. Kiểm tra kích thước
+giắc/dây thật, độ ăn ren, đường vặn vít, độ cứng và hướng in.
+
+CHUẨN HORN CUỐI: horn OD danh nghĩa Ø20, thực đo Ø19,6, PCD Ø14 (4×M3).
+Cả 10 chi tiết truyền động dùng Ø21,0 × sâu 2,0 mm, 4 lỗ xuyên Ø3,3
+trên PCD Ø14, lỗ giữa Ø6, đĩa Ø25 (vành danh nghĩa 2 mm).
+Tăng vành về servo 0,5 mm, giữ mặt tì horn và đáy 4 mm.
+In trước FitTests/03_HornFace.stl mới; không scale. Đo fit/vít và thử tải thật.

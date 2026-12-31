@@ -1,13 +1,13 @@
 {
   "source": "Draft.FCStd",
-  "sha256": "4867267df75e786872741da1a9944e5db34ddcc66421fd54204aa9bc7a668532",
-  "objects": 157,
+  "sha256": "de7ff2a792b0b2b3adc1c40733f615855295fe7847b7a6950237f157a264884e",
+  "objects": 263,
   "servos": 10,
   "caps": 10,
   "valid_brep": true,
   "valid_shell": true,
-  "stl_count": 49,
-  "closed_stl_count": 49,
+  "stl_count": 44,
+  "closed_stl_count": 44,
   "poses": [
     {
       "name": "neutral",
@@ -37,6 +37,28 @@
           "RTPUSole",
           0.0,
           3.0
+        ]
+      ],
+      "intended_contacts": [
+        [
+          "NeckMount1Nut",
+          "ODM_head_bot_sheet",
+          "verified nut bearing face"
+        ],
+        [
+          "NeckMount2Nut",
+          "ODM_head_bot_sheet",
+          "verified nut bearing face"
+        ],
+        [
+          "NeckMount3Nut",
+          "ODM_head_bot_sheet",
+          "verified nut bearing face"
+        ],
+        [
+          "NeckMount4Nut",
+          "ODM_head_bot_sheet",
+          "verified nut bearing face"
         ]
       ]
     },
@@ -69,7 +91,8 @@
           5.8,
           8.8
         ]
-      ]
+      ],
+      "intended_contacts": []
     },
     {
       "name": "squat_reverse",
@@ -100,7 +123,8 @@
           5.8,
           8.8
         ]
-      ]
+      ],
+      "intended_contacts": []
     },
     {
       "name": "squat_30_60",
@@ -131,7 +155,8 @@
           12.9,
           15.9
         ]
-      ]
+      ],
+      "intended_contacts": []
     },
     {
       "name": "lift_one",
@@ -162,7 +187,8 @@
           0.0,
           3.0
         ]
-      ]
+      ],
+      "intended_contacts": []
     },
     {
       "name": "stride",
@@ -193,7 +219,8 @@
           10.9,
           13.9
         ]
-      ]
+      ],
+      "intended_contacts": []
     },
     {
       "name": "roll_20",
@@ -224,7 +251,8 @@
           15.1,
           33.7
         ]
-      ]
+      ],
+      "intended_contacts": []
     },
     {
       "name": "yaw_40",
@@ -255,7 +283,8 @@
           0.0,
           3.0
         ]
-      ]
+      ],
+      "intended_contacts": []
     },
     {
       "name": "hip_40",
@@ -286,7 +315,8 @@
           0.0,
           3.0
         ]
-      ]
+      ],
+      "intended_contacts": []
     },
     {
       "name": "knee_60",
@@ -317,7 +347,8 @@
           0.0,
           3.0
         ]
-      ]
+      ],
+      "intended_contacts": []
     },
     {
       "name": "ankle_35",
@@ -348,7 +379,8 @@
           0.0,
           3.0
         ]
-      ]
+      ],
+      "intended_contacts": []
     },
     {
       "name": "yaw_neg40",
@@ -379,7 +411,8 @@
           0.0,
           3.0
         ]
-      ]
+      ],
+      "intended_contacts": []
     },
     {
       "name": "ankle_neg35",
@@ -410,7 +443,8 @@
           0.0,
           3.0
         ]
-      ]
+      ],
+      "intended_contacts": []
     },
     {
       "name": "mirror_lift",
@@ -441,7 +475,8 @@
           9.0,
           12.0
         ]
-      ]
+      ],
+      "intended_contacts": []
     },
     {
       "name": "roll_neg20",
@@ -472,7 +507,8 @@
           -16.4,
           2.2
         ]
-      ]
+      ],
+      "intended_contacts": []
     },
     {
       "name": "mirror_yaw_40",
@@ -503,7 +539,8 @@
           0.0,
           3.0
         ]
-      ]
+      ],
+      "intended_contacts": []
     },
     {
       "name": "mirror_yaw_neg40",
@@ -534,7 +571,8 @@
           0.0,
           3.0
         ]
-      ]
+      ],
+      "intended_contacts": []
     },
     {
       "name": "mirror_ankle_35",
@@ -565,7 +603,8 @@
           -16.1,
           26.5
         ]
-      ]
+      ],
+      "intended_contacts": []
     },
     {
       "name": "mirror_ankle_neg35",
@@ -596,7 +635,8 @@
           -16.1,
           26.5
         ]
-      ]
+      ],
+      "intended_contacts": []
     }
   ],
   "assembly": [

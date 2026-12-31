@@ -13,6 +13,6 @@ for o in d.Objects:
   if o.TypeId=='Part::Feature':
    try:o.ViewObject.DisplayMode='Shaded'
    except Exception:pass
-  o.ViewObject.Visibility=True
+  o.ViewObject.Visibility=getattr(o,'VisualHidden','')!='true'
 G.activeDocument().activeView().viewAxonometric()
 G.activeDocument().activeView().fitAll()

@@ -5,19 +5,19 @@
       "size_mm": [
         47.0,
         34.0,
-        32.6
+        33.1
       ],
-      "volume_cm3": 7.902,
+      "volume_cm3": 7.886,
       "closed": true
     },
     {
       "file": "LRollPitch.stl",
       "size_mm": [
-        75.49,
+        75.5,
         34.7,
         44.8
       ],
-      "volume_cm3": 10.424,
+      "volume_cm3": 10.408,
       "closed": true
     },
     {
@@ -27,7 +27,7 @@
         26.2,
         49.7
       ],
-      "volume_cm3": 8.085,
+      "volume_cm3": 8.069,
       "closed": true
     },
     {
@@ -37,7 +37,7 @@
         26.2,
         49.7
       ],
-      "volume_cm3": 8.085,
+      "volume_cm3": 8.069,
       "closed": true
     },
     {
@@ -47,7 +47,7 @@
         70.0,
         31.5
       ],
-      "volume_cm3": 13.309,
+      "volume_cm3": 13.65,
       "closed": true
     },
     {
@@ -57,7 +57,7 @@
         70.0,
         3.0
       ],
-      "volume_cm3": 9.215,
+      "volume_cm3": 9.052,
       "closed": true
     },
     {
@@ -65,19 +65,19 @@
       "size_mm": [
         47.0,
         34.0,
-        32.6
+        33.1
       ],
-      "volume_cm3": 7.902,
+      "volume_cm3": 7.886,
       "closed": true
     },
     {
       "file": "RRollPitch.stl",
       "size_mm": [
-        75.49,
+        75.5,
         34.7,
         44.8
       ],
-      "volume_cm3": 10.421,
+      "volume_cm3": 10.405,
       "closed": true
     },
     {
@@ -87,7 +87,7 @@
         26.2,
         49.7
       ],
-      "volume_cm3": 8.085,
+      "volume_cm3": 8.069,
       "closed": true
     },
     {
@@ -97,7 +97,7 @@
         26.2,
         49.7
       ],
-      "volume_cm3": 8.085,
+      "volume_cm3": 8.069,
       "closed": true
     },
     {
@@ -107,7 +107,7 @@
         70.0,
         31.5
       ],
-      "volume_cm3": 13.309,
+      "volume_cm3": 13.65,
       "closed": true
     },
     {
@@ -117,7 +117,7 @@
         70.0,
         3.0
       ],
-      "volume_cm3": 9.215,
+      "volume_cm3": 9.052,
       "closed": true
     },
     {
@@ -153,41 +153,11 @@
     {
       "file": "FixedNeck.stl",
       "size_mm": [
-        114.0,
-        24.0,
+        44.0,
+        41.0,
         55.0
       ],
-      "volume_cm3": 13.854,
-      "closed": true
-    },
-    {
-      "file": "HeadClampUpper.stl",
-      "size_mm": [
-        114.0,
-        14.0,
-        3.6
-      ],
-      "volume_cm3": 5.656,
-      "closed": true
-    },
-    {
-      "file": "HeadClampSpacer1.stl",
-      "size_mm": [
-        6.99,
-        7.0,
-        2.4
-      ],
-      "volume_cm3": 0.072,
-      "closed": true
-    },
-    {
-      "file": "HeadClampSpacer2.stl",
-      "size_mm": [
-        6.99,
-        7.0,
-        2.4
-      ],
-      "volume_cm3": 0.072,
+      "volume_cm3": 11.743,
       "closed": true
     },
     {
@@ -197,7 +167,7 @@
         71.97,
         96.09
       ],
-      "volume_cm3": 16.664,
+      "volume_cm3": 16.116,
       "closed": true
     },
     {
@@ -207,7 +177,7 @@
         71.97,
         96.09
       ],
-      "volume_cm3": 16.488,
+      "volume_cm3": 15.941,
       "closed": true
     },
     {
@@ -317,7 +287,7 @@
         8.0,
         114.4
       ],
-      "volume_cm3": 39.825,
+      "volume_cm3": 34.251,
       "closed": true
     },
     {
@@ -327,7 +297,7 @@
         32.0,
         100.0
       ],
-      "volume_cm3": 27.295,
+      "volume_cm3": 26.639,
       "closed": true
     },
     {
@@ -337,7 +307,7 @@
         120.0,
         68.98
       ],
-      "volume_cm3": 35.193,
+      "volume_cm3": 34.37,
       "closed": true
     },
     {
@@ -347,7 +317,7 @@
         120.0,
         45.42
       ],
-      "volume_cm3": 34.189,
+      "volume_cm3": 33.384,
       "closed": true
     },
     {
@@ -367,7 +337,7 @@
         159.88,
         47.52
       ],
-      "volume_cm3": 81.502,
+      "volume_cm3": 79.616,
       "closed": true
     },
     {
@@ -375,29 +345,9 @@
       "size_mm": [
         153.29,
         155.04,
-        2.4
+        5.9
       ],
-      "volume_cm3": 33.746,
-      "closed": true
-    },
-    {
-      "file": "ODM_left_antenna_holder.stl",
-      "size_mm": [
-        16.01,
-        21.52,
-        33.36
-      ],
-      "volume_cm3": 1.502,
-      "closed": true
-    },
-    {
-      "file": "ODM_right_antenna_holder.stl",
-      "size_mm": [
-        16.01,
-        21.52,
-        33.36
-      ],
-      "volume_cm3": 1.502,
+      "volume_cm3": 36.041,
       "closed": true
     },
     {
@@ -763,7 +713,7 @@
     }
   ],
   "shell_removed_cm3": 3.602,
-  "volume_cm3": 507.077,
+  "volume_cm3": 487.846,
   "refinements": [
     {
       "part": "TrunkFrame",
@@ -4376,5 +4326,2758 @@
         "cover_clearance_mm": 0.709
       }
     ]
+  },
+  "decorative_shell_optimization": {
+    "prior_cad_sha256": "4867267df75e786872741da1a9944e5db34ddcc66421fd54204aa9bc7a668532",
+    "method": "shallow rounded interior pockets on measured planar regions; no external profile change",
+    "parts": [
+      {
+        "part": "ODM_head",
+        "old_cm3": 81.502,
+        "new_cm3": 79.161,
+        "removed_cm3": 2.341,
+        "brep_valid": true,
+        "connected_solid": true,
+        "closed_mesh": true,
+        "bounds_unchanged": true,
+        "pockets": [
+          {
+            "axis": 2,
+            "sign": -1,
+            "bounds_mm": [
+              -35.327,
+              35.173,
+              8.789000000000001,
+              58.789
+            ],
+            "target_skin_mm": 1.8,
+            "fit_min_skin_mm": 2.079
+          },
+          {
+            "axis": 2,
+            "sign": -1,
+            "bounds_mm": [
+              -51.327,
+              51.673,
+              -29.711,
+              -10.710999999999999
+            ],
+            "target_skin_mm": 1.8,
+            "fit_min_skin_mm": 2.08
+          },
+          {
+            "axis": 0,
+            "sign": 1,
+            "bounds_mm": [
+              4.673000000000002,
+              48.173,
+              237.289,
+              258.789
+            ],
+            "target_skin_mm": 1.8,
+            "fit_min_skin_mm": 2.066
+          },
+          {
+            "axis": 0,
+            "sign": 1,
+            "bounds_mm": [
+              -64.827,
+              -48.327,
+              240.289,
+              264.789
+            ],
+            "target_skin_mm": 1.8,
+            "fit_min_skin_mm": 2.08
+          },
+          {
+            "axis": 0,
+            "sign": -1,
+            "bounds_mm": [
+              -31.826999999999998,
+              47.173,
+              237.289,
+              259.289
+            ],
+            "target_skin_mm": 1.8,
+            "fit_min_skin_mm": 2.08
+          },
+          {
+            "axis": 0,
+            "sign": -1,
+            "bounds_mm": [
+              -64.827,
+              -48.327,
+              240.289,
+              264.789
+            ],
+            "target_skin_mm": 1.8,
+            "fit_min_skin_mm": 2.08
+          }
+        ]
+      },
+      {
+        "part": "ODM_head_bot_sheet",
+        "old_cm3": 33.746,
+        "new_cm3": 30.941,
+        "removed_cm3": 2.805,
+        "brep_valid": true,
+        "connected_solid": true,
+        "closed_mesh": true,
+        "bounds_unchanged": true,
+        "pockets": [
+          {
+            "axis": 2,
+            "sign": 1,
+            "bounds_mm": [
+              -48.827,
+              48.673,
+              -74.711,
+              -47.711
+            ],
+            "target_skin_mm": 1.8,
+            "fit_min_skin_mm": 2.4
+          },
+          {
+            "axis": 2,
+            "sign": 1,
+            "bounds_mm": [
+              -41.327,
+              -9.826999999999998,
+              44.789,
+              63.789
+            ],
+            "target_skin_mm": 1.8,
+            "fit_min_skin_mm": 2.4
+          },
+          {
+            "axis": 2,
+            "sign": 1,
+            "bounds_mm": [
+              9.673000000000002,
+              41.173,
+              44.789,
+              63.789
+            ],
+            "target_skin_mm": 1.8,
+            "fit_min_skin_mm": 2.4
+          },
+          {
+            "axis": 2,
+            "sign": 1,
+            "bounds_mm": [
+              44.173,
+              63.673,
+              -43.211,
+              -15.210999999999999
+            ],
+            "target_skin_mm": 1.8,
+            "fit_min_skin_mm": 2.4
+          },
+          {
+            "axis": 2,
+            "sign": 1,
+            "bounds_mm": [
+              -63.827,
+              -43.827,
+              -43.211,
+              -16.211
+            ],
+            "target_skin_mm": 1.8,
+            "fit_min_skin_mm": 2.4
+          }
+        ]
+      },
+      {
+        "part": "ODM_body_front",
+        "old_cm3": 39.825,
+        "new_cm3": 34.251,
+        "removed_cm3": 5.574,
+        "brep_valid": true,
+        "connected_solid": true,
+        "closed_mesh": true,
+        "bounds_unchanged": true,
+        "pockets": [
+          {
+            "axis": 1,
+            "sign": 1,
+            "bounds_mm": [
+              -29.826999999999998,
+              29.673000000000002,
+              104.789,
+              144.789
+            ],
+            "target_skin_mm": 2.0,
+            "fit_min_skin_mm": 3.2
+          },
+          {
+            "axis": 1,
+            "sign": 1,
+            "bounds_mm": [
+              -29.826999999999998,
+              29.673000000000002,
+              149.789,
+              189.789
+            ],
+            "target_skin_mm": 2.0,
+            "fit_min_skin_mm": 3.2
+          }
+        ]
+      },
+      {
+        "part": "ODM_body_back",
+        "old_cm3": 27.295,
+        "new_cm3": 26.639,
+        "removed_cm3": 0.656,
+        "brep_valid": true,
+        "connected_solid": true,
+        "closed_mesh": true,
+        "bounds_unchanged": true,
+        "pockets": [
+          {
+            "axis": 1,
+            "sign": -1,
+            "bounds_mm": [
+              -7.826999999999998,
+              7.673000000000002,
+              118.789,
+              160.289
+            ],
+            "target_skin_mm": 2.0,
+            "fit_min_skin_mm": 2.48
+          },
+          {
+            "axis": 1,
+            "sign": -1,
+            "bounds_mm": [
+              -37.327,
+              -23.826999999999998,
+              126.789,
+              144.789
+            ],
+            "target_skin_mm": 2.0,
+            "fit_min_skin_mm": 2.4
+          },
+          {
+            "axis": 1,
+            "sign": -1,
+            "bounds_mm": [
+              -37.327,
+              -23.826999999999998,
+              158.289,
+              173.789
+            ],
+            "target_skin_mm": 2.0,
+            "fit_min_skin_mm": 2.4
+          },
+          {
+            "axis": 1,
+            "sign": -1,
+            "bounds_mm": [
+              6.673000000000002,
+              17.173000000000002,
+              182.289,
+              197.289
+            ],
+            "target_skin_mm": 2.0,
+            "fit_min_skin_mm": 2.4
+          },
+          {
+            "axis": 1,
+            "sign": -1,
+            "bounds_mm": [
+              -15.826999999999998,
+              -6.826999999999998,
+              182.289,
+              197.289
+            ],
+            "target_skin_mm": 2.0,
+            "fit_min_skin_mm": 2.4
+          }
+        ]
+      },
+      {
+        "part": "ODM_body_middle_bottom",
+        "old_cm3": 35.193,
+        "new_cm3": 34.37,
+        "removed_cm3": 0.823,
+        "brep_valid": true,
+        "connected_solid": true,
+        "closed_mesh": true,
+        "bounds_unchanged": true,
+        "pockets": [
+          {
+            "axis": 2,
+            "sign": 1,
+            "bounds_mm": [
+              -26.826999999999998,
+              26.673000000000002,
+              46.789,
+              79.789
+            ],
+            "target_skin_mm": 1.8,
+            "fit_min_skin_mm": 2.16
+          },
+          {
+            "axis": 0,
+            "sign": 1,
+            "bounds_mm": [
+              60.173,
+              76.673,
+              130.289,
+              149.789
+            ],
+            "target_skin_mm": 1.8,
+            "fit_min_skin_mm": 2.16
+          },
+          {
+            "axis": 0,
+            "sign": -1,
+            "bounds_mm": [
+              59.173,
+              76.673,
+              131.789,
+              149.789
+            ],
+            "target_skin_mm": 1.8,
+            "fit_min_skin_mm": 2.16
+          }
+        ]
+      },
+      {
+        "part": "ODM_body_middle_top",
+        "old_cm3": 34.189,
+        "new_cm3": 33.384,
+        "removed_cm3": 0.805,
+        "brep_valid": true,
+        "connected_solid": true,
+        "closed_mesh": true,
+        "bounds_unchanged": true,
+        "pockets": [
+          {
+            "axis": 2,
+            "sign": -1,
+            "bounds_mm": [
+              -22.826999999999998,
+              22.673000000000002,
+              62.789,
+              79.789
+            ],
+            "target_skin_mm": 1.8,
+            "fit_min_skin_mm": 2.16
+          },
+          {
+            "axis": 0,
+            "sign": 1,
+            "bounds_mm": [
+              -14.827000000000002,
+              76.673,
+              174.289,
+              183.289
+            ],
+            "target_skin_mm": 1.8,
+            "fit_min_skin_mm": 2.16
+          },
+          {
+            "axis": 0,
+            "sign": -1,
+            "bounds_mm": [
+              -14.827000000000002,
+              76.673,
+              174.289,
+              183.289
+            ],
+            "target_skin_mm": 1.8,
+            "fit_min_skin_mm": 2.16
+          }
+        ]
+      },
+      {
+        "part": "LThighCover",
+        "old_cm3": 16.664,
+        "new_cm3": 16.116,
+        "removed_cm3": 0.548,
+        "brep_valid": true,
+        "connected_solid": true,
+        "closed_mesh": true,
+        "bounds_unchanged": true,
+        "pockets": [
+          {
+            "axis": 0,
+            "sign": -1,
+            "bounds_mm": [
+              -3.3270000000000017,
+              26.173,
+              114.289,
+              131.789
+            ],
+            "target_skin_mm": 1.8,
+            "fit_min_skin_mm": 2.4
+          },
+          {
+            "axis": 0,
+            "sign": -1,
+            "bounds_mm": [
+              12.172999999999998,
+              33.673,
+              65.789,
+              86.789
+            ],
+            "target_skin_mm": 1.8,
+            "fit_min_skin_mm": 2.4
+          }
+        ]
+      },
+      {
+        "part": "RThighCover",
+        "old_cm3": 16.488,
+        "new_cm3": 15.941,
+        "removed_cm3": 0.547,
+        "brep_valid": true,
+        "connected_solid": true,
+        "closed_mesh": true,
+        "bounds_unchanged": true,
+        "pockets": [
+          {
+            "axis": 0,
+            "sign": 1,
+            "bounds_mm": [
+              -3.3270000000000017,
+              26.173,
+              114.289,
+              131.789
+            ],
+            "target_skin_mm": 1.8,
+            "fit_min_skin_mm": 2.4
+          },
+          {
+            "axis": 0,
+            "sign": 1,
+            "bounds_mm": [
+              12.172999999999998,
+              33.673,
+              65.789,
+              86.789
+            ],
+            "target_skin_mm": 1.8,
+            "fit_min_skin_mm": 2.4
+          }
+        ]
+      }
+    ],
+    "total_removed_cm3": 14.099
+  },
+  "antenna_fastener_update": {
+    "prior_cad_sha256": "8b7ea10273a90a566a2ed40af05b497dbed41d3594055a26edd588a958f9833e",
+    "removed_objects": [
+      "LPassiveAntenna",
+      "RPassiveAntenna",
+      "ODM_left_antenna_holder",
+      "ODM_right_antenna_holder"
+    ],
+    "removed_print_parts": [
+      "ODM_left_antenna_holder.stl",
+      "ODM_right_antenna_holder.stl"
+    ],
+    "head_before_cm3": 79.161,
+    "head_after_cm3": 79.616,
+    "patch_added_cm3": 0.455,
+    "hidden_proxies": [
+      "L1CapScrewHead1",
+      "L1CapScrewHead2",
+      "L2CapScrewHead1",
+      "L2CapScrewHead2",
+      "L3CapScrewHead1",
+      "L3CapScrewHead2",
+      "L4CapScrewHead1",
+      "L4CapScrewHead2",
+      "L5CapScrewHead1",
+      "L5CapScrewHead2",
+      "R1CapScrewHead1",
+      "R1CapScrewHead2",
+      "R2CapScrewHead1",
+      "R2CapScrewHead2",
+      "R3CapScrewHead1",
+      "R3CapScrewHead2",
+      "R4CapScrewHead1",
+      "R4CapScrewHead2",
+      "R5CapScrewHead1",
+      "R5CapScrewHead2",
+      "LAnkleGuideBolt1",
+      "LAnkleGuideNut1",
+      "LAnkleGuideBolt2",
+      "LAnkleGuideNut2",
+      "RAnkleGuideBolt1",
+      "RAnkleGuideNut1",
+      "RAnkleGuideBolt2",
+      "RAnkleGuideNut2",
+      "L1HornScrewHead1",
+      "L1HornScrewHead2",
+      "L1HornScrewHead3",
+      "L1HornScrewHead4",
+      "L2HornScrewHead1",
+      "L2HornScrewHead2",
+      "L2HornScrewHead3",
+      "L2HornScrewHead4",
+      "L3HornScrewHead1",
+      "L3HornScrewHead2",
+      "L3HornScrewHead3",
+      "L3HornScrewHead4",
+      "L4HornScrewHead1",
+      "L4HornScrewHead2",
+      "L4HornScrewHead3",
+      "L4HornScrewHead4",
+      "L5HornScrewHead1",
+      "L5HornScrewHead2",
+      "L5HornScrewHead3",
+      "L5HornScrewHead4",
+      "R1HornScrewHead1",
+      "R1HornScrewHead2",
+      "R1HornScrewHead3",
+      "R1HornScrewHead4",
+      "R2HornScrewHead1",
+      "R2HornScrewHead2",
+      "R2HornScrewHead3",
+      "R2HornScrewHead4",
+      "R3HornScrewHead1",
+      "R3HornScrewHead2",
+      "R3HornScrewHead3",
+      "R3HornScrewHead4",
+      "R4HornScrewHead1",
+      "R4HornScrewHead2",
+      "R4HornScrewHead3",
+      "R4HornScrewHead4",
+      "R5HornScrewHead1",
+      "R5HornScrewHead2",
+      "R5HornScrewHead3",
+      "R5HornScrewHead4"
+    ],
+    "visuals": [
+      {
+        "proxy": "L1CapScrewHead1",
+        "component_id": "Screw_M2x8_Socket",
+        "head": "L1CapScrewHead1_Visual",
+        "thread": true,
+        "seat_mm": [
+          40.6,
+          35.5,
+          168.4
+        ],
+        "axis": [
+          1.0,
+          0.0,
+          2.220446049250313e-16
+        ]
+      },
+      {
+        "proxy": "L1CapScrewHead2",
+        "component_id": "Screw_M2x8_Socket",
+        "head": "L1CapScrewHead2_Visual",
+        "thread": true,
+        "seat_mm": [
+          40.6,
+          35.5,
+          139.6
+        ],
+        "axis": [
+          1.0,
+          0.0,
+          2.220446049250313e-16
+        ]
+      },
+      {
+        "proxy": "L2CapScrewHead1",
+        "component_id": "Screw_M2x8_Socket",
+        "head": "L2CapScrewHead1_Visual",
+        "thread": true,
+        "seat_mm": [
+          52.5,
+          -2.4000000000000004,
+          106.9
+        ],
+        "axis": [
+          0.0,
+          0.0,
+          -1.0
+        ]
+      },
+      {
+        "proxy": "L2CapScrewHead2",
+        "component_id": "Screw_M2x8_Socket",
+        "head": "L2CapScrewHead2_Visual",
+        "thread": true,
+        "seat_mm": [
+          52.5,
+          26.4,
+          106.9
+        ],
+        "axis": [
+          0.0,
+          0.0,
+          -1.0
+        ]
+      },
+      {
+        "proxy": "L3CapScrewHead1",
+        "component_id": "Screw_M2x8_Socket",
+        "head": "L3CapScrewHead1_Visual",
+        "thread": true,
+        "seat_mm": [
+          63.6,
+          -1.0999999999999996,
+          138.5
+        ],
+        "axis": [
+          0.0,
+          -1.0,
+          2.220446049250313e-16
+        ]
+      },
+      {
+        "proxy": "L3CapScrewHead2",
+        "component_id": "Screw_M2x8_Socket",
+        "head": "L3CapScrewHead2_Visual",
+        "thread": true,
+        "seat_mm": [
+          92.4,
+          -1.0999999999999996,
+          138.5
+        ],
+        "axis": [
+          0.0,
+          -1.0,
+          2.220446049250313e-16
+        ]
+      },
+      {
+        "proxy": "L4CapScrewHead1",
+        "component_id": "Screw_M2x8_Socket",
+        "head": "L4CapScrewHead1_Visual",
+        "thread": true,
+        "seat_mm": [
+          63.6,
+          -1.0999999999999996,
+          90.5
+        ],
+        "axis": [
+          0.0,
+          -1.0,
+          2.220446049250313e-16
+        ]
+      },
+      {
+        "proxy": "L4CapScrewHead2",
+        "component_id": "Screw_M2x8_Socket",
+        "head": "L4CapScrewHead2_Visual",
+        "thread": true,
+        "seat_mm": [
+          92.4,
+          -1.0999999999999996,
+          90.5
+        ],
+        "axis": [
+          0.0,
+          -1.0,
+          2.220446049250313e-16
+        ]
+      },
+      {
+        "proxy": "L5CapScrewHead1",
+        "component_id": "Screw_M2x8_Socket",
+        "head": "L5CapScrewHead1_Visual",
+        "thread": true,
+        "seat_mm": [
+          63.6,
+          -1.0999999999999996,
+          42.5
+        ],
+        "axis": [
+          0.0,
+          -1.0,
+          2.220446049250313e-16
+        ]
+      },
+      {
+        "proxy": "L5CapScrewHead2",
+        "component_id": "Screw_M2x8_Socket",
+        "head": "L5CapScrewHead2_Visual",
+        "thread": true,
+        "seat_mm": [
+          92.4,
+          -1.0999999999999996,
+          42.5
+        ],
+        "axis": [
+          0.0,
+          -1.0,
+          2.220446049250313e-16
+        ]
+      },
+      {
+        "proxy": "R1CapScrewHead1",
+        "component_id": "Screw_M2x8_Socket",
+        "head": "R1CapScrewHead1_Visual",
+        "thread": true,
+        "seat_mm": [
+          -40.6,
+          35.5,
+          168.4
+        ],
+        "axis": [
+          -1.0,
+          0.0,
+          2.220446049250313e-16
+        ]
+      },
+      {
+        "proxy": "R1CapScrewHead2",
+        "component_id": "Screw_M2x8_Socket",
+        "head": "R1CapScrewHead2_Visual",
+        "thread": true,
+        "seat_mm": [
+          -40.6,
+          35.5,
+          139.6
+        ],
+        "axis": [
+          -1.0,
+          0.0,
+          2.220446049250313e-16
+        ]
+      },
+      {
+        "proxy": "R2CapScrewHead1",
+        "component_id": "Screw_M2x8_Socket",
+        "head": "R2CapScrewHead1_Visual",
+        "thread": true,
+        "seat_mm": [
+          -52.5,
+          -2.4000000000000004,
+          106.9
+        ],
+        "axis": [
+          0.0,
+          0.0,
+          -1.0
+        ]
+      },
+      {
+        "proxy": "R2CapScrewHead2",
+        "component_id": "Screw_M2x8_Socket",
+        "head": "R2CapScrewHead2_Visual",
+        "thread": true,
+        "seat_mm": [
+          -52.5,
+          26.4,
+          106.9
+        ],
+        "axis": [
+          0.0,
+          0.0,
+          -1.0
+        ]
+      },
+      {
+        "proxy": "R3CapScrewHead1",
+        "component_id": "Screw_M2x8_Socket",
+        "head": "R3CapScrewHead1_Visual",
+        "thread": true,
+        "seat_mm": [
+          -63.6,
+          -1.0999999999999996,
+          138.5
+        ],
+        "axis": [
+          0.0,
+          -1.0,
+          2.220446049250313e-16
+        ]
+      },
+      {
+        "proxy": "R3CapScrewHead2",
+        "component_id": "Screw_M2x8_Socket",
+        "head": "R3CapScrewHead2_Visual",
+        "thread": true,
+        "seat_mm": [
+          -92.4,
+          -1.0999999999999996,
+          138.5
+        ],
+        "axis": [
+          0.0,
+          -1.0,
+          2.220446049250313e-16
+        ]
+      },
+      {
+        "proxy": "R4CapScrewHead1",
+        "component_id": "Screw_M2x8_Socket",
+        "head": "R4CapScrewHead1_Visual",
+        "thread": true,
+        "seat_mm": [
+          -63.6,
+          -1.0999999999999996,
+          90.5
+        ],
+        "axis": [
+          0.0,
+          -1.0,
+          2.220446049250313e-16
+        ]
+      },
+      {
+        "proxy": "R4CapScrewHead2",
+        "component_id": "Screw_M2x8_Socket",
+        "head": "R4CapScrewHead2_Visual",
+        "thread": true,
+        "seat_mm": [
+          -92.4,
+          -1.0999999999999996,
+          90.5
+        ],
+        "axis": [
+          0.0,
+          -1.0,
+          2.220446049250313e-16
+        ]
+      },
+      {
+        "proxy": "R5CapScrewHead1",
+        "component_id": "Screw_M2x8_Socket",
+        "head": "R5CapScrewHead1_Visual",
+        "thread": true,
+        "seat_mm": [
+          -63.6,
+          -1.0999999999999996,
+          42.5
+        ],
+        "axis": [
+          0.0,
+          -1.0,
+          2.220446049250313e-16
+        ]
+      },
+      {
+        "proxy": "R5CapScrewHead2",
+        "component_id": "Screw_M2x8_Socket",
+        "head": "R5CapScrewHead2_Visual",
+        "thread": true,
+        "seat_mm": [
+          -92.4,
+          -1.0999999999999996,
+          42.5
+        ],
+        "axis": [
+          0.0,
+          -1.0,
+          2.220446049250313e-16
+        ]
+      },
+      {
+        "proxy": "LAnkleGuideBolt1",
+        "component_id": "Screw_M3x10_Socket",
+        "head": "LAnkleGuideBolt1_Visual",
+        "thread": true,
+        "seat_mm": [
+          60.5,
+          -6.0,
+          3.0
+        ],
+        "axis": [
+          0.0,
+          0.0,
+          -1.0
+        ]
+      },
+      {
+        "proxy": "LAnkleGuideNut1",
+        "component_id": "Nut_M3_Hex",
+        "head": "LAnkleGuideNut1_Visual",
+        "thread": true,
+        "seat_mm": [
+          60.5,
+          -6.0,
+          9.4
+        ],
+        "axis": [
+          0,
+          0,
+          1
+        ]
+      },
+      {
+        "proxy": "LAnkleGuideBolt2",
+        "component_id": "Screw_M3x10_Socket",
+        "head": "LAnkleGuideBolt2_Visual",
+        "thread": true,
+        "seat_mm": [
+          60.5,
+          30.0,
+          3.0
+        ],
+        "axis": [
+          0.0,
+          0.0,
+          -1.0
+        ]
+      },
+      {
+        "proxy": "LAnkleGuideNut2",
+        "component_id": "Nut_M3_Hex",
+        "head": "LAnkleGuideNut2_Visual",
+        "thread": true,
+        "seat_mm": [
+          60.5,
+          30.0,
+          9.399999999999999
+        ],
+        "axis": [
+          0,
+          0,
+          1
+        ]
+      },
+      {
+        "proxy": "RAnkleGuideBolt1",
+        "component_id": "Screw_M3x10_Socket",
+        "head": "RAnkleGuideBolt1_Visual",
+        "thread": true,
+        "seat_mm": [
+          -60.5,
+          -6.0,
+          3.0
+        ],
+        "axis": [
+          0.0,
+          0.0,
+          -1.0
+        ]
+      },
+      {
+        "proxy": "RAnkleGuideNut1",
+        "component_id": "Nut_M3_Hex",
+        "head": "RAnkleGuideNut1_Visual",
+        "thread": true,
+        "seat_mm": [
+          -60.5,
+          -6.0,
+          9.4
+        ],
+        "axis": [
+          0,
+          0,
+          1
+        ]
+      },
+      {
+        "proxy": "RAnkleGuideBolt2",
+        "component_id": "Screw_M3x10_Socket",
+        "head": "RAnkleGuideBolt2_Visual",
+        "thread": true,
+        "seat_mm": [
+          -60.5,
+          30.0,
+          3.0
+        ],
+        "axis": [
+          0.0,
+          0.0,
+          -1.0
+        ]
+      },
+      {
+        "proxy": "RAnkleGuideNut2",
+        "component_id": "Nut_M3_Hex",
+        "head": "RAnkleGuideNut2_Visual",
+        "thread": true,
+        "seat_mm": [
+          -60.5,
+          30.0,
+          9.399999999999999
+        ],
+        "axis": [
+          0,
+          0,
+          1
+        ]
+      },
+      {
+        "proxy": "L1HornScrewHead1",
+        "component_id": "Screw_M3x6_Socket",
+        "head": "L1HornScrewHead1_Visual",
+        "thread": false,
+        "seat_mm": [
+          22.550252531694166,
+          10.050252531694168,
+          134.0
+        ],
+        "axis": [
+          0.0,
+          0.0,
+          -1.0
+        ]
+      },
+      {
+        "proxy": "L1HornScrewHead2",
+        "component_id": "Screw_M3x6_Socket",
+        "head": "L1HornScrewHead2_Visual",
+        "thread": false,
+        "seat_mm": [
+          32.44974746830584,
+          10.050252531694168,
+          134.0
+        ],
+        "axis": [
+          0.0,
+          0.0,
+          -1.0
+        ]
+      },
+      {
+        "proxy": "L1HornScrewHead3",
+        "component_id": "Screw_M3x6_Socket",
+        "head": "L1HornScrewHead3_Visual",
+        "thread": false,
+        "seat_mm": [
+          22.550252531694166,
+          19.949747468305834,
+          134.0
+        ],
+        "axis": [
+          0.0,
+          0.0,
+          -1.0
+        ]
+      },
+      {
+        "proxy": "L1HornScrewHead4",
+        "component_id": "Screw_M3x6_Socket",
+        "head": "L1HornScrewHead4_Visual",
+        "thread": false,
+        "seat_mm": [
+          32.44974746830584,
+          19.949747468305834,
+          134.0
+        ],
+        "axis": [
+          0.0,
+          0.0,
+          -1.0
+        ]
+      },
+      {
+        "proxy": "L2HornScrewHead1",
+        "component_id": "Screw_M3x6_Socket",
+        "head": "L2HornScrewHead1_Visual",
+        "thread": false,
+        "seat_mm": [
+          27.050252531694166,
+          32.0,
+          124.94974746830583
+        ],
+        "axis": [
+          0.0,
+          1.0,
+          2.220446049250313e-16
+        ]
+      },
+      {
+        "proxy": "L2HornScrewHead2",
+        "component_id": "Screw_M3x6_Socket",
+        "head": "L2HornScrewHead2_Visual",
+        "thread": false,
+        "seat_mm": [
+          27.050252531694166,
+          32.0,
+          115.05025253169417
+        ],
+        "axis": [
+          0.0,
+          1.0,
+          2.220446049250313e-16
+        ]
+      },
+      {
+        "proxy": "L2HornScrewHead3",
+        "component_id": "Screw_M3x6_Socket",
+        "head": "L2HornScrewHead3_Visual",
+        "thread": false,
+        "seat_mm": [
+          36.94974746830584,
+          32.0,
+          124.94974746830583
+        ],
+        "axis": [
+          0.0,
+          1.0,
+          2.220446049250313e-16
+        ]
+      },
+      {
+        "proxy": "L2HornScrewHead4",
+        "component_id": "Screw_M3x6_Socket",
+        "head": "L2HornScrewHead4_Visual",
+        "thread": false,
+        "seat_mm": [
+          36.94974746830584,
+          32.0,
+          115.05025253169417
+        ],
+        "axis": [
+          0.0,
+          1.0,
+          2.220446049250313e-16
+        ]
+      },
+      {
+        "proxy": "L3HornScrewHead1",
+        "component_id": "Screw_M3x6_Socket",
+        "head": "L3HornScrewHead1_Visual",
+        "thread": false,
+        "seat_mm": [
+          98.0,
+          16.949747468305834,
+          113.05025253169417
+        ],
+        "axis": [
+          1.0,
+          0.0,
+          2.220446049250313e-16
+        ]
+      },
+      {
+        "proxy": "L3HornScrewHead2",
+        "component_id": "Screw_M3x6_Socket",
+        "head": "L3HornScrewHead2_Visual",
+        "thread": false,
+        "seat_mm": [
+          98.0,
+          7.050252531694168,
+          113.05025253169417
+        ],
+        "axis": [
+          1.0,
+          0.0,
+          2.220446049250313e-16
+        ]
+      },
+      {
+        "proxy": "L3HornScrewHead3",
+        "component_id": "Screw_M3x6_Socket",
+        "head": "L3HornScrewHead3_Visual",
+        "thread": false,
+        "seat_mm": [
+          98.0,
+          16.949747468305834,
+          122.94974746830583
+        ],
+        "axis": [
+          1.0,
+          0.0,
+          2.220446049250313e-16
+        ]
+      },
+      {
+        "proxy": "L3HornScrewHead4",
+        "component_id": "Screw_M3x6_Socket",
+        "head": "L3HornScrewHead4_Visual",
+        "thread": false,
+        "seat_mm": [
+          98.0,
+          7.050252531694168,
+          122.94974746830583
+        ],
+        "axis": [
+          1.0,
+          0.0,
+          2.220446049250313e-16
+        ]
+      },
+      {
+        "proxy": "L4HornScrewHead1",
+        "component_id": "Screw_M3x6_Socket",
+        "head": "L4HornScrewHead1_Visual",
+        "thread": false,
+        "seat_mm": [
+          98.0,
+          16.949747468305834,
+          65.05025253169417
+        ],
+        "axis": [
+          1.0,
+          0.0,
+          2.220446049250313e-16
+        ]
+      },
+      {
+        "proxy": "L4HornScrewHead2",
+        "component_id": "Screw_M3x6_Socket",
+        "head": "L4HornScrewHead2_Visual",
+        "thread": false,
+        "seat_mm": [
+          98.0,
+          7.050252531694168,
+          65.05025253169417
+        ],
+        "axis": [
+          1.0,
+          0.0,
+          2.220446049250313e-16
+        ]
+      },
+      {
+        "proxy": "L4HornScrewHead3",
+        "component_id": "Screw_M3x6_Socket",
+        "head": "L4HornScrewHead3_Visual",
+        "thread": false,
+        "seat_mm": [
+          98.0,
+          16.949747468305834,
+          74.94974746830583
+        ],
+        "axis": [
+          1.0,
+          0.0,
+          2.220446049250313e-16
+        ]
+      },
+      {
+        "proxy": "L4HornScrewHead4",
+        "component_id": "Screw_M3x6_Socket",
+        "head": "L4HornScrewHead4_Visual",
+        "thread": false,
+        "seat_mm": [
+          98.0,
+          7.050252531694168,
+          74.94974746830583
+        ],
+        "axis": [
+          1.0,
+          0.0,
+          2.220446049250313e-16
+        ]
+      },
+      {
+        "proxy": "L5HornScrewHead1",
+        "component_id": "Screw_M3x6_Socket",
+        "head": "L5HornScrewHead1_Visual",
+        "thread": false,
+        "seat_mm": [
+          98.0,
+          16.949747468305834,
+          17.050252531694166
+        ],
+        "axis": [
+          1.0,
+          0.0,
+          2.220446049250313e-16
+        ]
+      },
+      {
+        "proxy": "L5HornScrewHead2",
+        "component_id": "Screw_M3x6_Socket",
+        "head": "L5HornScrewHead2_Visual",
+        "thread": false,
+        "seat_mm": [
+          98.0,
+          7.050252531694168,
+          17.050252531694166
+        ],
+        "axis": [
+          1.0,
+          0.0,
+          2.220446049250313e-16
+        ]
+      },
+      {
+        "proxy": "L5HornScrewHead3",
+        "component_id": "Screw_M3x6_Socket",
+        "head": "L5HornScrewHead3_Visual",
+        "thread": false,
+        "seat_mm": [
+          98.0,
+          16.949747468305834,
+          26.949747468305834
+        ],
+        "axis": [
+          1.0,
+          0.0,
+          2.220446049250313e-16
+        ]
+      },
+      {
+        "proxy": "L5HornScrewHead4",
+        "component_id": "Screw_M3x6_Socket",
+        "head": "L5HornScrewHead4_Visual",
+        "thread": false,
+        "seat_mm": [
+          98.0,
+          7.050252531694168,
+          26.949747468305834
+        ],
+        "axis": [
+          1.0,
+          0.0,
+          2.220446049250313e-16
+        ]
+      },
+      {
+        "proxy": "R1HornScrewHead1",
+        "component_id": "Screw_M3x6_Socket",
+        "head": "R1HornScrewHead1_Visual",
+        "thread": false,
+        "seat_mm": [
+          -32.44974746830584,
+          10.050252531694168,
+          134.0
+        ],
+        "axis": [
+          0.0,
+          0.0,
+          -1.0
+        ]
+      },
+      {
+        "proxy": "R1HornScrewHead2",
+        "component_id": "Screw_M3x6_Socket",
+        "head": "R1HornScrewHead2_Visual",
+        "thread": false,
+        "seat_mm": [
+          -22.550252531694166,
+          10.050252531694168,
+          134.0
+        ],
+        "axis": [
+          0.0,
+          0.0,
+          -1.0
+        ]
+      },
+      {
+        "proxy": "R1HornScrewHead3",
+        "component_id": "Screw_M3x6_Socket",
+        "head": "R1HornScrewHead3_Visual",
+        "thread": false,
+        "seat_mm": [
+          -32.44974746830584,
+          19.949747468305834,
+          134.0
+        ],
+        "axis": [
+          0.0,
+          0.0,
+          -1.0
+        ]
+      },
+      {
+        "proxy": "R1HornScrewHead4",
+        "component_id": "Screw_M3x6_Socket",
+        "head": "R1HornScrewHead4_Visual",
+        "thread": false,
+        "seat_mm": [
+          -22.550252531694166,
+          19.949747468305834,
+          134.0
+        ],
+        "axis": [
+          0.0,
+          0.0,
+          -1.0
+        ]
+      },
+      {
+        "proxy": "R2HornScrewHead1",
+        "component_id": "Screw_M3x6_Socket",
+        "head": "R2HornScrewHead1_Visual",
+        "thread": false,
+        "seat_mm": [
+          -27.050252531694166,
+          32.0,
+          115.05025253169417
+        ],
+        "axis": [
+          0.0,
+          1.0,
+          2.220446049250313e-16
+        ]
+      },
+      {
+        "proxy": "R2HornScrewHead2",
+        "component_id": "Screw_M3x6_Socket",
+        "head": "R2HornScrewHead2_Visual",
+        "thread": false,
+        "seat_mm": [
+          -27.050252531694166,
+          32.0,
+          124.94974746830583
+        ],
+        "axis": [
+          0.0,
+          1.0,
+          2.220446049250313e-16
+        ]
+      },
+      {
+        "proxy": "R2HornScrewHead3",
+        "component_id": "Screw_M3x6_Socket",
+        "head": "R2HornScrewHead3_Visual",
+        "thread": false,
+        "seat_mm": [
+          -36.94974746830584,
+          32.0,
+          115.05025253169417
+        ],
+        "axis": [
+          0.0,
+          1.0,
+          2.220446049250313e-16
+        ]
+      },
+      {
+        "proxy": "R2HornScrewHead4",
+        "component_id": "Screw_M3x6_Socket",
+        "head": "R2HornScrewHead4_Visual",
+        "thread": false,
+        "seat_mm": [
+          -36.94974746830584,
+          32.0,
+          124.94974746830583
+        ],
+        "axis": [
+          0.0,
+          1.0,
+          2.220446049250313e-16
+        ]
+      },
+      {
+        "proxy": "R3HornScrewHead1",
+        "component_id": "Screw_M3x6_Socket",
+        "head": "R3HornScrewHead1_Visual",
+        "thread": false,
+        "seat_mm": [
+          -98.0,
+          7.050252531694168,
+          113.05025253169417
+        ],
+        "axis": [
+          -1.0,
+          0.0,
+          2.220446049250313e-16
+        ]
+      },
+      {
+        "proxy": "R3HornScrewHead2",
+        "component_id": "Screw_M3x6_Socket",
+        "head": "R3HornScrewHead2_Visual",
+        "thread": false,
+        "seat_mm": [
+          -98.0,
+          16.949747468305834,
+          113.05025253169417
+        ],
+        "axis": [
+          -1.0,
+          0.0,
+          2.220446049250313e-16
+        ]
+      },
+      {
+        "proxy": "R3HornScrewHead3",
+        "component_id": "Screw_M3x6_Socket",
+        "head": "R3HornScrewHead3_Visual",
+        "thread": false,
+        "seat_mm": [
+          -98.0,
+          7.050252531694168,
+          122.94974746830583
+        ],
+        "axis": [
+          -1.0,
+          0.0,
+          2.220446049250313e-16
+        ]
+      },
+      {
+        "proxy": "R3HornScrewHead4",
+        "component_id": "Screw_M3x6_Socket",
+        "head": "R3HornScrewHead4_Visual",
+        "thread": false,
+        "seat_mm": [
+          -98.0,
+          16.949747468305834,
+          122.94974746830583
+        ],
+        "axis": [
+          -1.0,
+          0.0,
+          2.220446049250313e-16
+        ]
+      },
+      {
+        "proxy": "R4HornScrewHead1",
+        "component_id": "Screw_M3x6_Socket",
+        "head": "R4HornScrewHead1_Visual",
+        "thread": false,
+        "seat_mm": [
+          -98.0,
+          7.050252531694168,
+          65.05025253169417
+        ],
+        "axis": [
+          -1.0,
+          0.0,
+          2.220446049250313e-16
+        ]
+      },
+      {
+        "proxy": "R4HornScrewHead2",
+        "component_id": "Screw_M3x6_Socket",
+        "head": "R4HornScrewHead2_Visual",
+        "thread": false,
+        "seat_mm": [
+          -98.0,
+          16.949747468305834,
+          65.05025253169417
+        ],
+        "axis": [
+          -1.0,
+          0.0,
+          2.220446049250313e-16
+        ]
+      },
+      {
+        "proxy": "R4HornScrewHead3",
+        "component_id": "Screw_M3x6_Socket",
+        "head": "R4HornScrewHead3_Visual",
+        "thread": false,
+        "seat_mm": [
+          -98.0,
+          7.050252531694168,
+          74.94974746830583
+        ],
+        "axis": [
+          -1.0,
+          0.0,
+          2.220446049250313e-16
+        ]
+      },
+      {
+        "proxy": "R4HornScrewHead4",
+        "component_id": "Screw_M3x6_Socket",
+        "head": "R4HornScrewHead4_Visual",
+        "thread": false,
+        "seat_mm": [
+          -98.0,
+          16.949747468305834,
+          74.94974746830583
+        ],
+        "axis": [
+          -1.0,
+          0.0,
+          2.220446049250313e-16
+        ]
+      },
+      {
+        "proxy": "R5HornScrewHead1",
+        "component_id": "Screw_M3x6_Socket",
+        "head": "R5HornScrewHead1_Visual",
+        "thread": false,
+        "seat_mm": [
+          -98.0,
+          7.050252531694168,
+          17.050252531694166
+        ],
+        "axis": [
+          -1.0,
+          0.0,
+          2.220446049250313e-16
+        ]
+      },
+      {
+        "proxy": "R5HornScrewHead2",
+        "component_id": "Screw_M3x6_Socket",
+        "head": "R5HornScrewHead2_Visual",
+        "thread": false,
+        "seat_mm": [
+          -98.0,
+          16.949747468305834,
+          17.050252531694166
+        ],
+        "axis": [
+          -1.0,
+          0.0,
+          2.220446049250313e-16
+        ]
+      },
+      {
+        "proxy": "R5HornScrewHead3",
+        "component_id": "Screw_M3x6_Socket",
+        "head": "R5HornScrewHead3_Visual",
+        "thread": false,
+        "seat_mm": [
+          -98.0,
+          7.050252531694168,
+          26.949747468305834
+        ],
+        "axis": [
+          -1.0,
+          0.0,
+          2.220446049250313e-16
+        ]
+      },
+      {
+        "proxy": "R5HornScrewHead4",
+        "component_id": "Screw_M3x6_Socket",
+        "head": "R5HornScrewHead4_Visual",
+        "thread": false,
+        "seat_mm": [
+          -98.0,
+          16.949747468305834,
+          26.949747468305834
+        ],
+        "axis": [
+          -1.0,
+          0.0,
+          2.220446049250313e-16
+        ]
+      }
+    ],
+    "cap_shank_checks": [
+      {
+        "fastener": "L1CapScrewHead1",
+        "unconfirmed_nominal_length_mm": 8,
+        "servo_or_electronics_overlap": []
+      },
+      {
+        "fastener": "L1CapScrewHead2",
+        "unconfirmed_nominal_length_mm": 8,
+        "servo_or_electronics_overlap": []
+      },
+      {
+        "fastener": "L2CapScrewHead1",
+        "unconfirmed_nominal_length_mm": 8,
+        "servo_or_electronics_overlap": []
+      },
+      {
+        "fastener": "L2CapScrewHead2",
+        "unconfirmed_nominal_length_mm": 8,
+        "servo_or_electronics_overlap": []
+      },
+      {
+        "fastener": "L3CapScrewHead1",
+        "unconfirmed_nominal_length_mm": 8,
+        "servo_or_electronics_overlap": []
+      },
+      {
+        "fastener": "L3CapScrewHead2",
+        "unconfirmed_nominal_length_mm": 8,
+        "servo_or_electronics_overlap": []
+      },
+      {
+        "fastener": "L4CapScrewHead1",
+        "unconfirmed_nominal_length_mm": 8,
+        "servo_or_electronics_overlap": []
+      },
+      {
+        "fastener": "L4CapScrewHead2",
+        "unconfirmed_nominal_length_mm": 8,
+        "servo_or_electronics_overlap": []
+      },
+      {
+        "fastener": "L5CapScrewHead1",
+        "unconfirmed_nominal_length_mm": 8,
+        "servo_or_electronics_overlap": []
+      },
+      {
+        "fastener": "L5CapScrewHead2",
+        "unconfirmed_nominal_length_mm": 8,
+        "servo_or_electronics_overlap": []
+      },
+      {
+        "fastener": "R1CapScrewHead1",
+        "unconfirmed_nominal_length_mm": 8,
+        "servo_or_electronics_overlap": []
+      },
+      {
+        "fastener": "R1CapScrewHead2",
+        "unconfirmed_nominal_length_mm": 8,
+        "servo_or_electronics_overlap": []
+      },
+      {
+        "fastener": "R2CapScrewHead1",
+        "unconfirmed_nominal_length_mm": 8,
+        "servo_or_electronics_overlap": []
+      },
+      {
+        "fastener": "R2CapScrewHead2",
+        "unconfirmed_nominal_length_mm": 8,
+        "servo_or_electronics_overlap": []
+      },
+      {
+        "fastener": "R3CapScrewHead1",
+        "unconfirmed_nominal_length_mm": 8,
+        "servo_or_electronics_overlap": []
+      },
+      {
+        "fastener": "R3CapScrewHead2",
+        "unconfirmed_nominal_length_mm": 8,
+        "servo_or_electronics_overlap": []
+      },
+      {
+        "fastener": "R4CapScrewHead1",
+        "unconfirmed_nominal_length_mm": 8,
+        "servo_or_electronics_overlap": []
+      },
+      {
+        "fastener": "R4CapScrewHead2",
+        "unconfirmed_nominal_length_mm": 8,
+        "servo_or_electronics_overlap": []
+      },
+      {
+        "fastener": "R5CapScrewHead1",
+        "unconfirmed_nominal_length_mm": 8,
+        "servo_or_electronics_overlap": []
+      },
+      {
+        "fastener": "R5CapScrewHead2",
+        "unconfirmed_nominal_length_mm": 8,
+        "servo_or_electronics_overlap": []
+      }
+    ],
+    "cap_head_proxy_mm": [
+      4.2,
+      2.2
+    ],
+    "ankle_head_nominal_mm": [
+      5.5,
+      3.0
+    ],
+    "notes": "Nominal library visual references, not measured hardware. Horn head only; shank length unknown. M2 screw engagement is provisional; ankle socket head bottom nominally flush with sole."
+  },
+  "smooth_foot": {
+    "prior_cad_sha256": "17d8240ba815b8e16f2ed052e73c1ef622b011c47848716d6001975d73dbe2aa",
+    "parts": [
+      {
+        "side": "L",
+        "foot_before_cm3": 13.311,
+        "foot_after_cm3": 13.673,
+        "sole_before_cm3": 9.214,
+        "sole_after_cm3": 9.053,
+        "web_added_mm3": 552.587,
+        "web_thickness_mm": 5.5,
+        "root_fillet_mm": 0.9,
+        "outline_radius_mm": 11,
+        "perimeter_bevel_mm": 0.6,
+        "original_ground_area_mm2": 3071.46,
+        "new_ground_area_mm2": 3017.6,
+        "seat_support": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "sweep": [
+          {
+            "angle": -45,
+            "intersections": []
+          },
+          {
+            "angle": -40,
+            "intersections": []
+          },
+          {
+            "angle": -35,
+            "intersections": []
+          },
+          {
+            "angle": -30,
+            "intersections": []
+          },
+          {
+            "angle": -25,
+            "intersections": []
+          },
+          {
+            "angle": -20,
+            "intersections": []
+          },
+          {
+            "angle": -15,
+            "intersections": []
+          },
+          {
+            "angle": -10,
+            "intersections": []
+          },
+          {
+            "angle": -5,
+            "intersections": []
+          },
+          {
+            "angle": 0,
+            "intersections": []
+          },
+          {
+            "angle": 5,
+            "intersections": []
+          },
+          {
+            "angle": 10,
+            "intersections": []
+          },
+          {
+            "angle": 15,
+            "intersections": []
+          },
+          {
+            "angle": 20,
+            "intersections": []
+          },
+          {
+            "angle": 25,
+            "intersections": []
+          },
+          {
+            "angle": 30,
+            "intersections": []
+          },
+          {
+            "angle": 35,
+            "intersections": []
+          },
+          {
+            "angle": 40,
+            "intersections": []
+          },
+          {
+            "angle": 45,
+            "intersections": []
+          }
+        ],
+        "assembly": [
+          {
+            "travel_mm": 0,
+            "foot_vs_case_mm3": 0.0,
+            "guide_vs_foot_mm3": 0.0
+          },
+          {
+            "travel_mm": 1,
+            "foot_vs_case_mm3": 0.0,
+            "guide_vs_foot_mm3": 0.0
+          },
+          {
+            "travel_mm": 2,
+            "foot_vs_case_mm3": 0.0,
+            "guide_vs_foot_mm3": 0.0
+          },
+          {
+            "travel_mm": 5,
+            "foot_vs_case_mm3": 0.0,
+            "guide_vs_foot_mm3": 0.0
+          },
+          {
+            "travel_mm": 10,
+            "foot_vs_case_mm3": 0.0,
+            "guide_vs_foot_mm3": 0.0
+          },
+          {
+            "travel_mm": 15,
+            "foot_vs_case_mm3": 0.0,
+            "guide_vs_foot_mm3": 0.0
+          },
+          {
+            "travel_mm": 20,
+            "foot_vs_case_mm3": 0.0,
+            "guide_vs_foot_mm3": 0.0
+          },
+          {
+            "travel_mm": 30,
+            "foot_vs_case_mm3": 0.0,
+            "guide_vs_foot_mm3": 0.0
+          }
+        ]
+      },
+      {
+        "side": "R",
+        "foot_before_cm3": 13.311,
+        "foot_after_cm3": 13.673,
+        "sole_before_cm3": 9.214,
+        "sole_after_cm3": 9.053,
+        "web_added_mm3": 552.587,
+        "web_thickness_mm": 5.5,
+        "root_fillet_mm": 0.9,
+        "outline_radius_mm": 11,
+        "perimeter_bevel_mm": 0.6,
+        "original_ground_area_mm2": 3071.46,
+        "new_ground_area_mm2": 3017.6,
+        "seat_support": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "sweep": [
+          {
+            "angle": -45,
+            "intersections": []
+          },
+          {
+            "angle": -40,
+            "intersections": []
+          },
+          {
+            "angle": -35,
+            "intersections": []
+          },
+          {
+            "angle": -30,
+            "intersections": []
+          },
+          {
+            "angle": -25,
+            "intersections": []
+          },
+          {
+            "angle": -20,
+            "intersections": []
+          },
+          {
+            "angle": -15,
+            "intersections": []
+          },
+          {
+            "angle": -10,
+            "intersections": []
+          },
+          {
+            "angle": -5,
+            "intersections": []
+          },
+          {
+            "angle": 0,
+            "intersections": []
+          },
+          {
+            "angle": 5,
+            "intersections": []
+          },
+          {
+            "angle": 10,
+            "intersections": []
+          },
+          {
+            "angle": 15,
+            "intersections": []
+          },
+          {
+            "angle": 20,
+            "intersections": []
+          },
+          {
+            "angle": 25,
+            "intersections": []
+          },
+          {
+            "angle": 30,
+            "intersections": []
+          },
+          {
+            "angle": 35,
+            "intersections": []
+          },
+          {
+            "angle": 40,
+            "intersections": []
+          },
+          {
+            "angle": 45,
+            "intersections": []
+          }
+        ],
+        "assembly": [
+          {
+            "travel_mm": 0,
+            "foot_vs_case_mm3": 0.0,
+            "guide_vs_foot_mm3": 0.0
+          },
+          {
+            "travel_mm": 1,
+            "foot_vs_case_mm3": 0.0,
+            "guide_vs_foot_mm3": 0.0
+          },
+          {
+            "travel_mm": 2,
+            "foot_vs_case_mm3": 0.0,
+            "guide_vs_foot_mm3": 0.0
+          },
+          {
+            "travel_mm": 5,
+            "foot_vs_case_mm3": 0.0,
+            "guide_vs_foot_mm3": 0.0
+          },
+          {
+            "travel_mm": 10,
+            "foot_vs_case_mm3": 0.0,
+            "guide_vs_foot_mm3": 0.0
+          },
+          {
+            "travel_mm": 15,
+            "foot_vs_case_mm3": 0.0,
+            "guide_vs_foot_mm3": 0.0
+          },
+          {
+            "travel_mm": 20,
+            "foot_vs_case_mm3": 0.0,
+            "guide_vs_foot_mm3": 0.0
+          },
+          {
+            "travel_mm": 30,
+            "foot_vs_case_mm3": 0.0,
+            "guide_vs_foot_mm3": 0.0
+          }
+        ]
+      }
+    ],
+    "notes": "Continuous 5.5 mm full-thickness web increases load path section; no load test. R11 outline and bevel add aesthetic curvature; retained >97% sample ground area."
+  },
+  "neck_direct_mount": {
+    "prior_cad_sha256": "06177005a656336b15ce991779097528a8dbbc9e0a0d97ec106a1b19dfb892cd",
+    "removed_objects": [
+      "HeadClampUpper",
+      "HeadClampSpacer1",
+      "HeadClampSpacer2"
+    ],
+    "removed_print_parts": [
+      "HeadClampUpper.stl",
+      "HeadClampSpacer1.stl",
+      "HeadClampSpacer2.stl"
+    ],
+    "modified_print_parts": [
+      "FixedNeck.stl",
+      "ODM_head_bot_sheet.stl"
+    ],
+    "mount_width_mm": 44,
+    "mount_depth_mm": 41,
+    "flange_thickness_mm": 3.3,
+    "plate_bed_thickness_mm": 3.2,
+    "bolt_pattern_mm": [
+      32,
+      29
+    ],
+    "bolt_through_mm": 3.3,
+    "nut_pocket_af_mm": 5.8,
+    "nut_pocket_depth_mm": 2.7,
+    "cable_proxy_clear_mm": [
+      12,
+      8
+    ],
+    "bearing_area_mm2": 431.57,
+    "assembly_order": "Install top shell; lower neck through opening; fasten base; fit M3 nuts into head plate top pockets and lower head assembly; bolt from below. Remove neck first before lifting top shell.",
+    "fastener_checks": [
+      {
+        "x_mm": -16.0,
+        "y_mm": -14.5,
+        "shaft_clear": true,
+        "head_envelope_clear": true,
+        "driver_clear": true,
+        "seat_ring_fraction": 1.0
+      },
+      {
+        "x_mm": -16.0,
+        "y_mm": 14.5,
+        "shaft_clear": true,
+        "head_envelope_clear": true,
+        "driver_clear": true,
+        "seat_ring_fraction": 1.0
+      },
+      {
+        "x_mm": 16.0,
+        "y_mm": -14.5,
+        "shaft_clear": true,
+        "head_envelope_clear": true,
+        "driver_clear": true,
+        "seat_ring_fraction": 1.0
+      },
+      {
+        "x_mm": 16.0,
+        "y_mm": 14.5,
+        "shaft_clear": true,
+        "head_envelope_clear": true,
+        "driver_clear": true,
+        "seat_ring_fraction": 1.0
+      }
+    ],
+    "base_access_3mm_probe": [
+      {
+        "x_mm": -9.5,
+        "y_mm": -9.5,
+        "overlap_mm3": 0.0
+      },
+      {
+        "x_mm": -9.5,
+        "y_mm": 9.5,
+        "overlap_mm3": 0.0
+      },
+      {
+        "x_mm": 9.5,
+        "y_mm": -9.5,
+        "overlap_mm3": 0.0
+      },
+      {
+        "x_mm": 9.5,
+        "y_mm": 9.5,
+        "overlap_mm3": 0.0
+      }
+    ],
+    "neck_insertion_samples_mm": [
+      0,
+      5,
+      10,
+      20,
+      30,
+      40,
+      55
+    ],
+    "neck_insertion_overlaps_mm3": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "added_head_plate_removal_samples_mm": [
+      0,
+      1,
+      3,
+      5,
+      10,
+      20
+    ],
+    "hidden_proxies": [
+      "NeckMount1Bolt",
+      "NeckMount1Nut",
+      "NeckMount2Bolt",
+      "NeckMount2Nut",
+      "NeckMount3Bolt",
+      "NeckMount3Nut",
+      "NeckMount4Bolt",
+      "NeckMount4Nut"
+    ],
+    "visuals": [
+      {
+        "proxy": "NeckMount1Bolt",
+        "component_id": "Screw_M3x10_Socket",
+        "head": "NeckMount1Bolt_Visual",
+        "thread": true,
+        "seat_mm": [
+          -16.0,
+          -14.5,
+          224.3
+        ],
+        "axis": [
+          0,
+          0,
+          -1
+        ]
+      },
+      {
+        "proxy": "NeckMount1Nut",
+        "component_id": "Nut_M3_Hex",
+        "head": "NeckMount1Nut_Visual",
+        "thread": true,
+        "seat_mm": [
+          -16.0,
+          -14.5,
+          230.80075378417968
+        ],
+        "axis": [
+          0,
+          0,
+          1
+        ]
+      },
+      {
+        "proxy": "NeckMount2Bolt",
+        "component_id": "Screw_M3x10_Socket",
+        "head": "NeckMount2Bolt_Visual",
+        "thread": true,
+        "seat_mm": [
+          -16.0,
+          14.5,
+          224.3
+        ],
+        "axis": [
+          0,
+          0,
+          -1
+        ]
+      },
+      {
+        "proxy": "NeckMount2Nut",
+        "component_id": "Nut_M3_Hex",
+        "head": "NeckMount2Nut_Visual",
+        "thread": true,
+        "seat_mm": [
+          -16.0,
+          14.5,
+          230.80075378417968
+        ],
+        "axis": [
+          0,
+          0,
+          1
+        ]
+      },
+      {
+        "proxy": "NeckMount3Bolt",
+        "component_id": "Screw_M3x10_Socket",
+        "head": "NeckMount3Bolt_Visual",
+        "thread": true,
+        "seat_mm": [
+          16.0,
+          -14.5,
+          224.3
+        ],
+        "axis": [
+          0,
+          0,
+          -1
+        ]
+      },
+      {
+        "proxy": "NeckMount3Nut",
+        "component_id": "Nut_M3_Hex",
+        "head": "NeckMount3Nut_Visual",
+        "thread": true,
+        "seat_mm": [
+          16.0,
+          -14.5,
+          230.80075378417968
+        ],
+        "axis": [
+          0,
+          0,
+          1
+        ]
+      },
+      {
+        "proxy": "NeckMount4Bolt",
+        "component_id": "Screw_M3x10_Socket",
+        "head": "NeckMount4Bolt_Visual",
+        "thread": true,
+        "seat_mm": [
+          16.0,
+          14.5,
+          224.3
+        ],
+        "axis": [
+          0,
+          0,
+          -1
+        ]
+      },
+      {
+        "proxy": "NeckMount4Nut",
+        "component_id": "Nut_M3_Hex",
+        "head": "NeckMount4Nut_Visual",
+        "thread": true,
+        "seat_mm": [
+          16.0,
+          14.5,
+          230.80075378417968
+        ],
+        "axis": [
+          0,
+          0,
+          1
+        ]
+      }
+    ],
+    "old_print_group_cm3": 50.595,
+    "new_print_group_cm3": 47.784,
+    "net_removed_cm3": 2.811,
+    "note": "Nominal M3x10 socket cap reference, 3.3+3.2+2.4mm stack; verify screw and nut actual lengths, driver grip, cable/connector and load.",
+    "added_head_plate_removal_clear": [
+      true,
+      true,
+      true,
+      true,
+      true,
+      true
+    ],
+    "head_clearance_method": "actual closed head mesh section plus inside/outside ray parity, not a new sewn BRep"
+  },
+  "horn_pocket_205mm": {
+    "prior_cad_sha256": "4082309a98c0b71c3a034d6270321e7820ce85e8f386b8e4e753af8c7bb843b0",
+    "diameter_mm": 20.5,
+    "depth_mm": 1.5,
+    "pcd_mm": 13.4,
+    "through_hole_mm": 3.3,
+    "center_hole_mm": 6.0,
+    "parts": [
+      {
+        "part": "LYawRoll",
+        "old_diameter_mm": 19.1,
+        "new_diameter_mm": 20.5,
+        "depth_mm": 1.5,
+        "outer_disk_mm": 25.0,
+        "nominal_radial_rim_mm": 2.25,
+        "nominal_remaining_floor_mm": 4.0,
+        "rim_material_fraction_before": 1.0,
+        "rim_material_fraction_after": 1.0,
+        "removed_mm3": 65.31371
+      },
+      {
+        "part": "LRollPitch",
+        "old_diameter_mm": 19.1,
+        "new_diameter_mm": 20.5,
+        "depth_mm": 1.5,
+        "outer_disk_mm": 25.0,
+        "nominal_radial_rim_mm": 2.25,
+        "nominal_remaining_floor_mm": 4.0,
+        "rim_material_fraction_before": 1.0,
+        "rim_material_fraction_after": 1.0,
+        "removed_mm3": 65.31371
+      },
+      {
+        "part": "LThigh",
+        "old_diameter_mm": 19.1,
+        "new_diameter_mm": 20.5,
+        "depth_mm": 1.5,
+        "outer_disk_mm": 25.0,
+        "nominal_radial_rim_mm": 2.25,
+        "nominal_remaining_floor_mm": 4.0,
+        "rim_material_fraction_before": 1.0,
+        "rim_material_fraction_after": 1.0,
+        "removed_mm3": 65.31371
+      },
+      {
+        "part": "LShin",
+        "old_diameter_mm": 19.1,
+        "new_diameter_mm": 20.5,
+        "depth_mm": 1.5,
+        "outer_disk_mm": 25.0,
+        "nominal_radial_rim_mm": 2.25,
+        "nominal_remaining_floor_mm": 4.0,
+        "rim_material_fraction_before": 1.0,
+        "rim_material_fraction_after": 1.0,
+        "removed_mm3": 65.31371
+      },
+      {
+        "part": "LFoot",
+        "old_diameter_mm": 19.1,
+        "new_diameter_mm": 20.5,
+        "depth_mm": 1.5,
+        "outer_disk_mm": 25.0,
+        "nominal_radial_rim_mm": 2.25,
+        "nominal_remaining_floor_mm": 4.0,
+        "rim_material_fraction_before": 0.937738,
+        "rim_material_fraction_after": 0.937738,
+        "removed_mm3": 65.31371
+      },
+      {
+        "part": "RYawRoll",
+        "old_diameter_mm": 19.1,
+        "new_diameter_mm": 20.5,
+        "depth_mm": 1.5,
+        "outer_disk_mm": 25.0,
+        "nominal_radial_rim_mm": 2.25,
+        "nominal_remaining_floor_mm": 4.0,
+        "rim_material_fraction_before": 1.0,
+        "rim_material_fraction_after": 1.0,
+        "removed_mm3": 65.31371
+      },
+      {
+        "part": "RRollPitch",
+        "old_diameter_mm": 19.1,
+        "new_diameter_mm": 20.5,
+        "depth_mm": 1.5,
+        "outer_disk_mm": 25.0,
+        "nominal_radial_rim_mm": 2.25,
+        "nominal_remaining_floor_mm": 4.0,
+        "rim_material_fraction_before": 1.0,
+        "rim_material_fraction_after": 1.0,
+        "removed_mm3": 65.31371
+      },
+      {
+        "part": "RThigh",
+        "old_diameter_mm": 19.1,
+        "new_diameter_mm": 20.5,
+        "depth_mm": 1.5,
+        "outer_disk_mm": 25.0,
+        "nominal_radial_rim_mm": 2.25,
+        "nominal_remaining_floor_mm": 4.0,
+        "rim_material_fraction_before": 1.0,
+        "rim_material_fraction_after": 1.0,
+        "removed_mm3": 65.31371
+      },
+      {
+        "part": "RShin",
+        "old_diameter_mm": 19.1,
+        "new_diameter_mm": 20.5,
+        "depth_mm": 1.5,
+        "outer_disk_mm": 25.0,
+        "nominal_radial_rim_mm": 2.25,
+        "nominal_remaining_floor_mm": 4.0,
+        "rim_material_fraction_before": 1.0,
+        "rim_material_fraction_after": 1.0,
+        "removed_mm3": 65.31371
+      },
+      {
+        "part": "RFoot",
+        "old_diameter_mm": 19.1,
+        "new_diameter_mm": 20.5,
+        "depth_mm": 1.5,
+        "outer_disk_mm": 25.0,
+        "nominal_radial_rim_mm": 2.25,
+        "nominal_remaining_floor_mm": 4.0,
+        "rim_material_fraction_before": 0.937738,
+        "rim_material_fraction_after": 0.937738,
+        "removed_mm3": 65.31371
+      }
+    ],
+    "fit_test": "FitTests/03_HornFace.stl",
+    "mesh_linear_deflection_mm": 0.015,
+    "mesh_angular_deflection_rad": 0.08,
+    "note": "User measured horn OD 19.6mm and requested \u00d820.5 nominal recess. Other hardware dimensions remain nominal. Test actual printed fit and strength.",
+    "hardware_horn_outer_diameter_mm": 19.6,
+    "nominal_radial_clearance_mm": 0.45
+  },
+  "horn_pcd14": {
+    "prior_cad_sha256": "3c4ed5f7adf3fb06412f48e9d8f3fe67ede25d8b58152463137e000b503e330b",
+    "source": "User provided dimensioned horn image OD20, 14mm opposite centers, 4xM3; user requested \u00d821 recess",
+    "nominal_horn_od_mm": 20,
+    "measured_horn_od_mm": 19.6,
+    "printed_seat_mm": 21,
+    "depth_mm": 1.5,
+    "pcd_mm": 14,
+    "nominal_radial_clearance_mm": 0.5,
+    "measured_radial_clearance_mm": 0.7,
+    "parts": [
+      {
+        "part": "LYawRoll",
+        "horn_od_nominal_mm": 20,
+        "physical_od_reported_mm": 19.6,
+        "recess_mm": 21,
+        "depth_mm": 1.5,
+        "pcd_mm": 14,
+        "through_hole_mm": 3.3,
+        "center_hole_mm": 6,
+        "slot_radial_tolerance_mm": 0,
+        "radial_rim_mm": 2,
+        "side_entry_width_mm": null,
+        "removed_net_mm3": 24.44552
+      },
+      {
+        "part": "LRollPitch",
+        "horn_od_nominal_mm": 20,
+        "physical_od_reported_mm": 19.6,
+        "recess_mm": 21,
+        "depth_mm": 1.5,
+        "pcd_mm": 14,
+        "through_hole_mm": 3.3,
+        "center_hole_mm": 6,
+        "slot_radial_tolerance_mm": 0,
+        "radial_rim_mm": 2,
+        "side_entry_width_mm": null,
+        "removed_net_mm3": 24.44552
+      },
+      {
+        "part": "LThigh",
+        "horn_od_nominal_mm": 20,
+        "physical_od_reported_mm": 19.6,
+        "recess_mm": 21,
+        "depth_mm": 1.5,
+        "pcd_mm": 14,
+        "through_hole_mm": 3.3,
+        "center_hole_mm": 6,
+        "slot_radial_tolerance_mm": 0,
+        "radial_rim_mm": 2,
+        "side_entry_width_mm": null,
+        "removed_net_mm3": 24.44552
+      },
+      {
+        "part": "LShin",
+        "horn_od_nominal_mm": 20,
+        "physical_od_reported_mm": 19.6,
+        "recess_mm": 21,
+        "depth_mm": 1.5,
+        "pcd_mm": 14,
+        "through_hole_mm": 3.3,
+        "center_hole_mm": 6,
+        "slot_radial_tolerance_mm": 0,
+        "radial_rim_mm": 2,
+        "side_entry_width_mm": null,
+        "removed_net_mm3": 24.44552
+      },
+      {
+        "part": "LFoot",
+        "horn_od_nominal_mm": 20,
+        "physical_od_reported_mm": 19.6,
+        "recess_mm": 21,
+        "depth_mm": 1.5,
+        "pcd_mm": 14,
+        "through_hole_mm": 3.3,
+        "center_hole_mm": 6,
+        "slot_radial_tolerance_mm": 0,
+        "radial_rim_mm": 2,
+        "side_entry_width_mm": null,
+        "removed_net_mm3": 24.44552
+      },
+      {
+        "part": "RYawRoll",
+        "horn_od_nominal_mm": 20,
+        "physical_od_reported_mm": 19.6,
+        "recess_mm": 21,
+        "depth_mm": 1.5,
+        "pcd_mm": 14,
+        "through_hole_mm": 3.3,
+        "center_hole_mm": 6,
+        "slot_radial_tolerance_mm": 0,
+        "radial_rim_mm": 2,
+        "side_entry_width_mm": null,
+        "removed_net_mm3": 24.44552
+      },
+      {
+        "part": "RRollPitch",
+        "horn_od_nominal_mm": 20,
+        "physical_od_reported_mm": 19.6,
+        "recess_mm": 21,
+        "depth_mm": 1.5,
+        "pcd_mm": 14,
+        "through_hole_mm": 3.3,
+        "center_hole_mm": 6,
+        "slot_radial_tolerance_mm": 0,
+        "radial_rim_mm": 2,
+        "side_entry_width_mm": null,
+        "removed_net_mm3": 24.44552
+      },
+      {
+        "part": "RThigh",
+        "horn_od_nominal_mm": 20,
+        "physical_od_reported_mm": 19.6,
+        "recess_mm": 21,
+        "depth_mm": 1.5,
+        "pcd_mm": 14,
+        "through_hole_mm": 3.3,
+        "center_hole_mm": 6,
+        "slot_radial_tolerance_mm": 0,
+        "radial_rim_mm": 2,
+        "side_entry_width_mm": null,
+        "removed_net_mm3": 24.44552
+      },
+      {
+        "part": "RShin",
+        "horn_od_nominal_mm": 20,
+        "physical_od_reported_mm": 19.6,
+        "recess_mm": 21,
+        "depth_mm": 1.5,
+        "pcd_mm": 14,
+        "through_hole_mm": 3.3,
+        "center_hole_mm": 6,
+        "slot_radial_tolerance_mm": 0,
+        "radial_rim_mm": 2,
+        "side_entry_width_mm": null,
+        "removed_net_mm3": 24.44552
+      },
+      {
+        "part": "RFoot",
+        "horn_od_nominal_mm": 20,
+        "physical_od_reported_mm": 19.6,
+        "recess_mm": 21,
+        "depth_mm": 1.5,
+        "pcd_mm": 14,
+        "through_hole_mm": 3.3,
+        "center_hole_mm": 6,
+        "slot_radial_tolerance_mm": 0,
+        "radial_rim_mm": 2,
+        "side_entry_width_mm": null,
+        "removed_net_mm3": 24.44552
+      }
+    ],
+    "fit_coupon": {
+      "file": "03_HornFace.stl",
+      "size_mm": [
+        25.0,
+        25.0,
+        5.5
+      ],
+      "closed": true,
+      "volume_cm3": 1.93
+    }
+  },
+  "horn_depth_2mm": {
+    "prior_cad_sha256": "4b340e846af6fbefc3c3dfdd20ac81cae2d7007be1fd549363041c7cfbb08eee",
+    "printed_seat_mm": 21.0,
+    "depth_mm": 2.0,
+    "pcd_mm": 14.0,
+    "method": "Extend the exact original mouth rim 0.5mm toward servo, keep bearing plane and all hardware locations, old solid not cut",
+    "parts": [
+      {
+        "part": "LYawRoll",
+        "recess_diameter_mm": 21.0,
+        "depth_mm": 2.0,
+        "old_mouth_datum_mm": 14.5,
+        "new_mouth_datum_mm": 14.0,
+        "unchanged_floor_datum_mm": 16.0,
+        "floor_thickness_mm": 4.0,
+        "pcd_mm": 14.0,
+        "through_hole_mm": 3.3,
+        "center_hole_mm": 6.0,
+        "added_volume_mm3": 72.25663,
+        "added_rim_area_mm2": 144.51326,
+        "neutral_intersections": []
+      },
+      {
+        "part": "LRollPitch",
+        "recess_diameter_mm": 21.0,
+        "depth_mm": 2.0,
+        "old_mouth_datum_mm": 14.5,
+        "new_mouth_datum_mm": 14.0,
+        "unchanged_floor_datum_mm": 16.0,
+        "floor_thickness_mm": 4.0,
+        "pcd_mm": 14.0,
+        "through_hole_mm": 3.3,
+        "center_hole_mm": 6.0,
+        "added_volume_mm3": 72.25663,
+        "added_rim_area_mm2": 144.51326,
+        "neutral_intersections": []
+      },
+      {
+        "part": "LThigh",
+        "recess_diameter_mm": 21.0,
+        "depth_mm": 2.0,
+        "old_mouth_datum_mm": 14.5,
+        "new_mouth_datum_mm": 14.0,
+        "unchanged_floor_datum_mm": 16.0,
+        "floor_thickness_mm": 4.0,
+        "pcd_mm": 14.0,
+        "through_hole_mm": 3.3,
+        "center_hole_mm": 6.0,
+        "added_volume_mm3": 72.25663,
+        "added_rim_area_mm2": 144.51326,
+        "neutral_intersections": []
+      },
+      {
+        "part": "LShin",
+        "recess_diameter_mm": 21.0,
+        "depth_mm": 2.0,
+        "old_mouth_datum_mm": 14.5,
+        "new_mouth_datum_mm": 14.0,
+        "unchanged_floor_datum_mm": 16.0,
+        "floor_thickness_mm": 4.0,
+        "pcd_mm": 14.0,
+        "through_hole_mm": 3.3,
+        "center_hole_mm": 6.0,
+        "added_volume_mm3": 72.25663,
+        "added_rim_area_mm2": 144.51326,
+        "neutral_intersections": []
+      },
+      {
+        "part": "LFoot",
+        "recess_diameter_mm": 21.0,
+        "depth_mm": 2.0,
+        "old_mouth_datum_mm": 14.5,
+        "new_mouth_datum_mm": 14.0,
+        "unchanged_floor_datum_mm": 16.0,
+        "floor_thickness_mm": 4.0,
+        "pcd_mm": 14.0,
+        "through_hole_mm": 3.3,
+        "center_hole_mm": 6.0,
+        "added_volume_mm3": 67.25013,
+        "added_rim_area_mm2": 134.50025,
+        "neutral_intersections": []
+      },
+      {
+        "part": "RYawRoll",
+        "recess_diameter_mm": 21.0,
+        "depth_mm": 2.0,
+        "old_mouth_datum_mm": 14.5,
+        "new_mouth_datum_mm": 14.0,
+        "unchanged_floor_datum_mm": 16.0,
+        "floor_thickness_mm": 4.0,
+        "pcd_mm": 14.0,
+        "through_hole_mm": 3.3,
+        "center_hole_mm": 6.0,
+        "added_volume_mm3": 72.25663,
+        "added_rim_area_mm2": 144.51326,
+        "neutral_intersections": []
+      },
+      {
+        "part": "RRollPitch",
+        "recess_diameter_mm": 21.0,
+        "depth_mm": 2.0,
+        "old_mouth_datum_mm": 14.5,
+        "new_mouth_datum_mm": 14.0,
+        "unchanged_floor_datum_mm": 16.0,
+        "floor_thickness_mm": 4.0,
+        "pcd_mm": 14.0,
+        "through_hole_mm": 3.3,
+        "center_hole_mm": 6.0,
+        "added_volume_mm3": 72.25663,
+        "added_rim_area_mm2": 144.51326,
+        "neutral_intersections": []
+      },
+      {
+        "part": "RThigh",
+        "recess_diameter_mm": 21.0,
+        "depth_mm": 2.0,
+        "old_mouth_datum_mm": 14.5,
+        "new_mouth_datum_mm": 14.0,
+        "unchanged_floor_datum_mm": 16.0,
+        "floor_thickness_mm": 4.0,
+        "pcd_mm": 14.0,
+        "through_hole_mm": 3.3,
+        "center_hole_mm": 6.0,
+        "added_volume_mm3": 72.25663,
+        "added_rim_area_mm2": 144.51326,
+        "neutral_intersections": []
+      },
+      {
+        "part": "RShin",
+        "recess_diameter_mm": 21.0,
+        "depth_mm": 2.0,
+        "old_mouth_datum_mm": 14.5,
+        "new_mouth_datum_mm": 14.0,
+        "unchanged_floor_datum_mm": 16.0,
+        "floor_thickness_mm": 4.0,
+        "pcd_mm": 14.0,
+        "through_hole_mm": 3.3,
+        "center_hole_mm": 6.0,
+        "added_volume_mm3": 72.25663,
+        "added_rim_area_mm2": 144.51326,
+        "neutral_intersections": []
+      },
+      {
+        "part": "RFoot",
+        "recess_diameter_mm": 21.0,
+        "depth_mm": 2.0,
+        "old_mouth_datum_mm": 14.5,
+        "new_mouth_datum_mm": 14.0,
+        "unchanged_floor_datum_mm": 16.0,
+        "floor_thickness_mm": 4.0,
+        "pcd_mm": 14.0,
+        "through_hole_mm": 3.3,
+        "center_hole_mm": 6.0,
+        "added_volume_mm3": 67.25012,
+        "added_rim_area_mm2": 134.50025,
+        "neutral_intersections": []
+      }
+    ],
+    "fit_coupon": {
+      "file": "03_HornFace.stl",
+      "size_mm": [
+        25.0,
+        25.0,
+        6.0
+      ],
+      "closed": true,
+      "volume_cm3": 2.002
+    }
   }
 }

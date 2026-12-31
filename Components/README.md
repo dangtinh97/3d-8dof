@@ -7,7 +7,7 @@
 | ID | Kích thước / giao diện chính | Độ tin cậy |
 |---|---|---|
 | RS306MD | 35,8 × 19,6 × 25; thân phẳng 22; gờ 1,5; tâm trục cách đầu 8,8 | Kích thước báo cáo + bản vẽ cùng họ; gờ và trục cần đo |
-| Horn_Aluminum_25T | Ø18,6; PCD 13,4; bích 1,7; mặt lắp x=16; 4 vị trí M3 | Ước tính/thiết kế thử từ dự án trước, không phải đo kiểm |
+| Horn_Aluminum_25T | Ø20 danh nghĩa (thực đo Ø19,6); PCD 14; bích 1,7; mặt lắp x=16; 4 vị trí M3 | OD và PCD theo ảnh kích thước; OD thật do người dùng đo; chiều dày/hub vẫn tham chiếu |
 | Horn_BS0168_Reference | Ø17; lỗ tâm Ø5,8; khe 2,5 | Bản vẽ họ Futaba; chỉ là lựa chọn bánh phụ, chưa xác nhận bánh spare của người dùng |
 | ES3C28P | PCB 86 × 50 × 1,6, R3,5; 4 lỗ Ø3,2, tâm 78 × 42; LCD 69,2 × 50 | Theo bản vẽ LCDWIKI đã ghi trong V8; cổng, nút, SMD mô phỏng keepout |
 | GY521_MPU6050 | 20,26 × 15,56 × 1,6; 2 lỗ Ø3; tâm 15,24; header 1×8 bước 2,54 | Kích thước tham chiếu, bước lỗ/mép ước lượng; clone có thể khác |
@@ -49,7 +49,7 @@ hole_grid = dimensions("ES3C28P")["hole_grid"]
 ## Hệ tọa độ và mặt ghép
 
 - Servo: tâm trục tại (0,0,0), +X hướng horn chủ động, -X mặt sau, +Z hướng đầu gần trục. Mặt sau phẳng tại x=-11 danh nghĩa; không gắn trục phụ/gờ phụ tự động. Gờ nhựa trên thân có hình học riêng để làm hốc gá.
-- Horn chính: cùng hệ trục +X với servo; mặt ngoài x=16; bốn điểm lỗ trên PCD 13,4, đặt ở các góc 45° trong YZ. Lỗ in Ø3,3, hốc Ø19,1 × 1,5 là giao diện gá hiện tại, không phải kích thước horn thật; cần thử fit.
+- Horn chính: cùng hệ trục +X với servo; mặt ngoài x=16; bốn điểm lỗ trên PCD 14 (khoảng tâm hai lỗ đối diện theo ảnh), đặt ở các góc 45° trong YZ. Lỗ in Ø3,3, hốc Ø21 × 2,0 là giao diện gá Draft theo yêu cầu, không phải kích thước horn thật; cần thử fit.
 - Horn sau: model riêng, không mặc định đưa vào CAD vịt/nhện.
 - Bo mạch: tâm PCB ở XY=(0,0), mặt dưới z=0, +Z hướng linh kiện/màn hình. ES3C28P lỗ x=±39, y=±21. GY-521 lỗ x=±7,62, y=-5,24; mép lỗ từ bản tham chiếu (cần đo lại). Header ở mép đối diện.
 

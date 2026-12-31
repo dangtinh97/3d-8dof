@@ -1,0 +1,443 @@
+{
+  "source": "Draft.FCStd",
+  "sha256": "de7ff2a792b0b2b3adc1c40733f615855295fe7847b7a6950237f157a264884e",
+  "unchanged_mesh_models": 42,
+  "changed_mesh_models": 8,
+  "grid_step_mm": 0.5,
+  "checks": [
+    {
+      "part": "ODM_head",
+      "axis": 0,
+      "sign": -1,
+      "pockets": [
+        {
+          "bounds_mm": [
+            -31.826999999999998,
+            47.173,
+            237.289,
+            259.289
+          ],
+          "samples": 6751,
+          "outer_shift_max_mm": 0.0,
+          "minimum_sampled_normal_skin_mm": 1.825,
+          "target_skin_mm": 1.8
+        },
+        {
+          "bounds_mm": [
+            -64.827,
+            -48.327,
+            240.289,
+            264.789
+          ],
+          "samples": 1536,
+          "outer_shift_max_mm": 0.0,
+          "minimum_sampled_normal_skin_mm": 1.825,
+          "target_skin_mm": 1.8
+        }
+      ]
+    },
+    {
+      "part": "ODM_head",
+      "axis": 0,
+      "sign": 1,
+      "pockets": [
+        {
+          "bounds_mm": [
+            4.673000000000002,
+            48.173,
+            237.289,
+            258.789
+          ],
+          "samples": 3612,
+          "outer_shift_max_mm": 0.0,
+          "minimum_sampled_normal_skin_mm": 1.825,
+          "target_skin_mm": 1.8
+        },
+        {
+          "bounds_mm": [
+            -64.827,
+            -48.327,
+            240.289,
+            264.789
+          ],
+          "samples": 1536,
+          "outer_shift_max_mm": 0.0,
+          "minimum_sampled_normal_skin_mm": 1.825,
+          "target_skin_mm": 1.8
+        }
+      ]
+    },
+    {
+      "part": "ODM_head",
+      "axis": 2,
+      "sign": -1,
+      "pockets": [
+        {
+          "bounds_mm": [
+            -35.327,
+            35.173,
+            8.789000000000001,
+            58.789
+          ],
+          "samples": 13860,
+          "outer_shift_max_mm": 0.0,
+          "minimum_sampled_normal_skin_mm": 1.825,
+          "target_skin_mm": 1.8
+        },
+        {
+          "bounds_mm": [
+            -51.327,
+            51.673,
+            -29.711,
+            -10.710999999999999
+          ],
+          "samples": 7585,
+          "outer_shift_max_mm": 0.0,
+          "minimum_sampled_normal_skin_mm": 1.825,
+          "target_skin_mm": 1.8
+        }
+      ]
+    },
+    {
+      "part": "ODM_head_bot_sheet",
+      "axis": 2,
+      "sign": 1,
+      "pockets": [
+        {
+          "bounds_mm": [
+            -48.827,
+            48.673,
+            -74.711,
+            -47.711
+          ],
+          "samples": 10282,
+          "outer_shift_max_mm": 0.0,
+          "minimum_sampled_normal_skin_mm": 1.825,
+          "target_skin_mm": 1.8
+        },
+        {
+          "bounds_mm": [
+            -41.327,
+            -9.826999999999998,
+            44.789,
+            63.789
+          ],
+          "samples": 2294,
+          "outer_shift_max_mm": 0.0,
+          "minimum_sampled_normal_skin_mm": 1.825,
+          "target_skin_mm": 1.8
+        },
+        {
+          "bounds_mm": [
+            9.673000000000002,
+            41.173,
+            44.789,
+            63.789
+          ],
+          "samples": 2294,
+          "outer_shift_max_mm": 0.0,
+          "minimum_sampled_normal_skin_mm": 1.825,
+          "target_skin_mm": 1.8
+        },
+        {
+          "bounds_mm": [
+            44.173,
+            63.673,
+            -43.211,
+            -15.210999999999999
+          ],
+          "samples": 2090,
+          "outer_shift_max_mm": 0.0,
+          "minimum_sampled_normal_skin_mm": 1.825,
+          "target_skin_mm": 1.8
+        },
+        {
+          "bounds_mm": [
+            -63.827,
+            -43.827,
+            -43.211,
+            -16.211
+          ],
+          "samples": 2067,
+          "outer_shift_max_mm": 0.0,
+          "minimum_sampled_normal_skin_mm": 1.825,
+          "target_skin_mm": 1.8
+        }
+      ]
+    },
+    {
+      "part": "ODM_body_front",
+      "axis": 1,
+      "sign": 1,
+      "pockets": [
+        {
+          "bounds_mm": [
+            -29.826999999999998,
+            29.673000000000002,
+            104.789,
+            144.789
+          ],
+          "samples": 9322,
+          "outer_shift_max_mm": 0.0,
+          "minimum_sampled_normal_skin_mm": 2.025,
+          "target_skin_mm": 2.0
+        },
+        {
+          "bounds_mm": [
+            -29.826999999999998,
+            29.673000000000002,
+            149.789,
+            189.789
+          ],
+          "samples": 9322,
+          "outer_shift_max_mm": 0.0,
+          "minimum_sampled_normal_skin_mm": 2.025,
+          "target_skin_mm": 2.0
+        }
+      ]
+    },
+    {
+      "part": "ODM_body_back",
+      "axis": 1,
+      "sign": -1,
+      "pockets": [
+        {
+          "bounds_mm": [
+            -7.826999999999998,
+            7.673000000000002,
+            118.789,
+            160.289
+          ],
+          "samples": 2460,
+          "outer_shift_max_mm": 0.0,
+          "minimum_sampled_normal_skin_mm": 2.025,
+          "target_skin_mm": 2.0
+        },
+        {
+          "bounds_mm": [
+            -37.327,
+            -23.826999999999998,
+            126.789,
+            144.789
+          ],
+          "samples": 910,
+          "outer_shift_max_mm": 0.0,
+          "minimum_sampled_normal_skin_mm": 2.025,
+          "target_skin_mm": 2.0
+        },
+        {
+          "bounds_mm": [
+            -37.327,
+            -23.826999999999998,
+            158.289,
+            173.789
+          ],
+          "samples": 780,
+          "outer_shift_max_mm": 0.0,
+          "minimum_sampled_normal_skin_mm": 2.025,
+          "target_skin_mm": 2.0
+        },
+        {
+          "bounds_mm": [
+            6.673000000000002,
+            17.173000000000002,
+            182.289,
+            197.289
+          ],
+          "samples": 580,
+          "outer_shift_max_mm": 0.0,
+          "minimum_sampled_normal_skin_mm": 2.025,
+          "target_skin_mm": 2.0
+        },
+        {
+          "bounds_mm": [
+            -15.826999999999998,
+            -6.826999999999998,
+            182.289,
+            197.289
+          ],
+          "samples": 493,
+          "outer_shift_max_mm": 0.0,
+          "minimum_sampled_normal_skin_mm": 2.025,
+          "target_skin_mm": 2.0
+        }
+      ]
+    },
+    {
+      "part": "ODM_body_middle_bottom",
+      "axis": 0,
+      "sign": -1,
+      "pockets": [
+        {
+          "bounds_mm": [
+            59.173,
+            76.673,
+            131.789,
+            149.789
+          ],
+          "samples": 1190,
+          "outer_shift_max_mm": 0.0,
+          "minimum_sampled_normal_skin_mm": 1.825,
+          "target_skin_mm": 1.8
+        }
+      ]
+    },
+    {
+      "part": "ODM_body_middle_bottom",
+      "axis": 0,
+      "sign": 1,
+      "pockets": [
+        {
+          "bounds_mm": [
+            60.173,
+            76.673,
+            130.289,
+            149.789
+          ],
+          "samples": 1216,
+          "outer_shift_max_mm": 0.0,
+          "minimum_sampled_normal_skin_mm": 1.825,
+          "target_skin_mm": 1.8
+        }
+      ]
+    },
+    {
+      "part": "ODM_body_middle_bottom",
+      "axis": 2,
+      "sign": 1,
+      "pockets": [
+        {
+          "bounds_mm": [
+            -26.826999999999998,
+            26.673000000000002,
+            46.789,
+            79.789
+          ],
+          "samples": 6890,
+          "outer_shift_max_mm": 0.0,
+          "minimum_sampled_normal_skin_mm": 1.825,
+          "target_skin_mm": 1.8
+        }
+      ]
+    },
+    {
+      "part": "ODM_body_middle_top",
+      "axis": 0,
+      "sign": -1,
+      "pockets": [
+        {
+          "bounds_mm": [
+            -14.827000000000002,
+            76.673,
+            174.289,
+            183.289
+          ],
+          "samples": 3094,
+          "outer_shift_max_mm": 0.0,
+          "minimum_sampled_normal_skin_mm": 1.825,
+          "target_skin_mm": 1.8
+        }
+      ]
+    },
+    {
+      "part": "ODM_body_middle_top",
+      "axis": 0,
+      "sign": 1,
+      "pockets": [
+        {
+          "bounds_mm": [
+            -14.827000000000002,
+            76.673,
+            174.289,
+            183.289
+          ],
+          "samples": 3094,
+          "outer_shift_max_mm": 0.0,
+          "minimum_sampled_normal_skin_mm": 1.825,
+          "target_skin_mm": 1.8
+        }
+      ]
+    },
+    {
+      "part": "ODM_body_middle_top",
+      "axis": 2,
+      "sign": -1,
+      "pockets": [
+        {
+          "bounds_mm": [
+            -22.826999999999998,
+            22.673000000000002,
+            62.789,
+            79.789
+          ],
+          "samples": 2970,
+          "outer_shift_max_mm": 0.0,
+          "minimum_sampled_normal_skin_mm": 1.825,
+          "target_skin_mm": 1.8
+        }
+      ]
+    },
+    {
+      "part": "LThighCover",
+      "axis": 0,
+      "sign": -1,
+      "pockets": [
+        {
+          "bounds_mm": [
+            -3.3270000000000017,
+            26.173,
+            114.289,
+            131.789
+          ],
+          "samples": 1972,
+          "outer_shift_max_mm": 0.0,
+          "minimum_sampled_normal_skin_mm": 1.825,
+          "target_skin_mm": 1.8
+        },
+        {
+          "bounds_mm": [
+            12.172999999999998,
+            33.673,
+            65.789,
+            86.789
+          ],
+          "samples": 1722,
+          "outer_shift_max_mm": 0.0,
+          "minimum_sampled_normal_skin_mm": 1.825,
+          "target_skin_mm": 1.8
+        }
+      ]
+    },
+    {
+      "part": "RThighCover",
+      "axis": 0,
+      "sign": 1,
+      "pockets": [
+        {
+          "bounds_mm": [
+            -3.3270000000000017,
+            26.173,
+            114.289,
+            131.789
+          ],
+          "samples": 1972,
+          "outer_shift_max_mm": 0.0,
+          "minimum_sampled_normal_skin_mm": 1.825,
+          "target_skin_mm": 1.8
+        },
+        {
+          "bounds_mm": [
+            12.172999999999998,
+            33.673,
+            65.789,
+            86.789
+          ],
+          "samples": 1722,
+          "outer_shift_max_mm": 0.0,
+          "minimum_sampled_normal_skin_mm": 1.825,
+          "target_skin_mm": 1.8
+        }
+      ]
+    }
+  ]
+}

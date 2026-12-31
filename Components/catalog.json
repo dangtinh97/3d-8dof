@@ -46,9 +46,9 @@
     },
     "Horn_Aluminum_25T": {
       "label": "Purchased aluminum 25T horn, M3 x4",
-      "status": "photo_and_previous_fit_design_nominal",
-      "outer_diameter": 18.6,
-      "pcd": 13.4,
+      "status": "supplier_image_OD20_PCD14_4M3_user_measured_OD19p6_other_dimensions_nominal",
+      "outer_diameter": 20.0,
+      "pcd": 14.0,
       "flange_thickness": 1.7,
       "hub_diameter": 8.2,
       "hub_start_x": 11.3,
@@ -56,23 +56,28 @@
       "mount_hole_diameter_proxy": 3.0,
       "center_clearance_diameter": 3.2,
       "tooth_count_reported": 25,
-      "bracket_seat_diameter": 19.1,
-      "bracket_seat_depth": 1.5,
+      "bracket_seat_diameter": 21.0,
+      "bracket_seat_depth": 2.0,
       "bracket_clearance_hole_diameter": 3.3,
       "head_envelope_diameter": 6.5,
       "head_envelope_height": 3.2,
       "sources": [
         "SpiderMech_RS306_8DOF_V8/README.md",
         "OpenDuck_RS306_10DOF_V3/Draft.FCStd",
-        "user reports aluminum 25T horn and M3 mounting hardware"
+        "user reports aluminum 25T horn and M3 mounting hardware",
+        "User measured physical horn OD 19.6 mm; requested printed recess 20.5 mm on both Drafts",
+        "User-provided dientudat.com dimensioned image: OD 20 mm, 14 mm between opposite hole centers, 4×M3. Physical OD user reports 19.6 mm.",
+        "User final request printed recess Ø21 on both Drafts",
+        "User requested 2 mm printed recess depth; by extending pocket rim 0.5 mm, retain original horn bearing plane."
       ],
       "verify": [
-        "OD and PCD",
+        "physical PCD (image nominal 14mm)",
         "flange and hub thickness",
         "shaft spline bore/engagement (not modeled)",
         "M3 fastener fit and length",
         "installed drive face x"
-      ]
+      ],
+      "measured_outer_diameter": 19.6
     },
     "Horn_BS0168_Reference": {
       "label": "Optional BS0168-style passive rear horn",

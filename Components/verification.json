@@ -17,15 +17,15 @@
     },
     {
       "id": "Horn_Aluminum_25T",
-      "status": "photo_and_previous_fit_design_nominal",
+      "status": "supplier_image_OD20_PCD14_4M3_user_measured_OD19p6_other_dimensions_nominal",
       "files": [
         "Models/Horn_Aluminum_25T.FCStd",
         "Models/Horn_Aluminum_25T.step"
       ],
       "size_xyz_mm": [
         4.7,
-        18.6,
-        18.6
+        20.0,
+        20.0
       ],
       "features": 1
     },

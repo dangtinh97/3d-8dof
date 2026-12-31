@@ -13,7 +13,7 @@ d.text((28,22),'IOT / SHARED COMPONENTS',font=fonts(35,True),fill='#20313f')
 d.text((30,68),'CAD tham chiếu dùng chung cho vịt và nhện • kích thước mm',font=fonts(20),fill='#597085')
 panels=[
  ('RS306MD','35,8 × 19,6 × 25 | gờ 1,5 (tham chiếu)',(1,-.6,.45),[q for q in data['RS306MD'] if q['role'] not in ('keepout','optional_proxy')]+data['Horn_Aluminum_25T']),
- ('Horn nhôm 25T / M3','Ø18,6 • PCD 13,4 • chưa đo lại', (1,.5,.45),data['Horn_Aluminum_25T']),
+ ('Horn nhôm 25T / M3','Ø20 danh nghĩa • PCD 14 • thực đo Ø19,6', (1,.5,.45),data['Horn_Aluminum_25T']),
  ('ES3C28P / ESP32-S3','86 × 50 • 4 lỗ Ø3,2 • tâm 78 × 42',(0.5,-.55,1.4),data['ES3C28P']),
  ('GY-521 / MPU6050','20,26 × 15,56 • 2 lỗ Ø3,0 • bước 15,24 dự kiến',(.5,-.55,1.4),data['GY521_MPU6050']),
  ('Horn sau / BS0168 tùy chọn','Ø17 • không gắn mặc định vào servo',(-1,.4,.5),data['Horn_BS0168_Reference']),

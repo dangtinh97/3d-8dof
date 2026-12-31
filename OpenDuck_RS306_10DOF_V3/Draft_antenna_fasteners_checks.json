@@ -1,0 +1,27 @@
+{
+  "source": "Draft.FCStd",
+  "sha256": "de7ff2a792b0b2b3adc1c40733f615855295fe7847b7a6950237f157a264884e",
+  "antennae_removed": [
+    "LPassiveAntenna",
+    "RPassiveAntenna",
+    "ODM_left_antenna_holder",
+    "ODM_right_antenna_holder"
+  ],
+  "antenna_patches": [
+    {
+      "side": -1,
+      "min_sampled_normal_wall_mm": 2.0650339121834405,
+      "outer_max_shift_mm": 0.007999835519342469,
+      "samples": 952
+    },
+    {
+      "side": 1,
+      "min_sampled_normal_wall_mm": 2.0650304793186027,
+      "outer_max_shift_mm": 0.008002923708502863,
+      "samples": 952
+    }
+  ],
+  "actual_cad_open_hex_sockets": 68,
+  "closed_visual_thread_and_nut_meshes": 36,
+  "hidden_collision_proxies": 76
+}
