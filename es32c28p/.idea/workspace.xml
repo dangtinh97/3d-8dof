@@ -5,16 +5,7 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="200b7a9e-05c0-4cc7-b189-cac903ee3956" name="Changes" comment="rrrrr">
-      <change afterPath="$PROJECT_DIR$/id servo.png" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/README.md" beforeDir="false" afterPath="$PROJECT_DIR$/README.md" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/main/CMakeLists.txt" beforeDir="false" afterPath="$PROJECT_DIR$/main/CMakeLists.txt" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/main/imu.c" beforeDir="false" afterPath="$PROJECT_DIR$/main/imu.c" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/main/imu.h" beforeDir="false" afterPath="$PROJECT_DIR$/main/imu.h" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/main/main.c" beforeDir="false" afterPath="$PROJECT_DIR$/main/main.c" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/main/servo.c" beforeDir="false" afterPath="$PROJECT_DIR$/main/servo.c" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/main/servo.h" beforeDir="false" afterPath="$PROJECT_DIR$/main/servo.h" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/sdkconfig.defaults" beforeDir="false" afterPath="$PROJECT_DIR$/sdkconfig.defaults" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/main/telemetry.c" beforeDir="false" afterPath="$PROJECT_DIR$/main/telemetry.c" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -148,7 +139,7 @@
       <option name="number" value="Default" />
       <option name="presentableId" value="Default" />
       <updated>1798772918715</updated>
-      <workItem from="1798772919820" duration="8039000" />
+      <workItem from="1798772919820" duration="8350000" />
     </task>
     <task id="LOCAL-00001" summary="rrrrr">
       <option name="closed" value="true" />

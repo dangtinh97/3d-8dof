@@ -22,7 +22,10 @@ static void wifi_event(void *args,esp_event_base_t base,int32_t id,void *data){
     (void)args;(void)data;
     if(base==WIFI_EVENT&&id==WIFI_EVENT_STA_START)esp_wifi_connect();
     else if(base==WIFI_EVENT&&id==WIFI_EVENT_STA_DISCONNECTED){
-        atomic_store(&connected,false);atomic_store(&ip_addr,0);esp_wifi_connect();
+        wifi_event_sta_disconnected_t *event=(wifi_event_sta_disconnected_t *)data;
+        atomic_store(&connected,false);atomic_store(&ip_addr,0);
+        ESP_LOGW(TAG,"Wi-Fi disconnected reason=%u; reconnecting",event?event->reason:0);
+        esp_wifi_connect();
     }else if(base==IP_EVENT&&id==IP_EVENT_STA_GOT_IP){
         ip_event_got_ip_t *event=(ip_event_got_ip_t *)data;
         atomic_store(&ip_addr,event->ip_info.ip.addr);
@@ -60,9 +63,17 @@ void telemetry_init(void){
     }
     memcpy(wifi.sta.ssid,CONFIG_ROBOT_WIFI_SSID,strlen(CONFIG_ROBOT_WIFI_SSID));
     memcpy(wifi.sta.password,CONFIG_ROBOT_WIFI_PASSWORD,strlen(CONFIG_ROBOT_WIFI_PASSWORD));
+    // The robot uses the fixed 2.4 GHz home WLAN. Make the security policy
+    // explicit and leave PMF optional for compatibility with WPA2 routers.
+    wifi.sta.scan_method=WIFI_ALL_CHANNEL_SCAN;
+    wifi.sta.sort_method=WIFI_CONNECT_AP_BY_SIGNAL;
+    wifi.sta.threshold.authmode=WIFI_AUTH_WPA2_PSK;
+    wifi.sta.pmf_cfg.capable=true;
+    wifi.sta.pmf_cfg.required=false;
     if((err=esp_wifi_set_storage(WIFI_STORAGE_RAM))!=ESP_OK)goto fail;
     if((err=esp_wifi_set_mode(WIFI_MODE_STA))!=ESP_OK)goto fail;
     if((err=esp_wifi_set_config(WIFI_IF_STA,&wifi))!=ESP_OK)goto fail;
+    if((err=esp_wifi_set_ps(WIFI_PS_NONE))!=ESP_OK)goto fail;
     if((err=esp_wifi_start())!=ESP_OK)goto fail;
     ESP_LOGI(TAG,"Wi-Fi starting for telemetry (publish only)");
     return;
