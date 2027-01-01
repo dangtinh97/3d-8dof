@@ -47,7 +47,9 @@
 #define IMU_H 32
 
 #define MOVE_TIME_TICKS 100 // 10 ms per unit = 1 second
-typedef enum {READY,SCANNING,READING,ZEROING,MOVING,RELEASING,EDIT_ID,CHECK_ID,SAVE_ID,AI_MENU,AI_TEST,AI_SETUP,AI_WALK,AI_JOG,AI_RELEASE} state_t;
+#define WALK_HOME_STEP_TENTHS 600
+#define WALK_HOME_TIMEOUT_US 30000000LL
+typedef enum {READY,SCANNING,READING,ZEROING,MOVING,RELEASING,EDIT_ID,CHECK_ID,SAVE_ID,AI_MENU,AI_TEST,AI_SETUP,AI_HOME,AI_WALK,AI_JOG,AI_RELEASE} state_t;
 static state_t state=READY;
 static uint8_t ids[RS_MAX_ID];
 static angle_state_t angles[RS_MAX_ID+1];
@@ -63,6 +65,7 @@ static int64_t next_angle_scan,release_at;
 static int16_t motion_goal,motion_relative;
 static uint8_t new_id,old_id,id_check_next;
 static bool id_check_found,id_verify_pending,id_write_ok;
+static bool startup_read_pending;
 static char id_write_result[40];
 static policy_state_t ai_policy;
 static float ai_target[8],ai_prev_q[8];
@@ -84,6 +87,9 @@ static unsigned walk_select;
 static uint8_t walk_torque_mask;
 static walk_joint_guard_t walk_guard[8];
 static int64_t walk_started,walk_release_retry;
+static int64_t home_started,home_next_sample;
+static int16_t home_target[8],home_last_angle[8];
+static uint8_t home_stalled[8];
 static bool walk_axes_confirmed(void){
     for(int i=0;i<8;i++)if(!walk_sign[i])return false;
     return walk_frame.front_valid;
@@ -183,7 +189,7 @@ static void draw_id_editor(void){
 }
 static void draw_ai(void){
     char s[48],a[16],b[16],ip[16];
-    snprintf(s,sizeof(s),"%s / ZERO %u/8",state==AI_WALK?"AI WALK":state==AI_JOG?"JOG +5 DEG":state==AI_RELEASE?"TORQUE OFF":"AI READ ONLY",robot_zero_count());
+    snprintf(s,sizeof(s),"%s / ZERO %u/8",state==AI_HOME?"RETURN TO ZERO":state==AI_WALK?"AI WALK":state==AI_JOG?"JOG +5 DEG":state==AI_RELEASE?"TORQUE OFF":"AI READ ONLY",robot_zero_count());
     text_center(55,s,1,GREEN);
     const bool lan_ready=telemetry_get_ip(ip,sizeof(ip));
     snprintf(s,sizeof(s),"%s / %s / MQTT %s",policy_cad_matches_draft()?"CAD MATCH":"CAD OLD",lan_ready?"LAN ON":"LAN WAIT",telemetry_mqtt_connected()?"ON":"OFF");
@@ -202,7 +208,7 @@ static void draw_ai(void){
         snprintf(s,sizeof(s),"%u FRAMES / %.0F MS / %s",ai_frames,ai_period_ms,state==AI_WALK?"MOVE":"NO MOVE");
         text_center(192,s,1,MUTED);
     }else text_center(192,ai_status,1,MUTED);
-    if(state==AI_WALK||state==AI_TEST||state==AI_JOG||state==AI_RELEASE){
+    if(state==AI_HOME||state==AI_WALK||state==AI_TEST||state==AI_JOG||state==AI_RELEASE){
         draw_button(10,205,300,state==AI_RELEASE?"TORQUE OFF - CHECK":"STOP AI",2,state!=AI_RELEASE,true);
     }else{
         draw_button(10,205,72,"BACK",1,true,false);
@@ -244,7 +250,7 @@ static void draw(void){
     draw_header();
     draw_imu();
     if(state==AI_SETUP){draw_walk_setup();lcd_present();return;}
-    if(state==AI_MENU||state==AI_TEST||state==AI_WALK||state==AI_JOG||state==AI_RELEASE){draw_ai();lcd_present();return;}
+    if(state==AI_MENU||state==AI_TEST||state==AI_SETUP||state==AI_HOME||state==AI_WALK||state==AI_JOG||state==AI_RELEASE){draw_ai();lcd_present();return;}
     if(state==EDIT_ID||state==CHECK_ID||state==SAVE_ID){
         draw_id_editor();lcd_present();return;
     }
@@ -442,22 +448,23 @@ static void start_walk(bool floor){
        (floor&&!walk_axes_confirmed()))return;
     if(!walk_frame.level_valid){snprintf(walk_setup_msg,sizeof(walk_setup_msg),"LEVEL BODY / TAP IMU LEVEL");draw();return;}
     state=AI_MENU;walk_return_setup=false;walk_floor=floor;ai_valid=false;
-    snprintf(ai_status,sizeof(ai_status),"CHECK LIMITS / SUPPORT BODY");draw();
+    snprintf(ai_status,sizeof(ai_status),"READ / RETURN TO SAVED ZERO");draw();
     if(!walk_safe_imu()){stop_ai("IMU TILT / RETURN TO LEVEL");return;}
-    // Check all joints and both edges of the envelope BEFORE any torque enable.
+    // Read every joint and validate its saved zero against servo limits before
+    // enabling torque. The stored zero is never recalculated here.
     int16_t actual[8];
     for(int i=0;i<8;i++){
         unsigned id=robot_joint_ids[i];int32_t zero=angles[id].zero;
         if(walk_stop_pressed()||!walk_safe_imu()){stop_ai("ARM CANCELLED / IMU");return;}
         if(zero-WALK_MAX_TENTHS<INT16_MIN||zero+WALK_MAX_TENTHS>INT16_MAX){stop_ai("ZERO RANGE ERROR");return;}
-        const char *error=servo_check_move(id,(int16_t)(zero+WALK_MAX_TENTHS),&actual[i]);
-        if(!error)error=servo_check_move(id,(int16_t)(zero-WALK_MAX_TENTHS),&actual[i]);
-        if(error||abs((int32_t)actual[i]-zero)>WALK_START_TENTHS){
-            char msg[48];snprintf(msg,sizeof(msg),"ID %u: %s",id,error?error:"NOT NEAR ZERO");stop_ai(msg);return;
-        }
-        walk_guard_reset(&walk_guard[i],(int16_t)(actual[i]-zero));
+        const char *error=servo_check_pose(id,(int16_t)(zero+WALK_MAX_TENTHS),&actual[i]);
+        if(!error)error=servo_check_pose(id,(int16_t)(zero-WALK_MAX_TENTHS),&actual[i]);
+        if(error){char msg[48];snprintf(msg,sizeof(msg),"ID %u: %s",id,error);stop_ai(msg);return;}
+        home_target[i]=actual[i];
+        home_last_angle[i]=actual[i];
+        home_stalled[i]=0;
     }
-    // Preload every goal to its current position with torque OFF, then arm.
+    // Preload current positions with torque OFF, then arm all joints together.
     for(int i=0;i<8;i++){
         if(walk_stop_pressed()||!walk_safe_imu()||!servo_set_goal(robot_joint_ids[i],actual[i],20)){
             stop_ai("PRELOAD FAILED / CANCELLED");return;
@@ -468,9 +475,57 @@ static void start_walk(bool floor){
         walk_torque_mask|=1u<<i; // even if enable verification fails, attempt release
         if(!servo_set_torque(robot_joint_ids[i],true)){stop_ai("TORQUE ENABLE FAILED");return;}
     }
-    policy_reset(&ai_policy);ai_frames=0;ai_period_ms=0;
-    ai_last_sample=ai_next_sample=ai_last_draw=ai_last_log=0;
-    walk_started=esp_timer_get_time();state=AI_WALK;draw();
+    for(int i=0;i<8;i++){
+        int32_t delta=(int32_t)angles[robot_joint_ids[i]].zero-home_target[i];
+        if(delta>WALK_HOME_STEP_TENTHS)delta=WALK_HOME_STEP_TENTHS;
+        if(delta<-WALK_HOME_STEP_TENTHS)delta=-WALK_HOME_STEP_TENTHS;
+        home_target[i]=(int16_t)(home_target[i]+delta);
+        if(!servo_set_goal(robot_joint_ids[i],home_target[i],MOVE_TIME_TICKS)){
+            stop_ai("HOME GOAL FAILED");return;
+        }
+    }
+    home_started=esp_timer_get_time();home_next_sample=home_started+WALK_INTERVAL_US;
+    state=AI_HOME;snprintf(ai_status,sizeof(ai_status),"RETURNING TO SAVED ZERO");draw();
+}
+static void service_home(int64_t now){
+    if(now<home_next_sample)return;
+    if(walk_stop_pressed()||!walk_safe_imu()){stop_ai("HOME STOP / IMU");return;}
+    if(now-home_started>WALK_HOME_TIMEOUT_US){stop_ai("HOME TIMEOUT - CHECK SERVO");return;}
+    bool complete=true;
+    for(int i=0;i<8;i++){
+        unsigned id=robot_joint_ids[i];int16_t raw;
+        if(walk_stop_pressed()||!servo_read_angle_checked(id,&raw)){
+            char msg[48];snprintf(msg,sizeof(msg),"ID %u HOME NO RESPONSE",id);stop_ai(msg);return;
+        }
+        angle_update(&angles[id],raw);
+        int32_t error=(int32_t)home_target[i]-raw;
+        if(abs(error)>20){
+            complete=false;
+            if(abs((int32_t)raw-home_last_angle[i])<=2)home_stalled[i]++;else home_stalled[i]=0;
+            home_last_angle[i]=raw;
+            if(home_stalled[i]>=4){char msg[48];snprintf(msg,sizeof(msg),"ID %u HOME STALLED",id);stop_ai(msg);return;}
+            continue;
+        }
+        home_stalled[i]=0;home_last_angle[i]=raw;
+        int32_t zero=angles[id].zero;
+        if(home_target[i]!=(int16_t)zero){
+            int32_t delta=zero-raw;
+            if(delta>WALK_HOME_STEP_TENTHS)delta=WALK_HOME_STEP_TENTHS;
+            if(delta<-WALK_HOME_STEP_TENTHS)delta=-WALK_HOME_STEP_TENTHS;
+            home_target[i]=(int16_t)(raw+delta);
+            if(!servo_set_goal(id,home_target[i],MOVE_TIME_TICKS)){char msg[48];snprintf(msg,sizeof(msg),"ID %u HOME GOAL FAILED",id);stop_ai(msg);return;}
+            complete=false;
+        }else if(abs((int32_t)raw-zero)>20)complete=false;
+    }
+    if(complete){
+        for(int i=0;i<8;i++)walk_guard_reset(&walk_guard[i],(int16_t)(angle_display(&angles[robot_joint_ids[i]])));
+        policy_reset(&ai_policy);ai_frames=0;ai_period_ms=0;
+        ai_last_sample=ai_next_sample=ai_last_draw=ai_last_log=0;
+        walk_started=esp_timer_get_time();state=AI_WALK;
+        snprintf(ai_status,sizeof(ai_status),"SAVED ZERO REACHED / WALK");draw();return;
+    }
+    home_next_sample=now+WALK_INTERVAL_US;
+    snprintf(ai_status,sizeof(ai_status),"MOVING TO SAVED ZERO");draw();
 }
 // Positive raw-angle pulse, suspended body only, for observing physical axes.
 static void start_jog(void){
@@ -606,7 +661,7 @@ static void calibrate_imu_frame(void){
     draw();
 }
 static void handle_ai_touch(int x,int y){
-    if(state==AI_TEST||state==AI_WALK||state==AI_JOG){
+    if(state==AI_HOME||state==AI_TEST||state==AI_WALK||state==AI_JOG){
         if(inside(x,y,10,205,300,BUTTON_H))stop_ai("AI STOPPED");
         return;
     }
@@ -716,7 +771,7 @@ static void handle_touch(int x,int y){
 }
 static bool web_idle(void){return state==READY||state==AI_MENU||state==AI_SETUP;}
 static const char *state_name(void){
-    static const char *const names[]={"READY","SCANNING","READING","ZEROING","MOVING","RELEASING","EDIT_ID","CHECK_ID","SAVE_ID","AI_MENU","AI_TEST","AI_SETUP","AI_WALK","AI_JOG","AI_RELEASE"};
+    static const char *const names[]={"READY","SCANNING","READING","ZEROING","MOVING","RELEASING","EDIT_ID","CHECK_ID","SAVE_ID","AI_MENU","AI_TEST","AI_SETUP","AI_HOME","AI_WALK","AI_JOG","AI_RELEASE"};
     return (unsigned)state<sizeof(names)/sizeof(names[0])?names[state]:"UNKNOWN";
 }
 static void update_web_status(void){
@@ -755,7 +810,7 @@ static void handle_web_command(web_command_t cmd){
         if(!walk_frame.level_valid||!lan_web_motion_ok()||(cmd.action==WEB_FLOOR&&!walk_axes_confirmed())){snprintf(web_feedback,sizeof(web_feedback),"IMU / AXES / WEB HEARTBEAT REQUIRED");return;}
         remote_motion=true;
         if(cmd.action==WEB_JOG)start_jog();else start_walk(cmd.action==WEB_FLOOR);
-        if(state!=AI_WALK&&state!=AI_JOG)remote_motion=false;
+        if(state!=AI_HOME&&state!=AI_WALK&&state!=AI_JOG)remote_motion=false;
         return;
     }
     snprintf(web_feedback,sizeof(web_feedback),"COMMAND NOT AVAILABLE IN THIS STATE");
@@ -765,7 +820,11 @@ void app_main(void){
     if(calibration_load_imu(&walk_frame))snprintf(walk_setup_msg,sizeof(walk_setup_msg),"%s",walk_frame.front_valid?"IMU SAVED - BODY LEVEL TO START":"LEVEL SAVED - LCD UP FOR FRONT");
     servo_init();
     for(int i=0;i<8;i++)servo_torque_off_now(robot_joint_ids[i]);
-    board_init();telemetry_init();draw();
+    board_init();telemetry_init();
+    // Saved offsets were loaded above. On boot, only scan the bus and read
+    // live positions; never recalibrate zero/IMU or enable servo torque here.
+    startup_read_pending=true;
+    start_scan();
     bool prev_touch=false,prev_boot=false;
     int64_t last_draw=0;
     while(1){
@@ -777,7 +836,7 @@ void app_main(void){
         if(stop_motion)lan_web_cancel_commands();
         web_command_t web_cmd;
         if(remote_stop){
-            if(state==AI_TEST||state==AI_WALK||state==AI_JOG)stop_ai("WEB STOP");
+            if(state==AI_HOME||state==AI_TEST||state==AI_WALK||state==AI_JOG)stop_ai("WEB STOP");
             else if(state==SCANNING||state==READING){state=READY;snprintf(status,sizeof(status),"STOPPED");draw();}
         }
         if(touched&&!prev_touch&&x>=160&&y<IMU_Y&&web_idle()){
@@ -790,8 +849,8 @@ void app_main(void){
         }else if(state==EDIT_ID){
             if(touched&&!prev_touch)handle_id_touch(x,y);
             else if(stop_motion)cancel_id();
-        }else if(state==AI_MENU||state==AI_SETUP||state==AI_TEST||state==AI_WALK||state==AI_JOG){
-            if(stop_motion){if(state==AI_TEST||state==AI_WALK||state==AI_JOG)stop_ai("AI STOPPED");else if(!remote_stop){state=READY;draw();}}
+        }else if(state==AI_MENU||state==AI_SETUP||state==AI_HOME||state==AI_TEST||state==AI_WALK||state==AI_JOG){
+            if(stop_motion){if(state==AI_HOME||state==AI_TEST||state==AI_WALK||state==AI_JOG)stop_ai("AI STOPPED");else if(!remote_stop){state=READY;draw();}}
             else if(touched&&!prev_touch)handle_ai_touch(x,y);
         }
         prev_touch=touched;prev_boot=boot;
@@ -815,6 +874,11 @@ void app_main(void){
                     id_verify_pending=false;
                 }
                 ESP_LOGI(TAG,"Scan complete: %u unique responding IDs",count);
+                if(startup_read_pending){
+                    startup_read_pending=false;
+                    if(robot_ids_ready())start_read();
+                    else ESP_LOGW(TAG,"Startup scan did not find exactly servo IDs 1-8; motion remains unavailable");
+                }
             }
             int64_t now=esp_timer_get_time();
             if(found||state==READY||now-last_draw>=220000){draw();last_draw=now;}
@@ -832,6 +896,8 @@ void app_main(void){
             service_id_check(stop_motion,&last_draw);
         }else if(state==AI_RELEASE){
             service_release(esp_timer_get_time());vTaskDelay(1);
+        }else if(state==AI_HOME){
+            service_home(esp_timer_get_time());vTaskDelay(1);
         }else if(state==AI_JOG){
             service_jog(esp_timer_get_time());vTaskDelay(1);
         }else if(state==AI_TEST||state==AI_WALK){

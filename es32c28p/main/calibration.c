@@ -79,7 +79,7 @@ bool calibration_load_imu(walk_imu_frame_t *frame){
     if(!frame||!ready)return false;
     imu_blob_t b={0};size_t n=sizeof(b);
     esp_err_t err=nvs_get_blob(handle,"imu_v1",&b,&n);
-    if(err==ESP_ERR_NVS_NOT_FOUND)return false;
+    if(err==ESP_ERR_NVS_NOT_FOUND){ESP_LOGW("CAL","No saved IMU frame; calibrate LEVEL and FRONT once");return false;}
     if(err==ESP_OK&&n==sizeof(b)&&b.magic==IMU_FRAME_MAGIC&&b.level==1&&b.front<=1){
         walk_imu_frame_t f={.level_valid=true,.front_valid=b.front==1};
         memcpy(f.axis,b.axis,sizeof(f.axis));
@@ -94,5 +94,11 @@ bool calibration_save_imu(const walk_imu_frame_t *frame){
     esp_err_t err=nvs_set_blob(handle,"imu_v1",&b,sizeof(b));
     if(err==ESP_OK)err=nvs_commit(handle);
     if(err!=ESP_OK)ESP_LOGW("CAL","IMU frame save failed: %s",esp_err_to_name(err));
-    return err==ESP_OK;
+    if(err!=ESP_OK)return false;
+    imu_blob_t check={0};size_t n=sizeof(check);
+    err=nvs_get_blob(handle,"imu_v1",&check,&n);
+    bool verified=err==ESP_OK&&n==sizeof(check)&&check.magic==IMU_FRAME_MAGIC&&check.level==1&&check.front==b.front&&memcmp(check.axis,b.axis,sizeof(b.axis))==0;
+    if(!verified)ESP_LOGW("CAL","IMU frame write verification failed: %s",esp_err_to_name(err));
+    else ESP_LOGI("CAL","Saved and verified IMU frame (front=%d)",check.front);
+    return verified;
 }

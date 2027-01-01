@@ -5,6 +5,11 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="200b7a9e-05c0-4cc7-b189-cac903ee3956" name="Changes" comment="rrrrr">
+      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/main/calibration.c" beforeDir="false" afterPath="$PROJECT_DIR$/main/calibration.c" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/main/main.c" beforeDir="false" afterPath="$PROJECT_DIR$/main/main.c" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/main/servo.c" beforeDir="false" afterPath="$PROJECT_DIR$/main/servo.c" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/main/servo.h" beforeDir="false" afterPath="$PROJECT_DIR$/main/servo.h" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/main/telemetry.c" beforeDir="false" afterPath="$PROJECT_DIR$/main/telemetry.c" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
@@ -139,7 +144,7 @@
       <option name="number" value="Default" />
       <option name="presentableId" value="Default" />
       <updated>1798772918715</updated>
-      <workItem from="1798772919820" duration="8350000" />
+      <workItem from="1798772919820" duration="10265000" />
     </task>
     <task id="LOCAL-00001" summary="rrrrr">
       <option name="closed" value="true" />
@@ -165,7 +170,15 @@
       <option name="project" value="LOCAL" />
       <updated>1798777861954</updated>
     </task>
-    <option name="localTasksCounter" value="4" />
+    <task id="LOCAL-00004" summary="rrrrr">
+      <option name="closed" value="true" />
+      <created>1798785983173</created>
+      <option name="number" value="00004" />
+      <option name="presentableId" value="LOCAL-00004" />
+      <option name="project" value="LOCAL" />
+      <updated>1798785983173</updated>
+    </task>
+    <option name="localTasksCounter" value="5" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">

@@ -77,7 +77,7 @@ bool servo_torque_off_now(uint8_t id){
     uint8_t tx[RS_TORQUE_PACKET_SIZE];
     return rs_build_torque_request(id,false,tx)&&transmit(id,tx,sizeof(tx));
 }
-const char *servo_check_move(uint8_t id,int16_t goal,int16_t *actual){
+const char *servo_check_pose(uint8_t id,int16_t goal,int16_t *actual){
     uint8_t p[4],flags=0;
     if(!actual||!read_registers(id,RS_REG_PRESENT_ANGLE,2,p,&flags))return "NO RESPONSE";
     *actual=rs_decode_angle(p);
@@ -87,11 +87,16 @@ const char *servo_check_move(uint8_t id,int16_t goal,int16_t *actual){
     int16_t a=rs_decode_angle(p),b=rs_decode_angle(p+2);
     int16_t lo=a<b?a:b,hi=a>b?a:b;
     if(goal<lo||goal>hi||*actual<lo||*actual>hi)return "ANGLE LIMIT";
-    int32_t delta=(int32_t)goal-*actual;
-    if(delta<-650||delta>650)return "MOVE TOO FAR - SET 0";
     if(!read_registers(id,RS_REG_TORQUE,1,p,&flags))return "NO TORQUE STATUS";
     if(flags&RS_MOTION_FAULT_MASK)return "SERVO FAULT";
     if(p[0]!=0)return "TORQUE NOT OFF"; // unloaded bench test; don't release previously active servo
+    return NULL;
+}
+const char *servo_check_move(uint8_t id,int16_t goal,int16_t *actual){
+    const char *error=servo_check_pose(id,goal,actual);
+    if(error)return error;
+    int32_t delta=(int32_t)goal-*actual;
+    if(delta<-650||delta>650)return "MOVE TOO FAR - SET 0";
     return NULL;
 }
 bool servo_set_torque(uint8_t id,bool enable){

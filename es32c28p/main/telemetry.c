@@ -63,17 +63,9 @@ void telemetry_init(void){
     }
     memcpy(wifi.sta.ssid,CONFIG_ROBOT_WIFI_SSID,strlen(CONFIG_ROBOT_WIFI_SSID));
     memcpy(wifi.sta.password,CONFIG_ROBOT_WIFI_PASSWORD,strlen(CONFIG_ROBOT_WIFI_PASSWORD));
-    // The robot uses the fixed 2.4 GHz home WLAN. Make the security policy
-    // explicit and leave PMF optional for compatibility with WPA2 routers.
-    wifi.sta.scan_method=WIFI_ALL_CHANNEL_SCAN;
-    wifi.sta.sort_method=WIFI_CONNECT_AP_BY_SIGNAL;
-    wifi.sta.threshold.authmode=WIFI_AUTH_WPA2_PSK;
-    wifi.sta.pmf_cfg.capable=true;
-    wifi.sta.pmf_cfg.required=false;
     if((err=esp_wifi_set_storage(WIFI_STORAGE_RAM))!=ESP_OK)goto fail;
     if((err=esp_wifi_set_mode(WIFI_MODE_STA))!=ESP_OK)goto fail;
     if((err=esp_wifi_set_config(WIFI_IF_STA,&wifi))!=ESP_OK)goto fail;
-    if((err=esp_wifi_set_ps(WIFI_PS_NONE))!=ESP_OK)goto fail;
     if((err=esp_wifi_start())!=ESP_OK)goto fail;
     ESP_LOGI(TAG,"Wi-Fi starting for telemetry (publish only)");
     return;

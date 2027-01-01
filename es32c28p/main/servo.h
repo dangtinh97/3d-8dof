@@ -8,7 +8,9 @@ bool servo_read_angle(uint8_t id,int16_t *angle_tenths);
 bool servo_read_angle_checked(uint8_t id,int16_t *angle_tenths);
 // Emergency OFF transmission without waiting for response; verify afterwards.
 bool servo_torque_off_now(uint8_t id);
-// NULL means all checks passed. Otherwise return an LCD-safe reason, without writes.
+// Validate the current pose and a saved home goal without writing anything.
+const char *servo_check_pose(uint8_t id,int16_t goal,int16_t *actual);
+// Like servo_check_pose, also rejects a single move larger than 65 degrees.
 const char *servo_check_move(uint8_t id,int16_t goal,int16_t *actual);
 bool servo_set_torque(uint8_t id,bool enable);
 bool servo_set_goal(uint8_t id,int16_t angle,uint16_t time_ticks);
