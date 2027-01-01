@@ -3,7 +3,7 @@
 - idf.py build
 - ```idf.py -p /dev/cu.usbmodem21101 flash monitor```
 - ```idf.py -p /dev/cu.usbmodem1101  flash monitor```
-- ```idf.py -p /dev/cu.usbmodem21101  flash monitor```
+- ```idf.py -p /dev/cu.usbmodem21201 flash monitor```
 ## Note
 - Octal Mode PSRAM
 
@@ -41,12 +41,12 @@ unavailable, adjust the console in menuconfig.
 | FT6336G SDA/SCL/reset/interrupt | 16/15/18/17 |
 | MPU6050 SDA/SCL (shared I2C) | 16/15 |
 
-LCD ILI9341V, landscape 320 x 240 (rotation 1). LCD hardware reset shares ESP32-S3 EN; software
+LCD ILI9341V, landscape 320 x 240 (LVGL rotation 90 in the reference AIO display driver; MADCTL 0xE8). LCD hardware reset shares ESP32-S3 EN; software
 reset is used instead. Touch address 0x38. GPIO17 is not required in the
 polling implementation. LCD and touch pinout verified against LCDWIKI's
-ES3C28P specification; orientation/inversion checked against public
-board configurations, not against the user's ESP AIO 2-8 project.
-Touch uses native portrait coordinates, swaps X/Y and mirrors the new Y for landscape rotation 1. Touch transform, LCD MADCTL/inversion and baud are in main/board.h.
+ES3C28P specification; orientation/inversion and touch mapping checked against the local
+`esp-idf-code/play-youtube` project and its `esp-aio-2-8` display driver.
+Touch uses native portrait coordinates, swaps X/Y and mirrors the new X for landscape rotation 90 (x = 319 - raw_y, y = raw_x). Touch transform, LCD MADCTL/inversion and baud are in main/board.h.
 
 Servo serial 115200 8N1. DIR high only during transmission; release on
 UART TX completion. 74HC126 should operate at 3.3 V, with common ground
@@ -60,13 +60,15 @@ existing pulldown is present, so the bus stays released during reset.
 Connect SDA to GPIO16, SCL to GPIO15 and common ground. Use a suitable
 3.3 V supply/logic module (do not pull I2C lines to 5 V). Both touch
 (0x38) and IMU share one I2C bus at 100 kHz, so no additional GPIO or
-I2C controller is needed. MPU6050 auto-probes 0x68 and 0x69, checks
-WHO_AM_I, wakes the device and configures +/-2g, +/-250 deg/s.
+I2C controller is needed. The IMU auto-probes 0x68 and 0x69 and accepts WHO_AM_I 0x68 (MPU6050),
+0x70 (MPU6500) and 0x74 (MPU6515), matching the local play-youtube driver.
+It wakes the device and configures +/-2g, +/-250 deg/s; on the latter two
+chips, it also configures ACCEL_CONFIG2. Gyros remain enabled for sensor fusion.
 The display updates ROLL and PITCH automatically about 5 Hz during
 idle and servo operations. IMU samples opportunistically up to 50 Hz
 using measured dt; Accelerometer and gyro measurements are fused to estimate
 gravity direction (complementary filter). If the sensor is absent
-or a read fails, the LCD indicates NO DATA and retries automatically.
+or a read fails, the LCD indicates NO DATA with a diagnostic reason and retries automatically. At startup the USB serial log lists I2C addresses responding on GPIO16/15 (expected touch 0x38, audio codec 0x18, MPU6050 0x68 or 0x69). The IMU log separately reports ACK, WHO_AM_I and register/read errors. NO ACK 68/69 means neither sensor address responded; check power, common ground, SDA/SCL wiring and AD0. WHO AM I 0Xxx means a device responded but its identity was not recognized as one of the three supported IMUs. WAIT STABLE means the sensor initialized but the tilt filter needs a plausible gravity sample.
 
 Roll and pitch refer to the sensor axes (assume +Z up when mounted flat).
 If mounted at a different orientation, adjust the axis transform in
@@ -118,8 +120,7 @@ in this environment.
 
 Covers IDs 1–127, expected outgoing bytes, reply framing, TX echo, noise,
 truncated response, wrong payload and checksum; signed angle decoding and independent RAM zero offsets. Tilt tests cover level, signed roll/pitch, gyro prediction, free-fall and stale sample handling. Does not test actual UART, I2C,
-LCD, touch or hardware. ESP-IDF build/flash were not performed because
-the current execution environment does not contain the SDK or USB board.
+LCD, touch or hardware. Hardware behavior must be verified on the actual board after flashing.
 
 References:
 - https://www.lcdwiki.com/res/ES3C28P/ES3C28P_ES2N28P_Specification_V1.0.pdf

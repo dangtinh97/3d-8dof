@@ -19,6 +19,7 @@
 #define TOUCH_SDA 16
 #define TOUCH_SCL 15
 #define TOUCH_RST 18
+#define TOUCH_INT 17
 #define TOUCH_ADDR 0x38
 #define STRIP_ROWS 16
 static spi_device_handle_t spi;
@@ -68,17 +69,32 @@ static void lcd_init(void){
 static void touch_init(void){
     gpio_set_direction(TOUCH_RST,GPIO_MODE_OUTPUT);gpio_set_level(TOUCH_RST,0);
     wait_ms(10);gpio_set_level(TOUCH_RST,1);wait_ms(200);
+    gpio_set_direction(TOUCH_INT,GPIO_MODE_INPUT);
+    gpio_set_pull_mode(TOUCH_INT,GPIO_PULLUP_ONLY);
     i2c_master_bus_config_t bus={.i2c_port=I2C_NUM_0,.sda_io_num=TOUCH_SDA,.scl_io_num=TOUCH_SCL,
       .clk_source=I2C_CLK_SRC_DEFAULT,.glitch_ignore_cnt=7,.flags.enable_internal_pullup=true};
     i2c_master_bus_handle_t handle;
     esp_err_t err=i2c_new_master_bus(&bus,&handle);
     if(err!=ESP_OK) {ESP_LOGE(TAG,"I2C init: %s",esp_err_to_name(err));return;}
+    ESP_LOGI(TAG,"I2C scan: SDA GPIO%d, SCL GPIO%d",TOUCH_SDA,TOUCH_SCL);
+    unsigned found=0;
+    for(unsigned addr=0x08;addr<=0x77;addr++){
+        err=i2c_master_probe(handle,addr,15);
+        if(err==ESP_OK){ESP_LOGI(TAG,"I2C ACK: 0x%02X",addr);found++;}
+        else if(err!=ESP_ERR_NOT_FOUND){
+            ESP_LOGW(TAG,"I2C scan stopped at 0x%02X: %s",addr,esp_err_to_name(err));
+            break;
+        }
+    }
+    ESP_LOGI(TAG,"I2C scan: %u responding addresses",found);
     imu_init(handle); // same I2C controller and pins as touch
     err=i2c_master_probe(handle,TOUCH_ADDR,50);
     if(err!=ESP_OK){ESP_LOGE(TAG,"No FT6336G: %s",esp_err_to_name(err));return;}
     i2c_device_config_t dev={.dev_addr_length=I2C_ADDR_BIT_LEN_7,.device_address=TOUCH_ADDR,.scl_speed_hz=100000};
     err=i2c_master_bus_add_device(handle,&dev,&touch);
     touch_ok=err==ESP_OK;
+    if(touch_ok)ESP_LOGI(TAG,"Touch ready at 0x%02X",TOUCH_ADDR);
+    else ESP_LOGE(TAG,"Touch init: %s",esp_err_to_name(err));
 }
 void board_init(void){
     gpio_set_level(1,1);gpio_set_direction(1,GPIO_MODE_OUTPUT); // disable unused audio amp

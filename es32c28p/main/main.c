@@ -72,8 +72,8 @@ static void draw_imu(void){
         label_center(162,IMU_Y+9,148,s,2,GREEN);
         fill_rect(159,IMU_Y+5,2,IMU_H-10,BG);
     }else{
-        text_center(IMU_Y+5,"MPU6050 - NO DATA",1,AMBER);
-        text_center(IMU_Y+17,"ROLL --     PITCH --",1,MUTED);
+        text_center(IMU_Y+5,"IMU - NO DATA",1,AMBER);
+        text_center(IMU_Y+17,imu_status(),1,MUTED);
     }
     last_imu_draw=esp_timer_get_time();
 }
@@ -81,7 +81,7 @@ static void draw(void){
     char s[48];
     fill_rect(0,0,LCD_W,LCD_H,BG);
     text_draw(10,6,"ROBOT 8DOF",1,WHITE);
-    text_draw(173,6,"MPU6050 / DEG",1,MUTED);
+    text_draw(173,6,"IMU / DEG",1,MUTED);
     draw_imu();
     snprintf(s,sizeof(s),"FOUND: %u",count);
     text_draw(10,55,s,1,GREEN);

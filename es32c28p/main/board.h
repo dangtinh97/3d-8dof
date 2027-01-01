@@ -8,11 +8,11 @@
 #define SERVO_TX 3
 #define SERVO_RX 14
 #define SERVO_BAUD 115200
-#define LCD_MADCTL 0x28 // ILI9341 landscape, rotation 1 (MV | BGR)
+#define LCD_MADCTL 0xE8 // AIO display_driver LV_DISPLAY_ROTATION_90 (MX | MY | MV | BGR)
 #define LCD_INVERT 1
 #define TOUCH_SWAP_XY 1
-#define TOUCH_MIRROR_X 0
-#define TOUCH_MIRROR_Y 1
+#define TOUCH_MIRROR_X 1 // LVGL 90-degree mapping: x = 319 - raw_y, y = raw_x
+#define TOUCH_MIRROR_Y 0
 
 #define RGB(r,g,b) ((uint16_t)((((r)&0xf8)<<8)|(((g)&0xfc)<<3)|((b)>>3)))
 void board_init(void);
