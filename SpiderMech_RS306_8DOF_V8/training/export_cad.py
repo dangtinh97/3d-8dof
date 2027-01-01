@@ -5,11 +5,13 @@ import MeshPart
 from pathlib import Path
 import hashlib
 import json
+import os
 import re
 import xml.etree.ElementTree as ET
 
 HERE = Path(__file__).resolve().parent
 DRAFT = HERE.parent / "Draft.FCStd"
+OUT = Path(os.environ.get("SPIDER_SIM_OUT", str(HERE))).resolve()
 V = App.Vector
 UP = V(0, 0, 1)
 LEGS = (("FL", 1, 1), ("FR", 1, -1), ("RL", -1, 1), ("RR", -1, -1))
@@ -71,7 +73,7 @@ def add_link(doc, assets, node, link, origin):
     ET.SubElement(node, "inertial", pos=fmt(com * .001), mass=f"{mass:.8g}", diaginertia=fmt(inertia))
     mesh = MeshPart.meshFromShape(Shape=Part.makeCompound([shape for shape, _, _ in parts]),
                                   LinearDeflection=.32, AngularDeflection=.45, Relative=False)
-    path = HERE / "meshes" / f"{link}.stl"
+    path = OUT / "meshes" / f"{link}.stl"
     mesh.write(str(path))
     ET.SubElement(assets, "mesh", name=link, file=f"meshes/{path.name}", scale=".001 .001 .001")
     ET.SubElement(node, "geom", type="mesh", mesh=link, group="2", contype="0", conaffinity="0",
@@ -80,7 +82,7 @@ def add_link(doc, assets, node, link, origin):
 
 
 def main():
-    (HERE / "meshes").mkdir(exist_ok=True)
+    (OUT / "meshes").mkdir(parents=True,exist_ok=True)
     doc = App.openDocument(str(DRAFT))
     scene = ET.Element("mujoco", model="SpiderMech_V8_Draft")
     ET.SubElement(scene, "compiler", angle="radian", inertiafromgeom="false")
@@ -129,8 +131,8 @@ def main():
                       fromto=fmt([*list(toe*.18), *list(toe*.87)]), contype="2", conaffinity="1", group="3")
         ET.SubElement(node, "site", name=tag+"_toe_site", pos=fmt(toe), size=".001")
     ET.indent(scene)
-    ET.ElementTree(scene).write(HERE/"scene.xml", encoding="utf-8", xml_declaration=True)
-    (HERE/"model.json").write_text(json.dumps({
+    ET.ElementTree(scene).write(OUT/"scene.xml", encoding="utf-8", xml_declaration=True)
+    (OUT/"model.json").write_text(json.dumps({
         "cad":DRAFT.name, "cad_sha256":hashlib.sha256(DRAFT.read_bytes()).hexdigest(),
         "joint_order":joint_order, "estimated_mass_kg":round(total_mass,4),
         "collision_model":"simplified toes, shins and belly against floor; no robot self-contact",

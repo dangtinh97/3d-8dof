@@ -96,9 +96,10 @@ Four function buttons, three selected-servo motion buttons and SET ID:
   Only a single detected servo is automatically selected. If the zero read
   fails, its earlier offset is not changed.
   **It does not rotate the servo to zero or write its internal calibration.**
-  Offsets are independently kept in ESP32 RAM per ID and are retained
-  when re-scanning; they are lost when ESP32 resets. Re-zero or reset
-  after changing a servo/ID.
+  Offsets are stored independently per ID in ESP32 NVS and restored on boot.
+  If NVS is unavailable, the display reports RAM ONLY. Recalibrate if
+  changing a servo, horn or neutral pose. The old firmware stored offsets
+  only in RAM, so the first upgrade requires taking the eight zeros again.
 - **0**, **+30**, **-30**: unloaded servo test moves relative to the selected
   servo's SET 0 reference (not a relative increment from the current angle).
   Select a scanned ID and SET 0 first. Only that ID receives commands. The
@@ -128,7 +129,8 @@ Four function buttons, three selected-servo motion buttons and SET ID:
 - More than 8 IDs: tap the page indicator to see remaining IDs.
 - A scan may take about 7–10 seconds with many absent IDs.
 - SCAN ID, DOC GOC, SCAN GOC and SET 0 use read-only UART commands.
-  Only an explicit motion-button press may write goal/time and torque RAM.
+  Only an explicit motion-button press may enable torque or write goal/time RAM.
+  Boot and emergency-stop paths may send torque OFF to the expected IDs.
   Only confirmed SET ID may write the ID register and trigger Flash-save/reboot.
   No ROM angle calibration or motion at boot. Duplicate IDs can
   interfere and cannot be identified individually; test one unloaded servo first.
@@ -138,6 +140,32 @@ Goal Position/Time (0x1E) and Torque Enable (0x24) match the existing
 DuckMini_ESP8266.ino and Futaba RS303MR/RS304MD family manual.
 Protocol is RS30x-compatible; actual RS306MD hardware has not been tested
 in this environment.
+
+## AI diagnostic and telemetry
+
+After scanning IDs 1–8 the page line shows **AI MODE >**. The map follows
+the physical photo `id servo.png`, LCD-facing direction as forward:
+FL yaw/pitch 7/6, FR 5/2, RL 4/1, RR 8/3.
+
+- **CAL 8 ZERO** captures all eight present angles when the robot is in its
+  neutral standing pose; all eight reads must succeed before the local zero
+  table is saved to ESP32 NVS. No servo writes.
+- **TEST AI** reads the eight measured angles and IMU, calculates the
+  deterministic PPO actor and original simulation gait residual, and
+  displays measured > proposed angles. It does not move a servo, turn on
+  torque, or change an ID. STOP AI or BOOT exits diagnostics.
+- The saved walk model uses a previous Draft CAD hash. The physical motor
+  signs and IMU mounting transform are not confirmed. The AI screen shows
+  CAD OLD. Signs and IMU orientation require explicit physical confirmation;
+  the bounded supervised test below is not a validated hardware policy.
+- Local USB emits AI_DATA JSON. Wi-Fi/MQTT telemetry is publish-only, via
+  `Robot telemetry` in menuconfig: default broker
+  `mqtt://myoupip.com:1883`, topic `robot8dof/spider/telemetry`.
+  No MQTT subscriptions or remote motor commands. The broker is plaintext
+  MQTT, so use only a trusted network or configure secure transport later.
+- Python collector: `SpiderMech_RS306_8DOF_V8/training/collect_robot.py`.
+  Logs can be used to check sampling period, calibration and model mismatch,
+  not as verified real-world PPO rollouts. MQTT accepts no control commands.
 
 ## Host tests
 
@@ -156,3 +184,88 @@ References:
 - https://github.com/BruceDevices/firmware/tree/main/boards/ES3C28P
 
 MPU6050 register map: https://invensense.tdk.com/wp-content/uploads/2015/02/MPU-6000-Register-Map.pdf
+
+## Guarded experimental AI WALK
+
+- After all eight IDs respond, use AI MODE > CAL 8 ZERO in the neutral stance,
+  then AI WALK. Support the body with a stable stand, keeping feet and fingers
+  clear. Boot sends torque OFF to the eight expected IDs. Always have an
+  independent servo power cutoff; software cannot stop a servo if communication
+  or power electronics fail.
+- On the setup page, select a joint and tap JOG +5 to pulse raw positive by
+  five degrees and return to zero before torque OFF. Compare the displayed
+  positive simulation motion: all yaw CCW from above; pitch FL/RR foot DOWN,
+  FR/RL foot UP. Tap SIGN + if the observed direction matches, SIGN - if opposite.
+  Tap the selected sign again to clear it. Calibrate the IMU in two poses as
+  described below. Confirmed servo signs default to the user profile and edits
+  are stored in NVS; CAL 8 ZERO does not reset signs. IMU frame calibration is also stored in NVS after each successful pose;
+  CAL 8 ZERO and reboot retain it. Only recalibrate if the sensor mounting
+  changes or the stored rotation fails validation. Changing a servo ID invalidates the
+  signs for affected IDs; reconfirm after mechanical changes.
+- The IMU may be mounted flat underneath the body, including inverted Z. Place
+  the upright body level on a stable support, hold still for at least a second,
+  then tap IMU LEVEL in the AI WALK screen. This captures a level reference and
+  transforms sensor gravity/gyro into a provisional body frame; BODY IMU now
+  reports tilt relative to that reference. LIFT TEST and JOG +5 require it.
+  For FLOOR TEST, gently raise only the LCD-facing end 12–35 degrees (no roll),
+  hold still for a second, tap IMU FRONT, then return the body level. The two
+  poses establish body +X forward, +Y left, +Z up, even with upside-down sensor.
+  Both completed poses are persisted to NVS; no repeated calibration on reboot.
+  IMU RECAL repeats the first pose, requiring FRONT again. Never calibrate while tilted, moving, or upside
+  down as a robot. The existing ~20° tilt cutoff remains relative to calibrated
+  upright level; front-axis assignment assumes the user raises the correct end.
+- LIFT TEST is allowed with provisional signs, only with the body supported and
+  all feet clear. FLOOR TEST requires all eight explicit sign confirmations and
+  both IMU calibration poses. It remains a supervised small-amplitude test, not autonomous
+  locomotion. Support the body so torque release cannot drop it abruptly.
+- At startup every expected servo must respond, report torque OFF, accept both
+  edges of the +/-8 degree envelope, and be within +/-3 degrees of the saved zero.
+  Preload present positions before enabling torque. During motion: at most 2 deg
+  per control update, slow ~180ms target interval, 400ms timing cutoff, 12s max
+  duration, +/-12 deg measured-motion cutoff, tracking error >5 deg or nearly
+  stationary with >=3 deg error for three successive samples, severe error >10
+  deg, valid reply/fault flags, verified goal writes and IMU tilt ~20 deg cutoff.
+  STOP AI or BOOT stops. Release all armed joints, verify OFF, retry and warn to
+  cut servo power if unverifiable. Thresholds are conservative initial values,
+  only host-tested; they are NOT current/temperature protection or a certified
+  hardware emergency stop. Do not intentionally jam a powered servo for testing.
+- Active samples include mode walk_lift or walk_floor, read_only=false,
+  action_applied=true, actual q before the newly verified goal, limited target,
+  signs, IMU and period. A walk_stop event records stop reason. The collector
+  accepts both diagnostics and motion; no automatic PPO training on physical
+  trajectories or automatic ESP32 policy deployment.
+
+Host guard test:
+
+    cc -std=c11 -Wall -Wextra -Werror -I main main/walk_guard.c tests/test_walk_guard.c -lm -o /tmp/walk_guard_test
+    /tmp/walk_guard_test
+
+## LAN web dashboard (máy tính cùng Wi-Fi)
+
+ESP32 phục vụ `http://<IP-trên-màn-hình>` khi có IP Wi-Fi. Không cần MQTT để
+mở web hoặc thu dữ liệu LAN. Web có hướng dẫn thực tế từng bước và điều khiển
+1. Quét ID, đọc góc, CAL 8 ZERO ở tư thế neutral. 2. Mở AI WALK, IMU LEVEL trên
+thân ngang giữ yên, IMU FRONT khi đầu LCD nâng 12–35°, đưa về ngang. 3. JOG +5
+và chọn dấu từng ID khi thân kê cao; 4. TEST AI, LIFT TEST, FLOOR TEST, STOP.
+Các điều kiện an toàn, thời gian và giới hạn servo không thay đổi.
+
+- Mở web ở máy cùng Wi-Fi, nhấn **Yêu cầu điều khiển**, sau đó chạm địa chỉ IP
+  góc trên phải màn hình ES32C28P khi nhện không chạy. Không nhập PIN. Một phiên
+  trình duyệt được cấp quyền 15 phút, chạm IP lần nữa để thu hồi; yêu cầu pending
+  hết hạn sau 45 giây. Không chuyển tiếp port 80 ra Internet. Chỉ dùng mạng tin
+  cậy: HTTP nội bộ không mã hoá, người dùng phải xác nhận đúng phiên yêu cầu.
+- Khi chạy qua web, heartbeat quá 2,2 giây hoặc hết quyền sẽ chặn / dừng motion;
+  STOP, BOOT và công tắc nguồn servo vật lý vẫn cần thiết. Phiên web không cho
+  ghi ID/Flash servo hoặc gửi góc tùy ý. Mọi command chỉ vào queue rồi xử lý
+  trên main task, không ghi UART từ HTTP task. `dashboard.html` chứa UI và hướng
+  dẫn; `lan_web.c` quản lý HTTP, cấp quyền, ring buffer 20 bản ghi. Đọc dữ liệu
+  thụ động mỗi ~500ms khi đủ 8 ID, 8 mốc 0, không bận thao tác (scan góc riêng
+  dùng trạng thái góc trực tiếp); trong TEST/WALK dùng tốc độ telemetry hiện có.
+- HTTP `GET /api/telemetry?boot=<boot>&after=<seq>` trả về boot, seq, trạng thái,
+  frames. Python đọc bằng `--http <IP>`, không tham gia phiên điều khiển. MQTT
+  vẫn publish-only. Không chạy nhiều collector vào cùng một file.
+- Firmware web cần app partition `SINGLE_APP_LARGE` (1500K); vẫn giữ NVS 0x9000
+  / 0x6000, PHY 0xf000, app factory 0x10000. Phải flash đầy đủ bootloader +
+  partition table + app bằng `idf.py flash`, không chỉ `app-flash` lần nâng cấp này.
+  Không erase flash/NVS. Kiểm tra boot, địa chỉ IP, web và thử ngắt heartbeat
+  *trên giá đỡ* trước khi dùng FLOOR TEST. Chưa nghiệm thu phần cứng.

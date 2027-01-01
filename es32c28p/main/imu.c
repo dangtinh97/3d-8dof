@@ -8,6 +8,7 @@ static const char *TAG="IMU";
 static i2c_master_bus_handle_t bus;
 static i2c_master_dev_handle_t dev;
 static tilt_filter_t filter;
+static float gyro_rad[3];
 static int64_t next_poll,prev_sample;
 static bool detected;
 static char status[32]="I2C INIT FAILED";
@@ -121,7 +122,14 @@ void imu_poll(int64_t now){
     // Native sensor axes. Mount with +Z up; change axis transform for a rotated mounting.
     float ax=be16(p)/16384.0f,ay=be16(p+2)/16384.0f,az=be16(p+4)/16384.0f;
     float gx=be16(p+8)/131.0f,gy=be16(p+10)/131.0f,gz=be16(p+12)/131.0f;
+    gyro_rad[0]=gx*0.01745329252f;gyro_rad[1]=gy*0.01745329252f;gyro_rad[2]=gz*0.01745329252f;
     tilt_update(&filter,ax,ay,az,gx,gy,gz,dt);
+}
+bool imu_state(float gravity[3],float gyro_rad_s[3],int64_t now_us){
+    if(!detected||!filter.valid||!prev_sample||now_us-prev_sample>100000)return false;
+    gravity[0]=filter.x;gravity[1]=filter.y;gravity[2]=filter.z;
+    for(int i=0;i<3;i++)gyro_rad_s[i]=gyro_rad[i];
+    return true;
 }
 const char *imu_status(void){return status;}
 bool imu_angles(float *roll,float *pitch){

@@ -1,0 +1,36 @@
+{
+  "source": "User-provided screenshot of confirmed SIGN choices after JOG +5, 2027-01-01",
+  "status": "user_observed; verify again after mechanical reassembly; no automatic motion authorization",
+  "forward": "LCD",
+  "joint_order": [
+    "FL_yaw",
+    "FL_pitch",
+    "FR_yaw",
+    "FR_pitch",
+    "RL_yaw",
+    "RL_pitch",
+    "RR_yaw",
+    "RR_pitch"
+  ],
+  "ids": [
+    7,
+    6,
+    5,
+    2,
+    4,
+    1,
+    8,
+    3
+  ],
+  "signs": [
+    -1,
+    1,
+    -1,
+    -1,
+    -1,
+    1,
+    -1,
+    -1
+  ],
+  "imu_mount": "chip faces downward under robot body; use level/front calibration"
+}

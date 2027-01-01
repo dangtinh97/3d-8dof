@@ -1,6 +1,7 @@
 """PPO training and evaluation for the CAD-derived SpiderMech simulator."""
 import argparse
 import json
+import os
 from pathlib import Path
 import xml.etree.ElementTree as ET
 
@@ -42,11 +43,13 @@ def load_model(course):
 
 
 class SpiderEnv(gym.Env):
-    def __init__(self, task="stand", episode_seconds=6, obstacles=False, course=None):
+    def __init__(self, task="stand", episode_seconds=6, obstacles=False, course=None, model_path=None):
         super().__init__()
         self.task = task
         course = OBSTACLES if obstacles and course is None else course
-        self.model = load_model(course)
+        if model_path is not None and course:
+            raise ValueError("Custom model only supported on flat ground")
+        self.model = mujoco.MjModel.from_xml_path(str(model_path)) if model_path is not None else load_model(course)
         self.max_ticks = None if episode_seconds is None else round(episode_seconds / DT)
         self.data = mujoco.MjData(self.model)
         self.base = self.model.body("base").id
@@ -174,11 +177,19 @@ def evaluate(policy, task, seeds=(301, 302, 303, 304, 305)):
                 mean_reward=round(float(np.mean([row["reward"] for row in episodes])), 3))
 
 
+def save_atomic(model, path):
+    """The viewer never reads a partially written checkpoint."""
+    temporary = path.with_name(path.stem + ".tmp.zip")
+    model.save(str(temporary))
+    os.replace(temporary, path)
+
+
 class SaveBest(BaseCallback):
-    def __init__(self, task, output):
+    def __init__(self, task, output, live=None):
         super().__init__()
         self.task = task
         self.output = output
+        self.live = live
         self.best = None
         self.best_step = 0
 
@@ -191,10 +202,14 @@ class SaveBest(BaseCallback):
 
     def record(self):
         result = evaluate(self.model, self.task, seeds=(101, 102, 103, 104, 105))
+        print(f"[PPO] steps={self.num_timesteps} reward={result['mean_reward']:.2f} "
+              f"falls={result['falls']}/5 distance={result['mean_displacement_m']:.3f} m", flush=True)
+        if self.live is not None:
+            save_atomic(self.model, self.live)
         if self.best is None or result["mean_reward"] > self.best["mean_reward"]:
             self.best = result
             self.best_step = self.num_timesteps
-            self.model.save(str(self.output / "policy"))
+            save_atomic(self.model, self.output / "policy.zip")
 
 
 def main():
@@ -203,6 +218,7 @@ def main():
     parser.add_argument("--steps", type=int, default=32768)
     parser.add_argument("--resume", type=Path)
     parser.add_argument("--out", type=Path, required=True)
+    parser.add_argument("--live", type=Path, help="atomically publish checkpoints for the viewer")
     args = parser.parse_args()
     if args.steps < 1024:
         parser.error("--steps must be at least 1024")
@@ -219,7 +235,7 @@ def main():
         model = PPO.load(str(args.resume), env=env, **settings)
     else:
         model = PPO("MlpPolicy", env, policy_kwargs={"net_arch":[64,64]}, **settings)
-    selection = SaveBest(args.task, args.out)
+    selection = SaveBest(args.task, args.out, args.live)
     model.learn(total_timesteps=args.steps, callback=selection)
     selection.record()
     selected = PPO.load(str(args.out/"policy.zip"), device="cpu")

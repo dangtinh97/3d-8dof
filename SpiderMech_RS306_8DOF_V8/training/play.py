@@ -16,6 +16,7 @@ def main():
     parser.add_argument("--continuous", action="store_true", help="no time reset; pause on a fall")
     parser.add_argument("--obstacles", action="store_true", help="add the notebook and two test obstacles")
     parser.add_argument("--notebook", action="store_true", help="use the notebook policy observation")
+    parser.add_argument("--watch-policy", type=Path, help="reload atomic flat-ground PPO checkpoints")
     parser.add_argument("--watch-notebook", type=Path, help="reload atomic notebook checkpoints as training runs")
     parser.add_argument("--stairs", action="store_true", help="use the three-step course")
     parser.add_argument("--descent", action="store_true", help="replay from the upper landing")
@@ -62,15 +63,15 @@ def main():
         viewer.cam.azimuth = 135
         while viewer.is_running():
             start = time.monotonic()
-            watched_path = args.watch_down or args.watch_notebook
+            watched_path = args.watch_down or args.watch_notebook or args.watch_policy
             if watched_path and start-last_poll >= 1:
                 last_poll = start
                 try:
                     version = watched_path.stat().st_mtime_ns
                 except FileNotFoundError:
                     version = None
-                wait_seconds = 22 if args.watch_down else 16
-                new_rollout = watched_version is None or paused or env.ticks * DT >= wait_seconds
+                wait_seconds = 22 if args.watch_down else (6 if args.watch_policy else 16)
+                new_rollout = args.watch_policy is not None or watched_version is None or paused or env.ticks * DT >= wait_seconds
                 if version is not None and version != watched_version and new_rollout:
                     incoming = PPO.load(str(watched_path), device="cpu")
                     if args.watch_down:

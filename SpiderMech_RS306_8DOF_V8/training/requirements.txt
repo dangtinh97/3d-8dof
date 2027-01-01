@@ -1,2 +1,5 @@
 mujoco==3.17.0
 stable-baselines3==2.9.2
+torch==2.15.0
+paho-mqtt>=2.0,<3
+pyserial>=3.5,<4

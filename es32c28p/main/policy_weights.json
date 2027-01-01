@@ -1,0 +1,27 @@
+{
+  "policy": "walk/policy.zip",
+  "policy_sha256": "19a973e7eec68c2a7115c53f6e96f5086f7f943ab19a51a687fe4618a30597c6",
+  "scene_sha256": "de78012f8d1ee04ace8a2eb430bd6fc14ec492a94c6d5105b04dc7c886da3000",
+  "cad_sha256": "2e187593640f964eefd914aa187cc1f887382c1dc5d6fb4ff01e4377a73f7ab6",
+  "current_draft_sha256": "7958afee0d31da0fee0c3565625107622c2905c46a73896973e570cb242b7e5c",
+  "cad_matches_draft": false,
+  "joints": [
+    "FL_yaw",
+    "FL_pitch",
+    "FR_yaw",
+    "FR_pitch",
+    "RL_yaw",
+    "RL_pitch",
+    "RR_yaw",
+    "RR_pitch"
+  ],
+  "architecture": [
+    33,
+    64,
+    64,
+    8
+  ],
+  "dt_seconds": 0.02,
+  "actor_bytes": 27424,
+  "note": "Read-only diagnostics until mechanical and electrical calibration is verified."
+}

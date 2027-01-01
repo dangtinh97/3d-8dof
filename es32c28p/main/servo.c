@@ -64,8 +64,18 @@ bool servo_read_angle(uint8_t id,int16_t *angle_tenths){
     uint8_t bytes[2];
     if(!angle_tenths||!read_registers(id,RS_REG_PRESENT_ANGLE,2,bytes,NULL))return false;
     *angle_tenths=rs_decode_angle(bytes);
-    ESP_LOGI(TAG,"ID %u raw angle %d (0.1 deg)",id,(int)*angle_tenths);
+    ESP_LOGD(TAG,"ID %u raw angle %d (0.1 deg)",id,(int)*angle_tenths);
     return true;
+}
+bool servo_read_angle_checked(uint8_t id,int16_t *angle_tenths){
+    uint8_t bytes[2],flags=0;
+    if(!angle_tenths||!read_registers(id,RS_REG_PRESENT_ANGLE,2,bytes,&flags)||
+       (flags&RS_MOTION_FAULT_MASK))return false;
+    *angle_tenths=rs_decode_angle(bytes);return true;
+}
+bool servo_torque_off_now(uint8_t id){
+    uint8_t tx[RS_TORQUE_PACKET_SIZE];
+    return rs_build_torque_request(id,false,tx)&&transmit(id,tx,sizeof(tx));
 }
 const char *servo_check_move(uint8_t id,int16_t goal,int16_t *actual){
     uint8_t p[4],flags=0;

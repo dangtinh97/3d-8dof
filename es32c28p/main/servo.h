@@ -4,6 +4,10 @@
 void servo_init(void);
 bool servo_probe(uint8_t id);
 bool servo_read_angle(uint8_t id,int16_t *angle_tenths);
+// Verified angle feedback and existing RS30x motion fault flags.
+bool servo_read_angle_checked(uint8_t id,int16_t *angle_tenths);
+// Emergency OFF transmission without waiting for response; verify afterwards.
+bool servo_torque_off_now(uint8_t id);
 // NULL means all checks passed. Otherwise return an LCD-safe reason, without writes.
 const char *servo_check_move(uint8_t id,int16_t goal,int16_t *actual);
 bool servo_set_torque(uint8_t id,bool enable);
