@@ -4,3 +4,10 @@
 void servo_init(void);
 bool servo_probe(uint8_t id);
 bool servo_read_angle(uint8_t id,int16_t *angle_tenths);
+// NULL means all checks passed. Otherwise return an LCD-safe reason, without writes.
+const char *servo_check_move(uint8_t id,int16_t goal,int16_t *actual);
+bool servo_set_torque(uint8_t id,bool enable);
+bool servo_set_goal(uint8_t id,int16_t angle,uint16_t time_ticks);
+// Only call after confirming a single physical servo on the bus and obtaining
+// a fresh single-ID scan. NULL means new ID responds after reboot command.
+const char *servo_change_id(uint8_t old_id,uint8_t new_id);

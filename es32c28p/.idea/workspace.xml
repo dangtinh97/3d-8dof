@@ -7,11 +7,14 @@
     <list default="true" id="200b7a9e-05c0-4cc7-b189-cac903ee3956" name="Changes" comment="rrrrr">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/README.md" beforeDir="false" afterPath="$PROJECT_DIR$/README.md" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/main/board.c" beforeDir="false" afterPath="$PROJECT_DIR$/main/board.c" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/main/board.h" beforeDir="false" afterPath="$PROJECT_DIR$/main/board.h" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/main/imu.c" beforeDir="false" afterPath="$PROJECT_DIR$/main/imu.c" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/main/imu.h" beforeDir="false" afterPath="$PROJECT_DIR$/main/imu.h" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/main/angle.c" beforeDir="false" afterPath="$PROJECT_DIR$/main/angle.c" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/main/angle.h" beforeDir="false" afterPath="$PROJECT_DIR$/main/angle.h" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/main/main.c" beforeDir="false" afterPath="$PROJECT_DIR$/main/main.c" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/main/protocol.c" beforeDir="false" afterPath="$PROJECT_DIR$/main/protocol.c" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/main/protocol.h" beforeDir="false" afterPath="$PROJECT_DIR$/main/protocol.h" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/main/servo.c" beforeDir="false" afterPath="$PROJECT_DIR$/main/servo.c" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/main/servo.h" beforeDir="false" afterPath="$PROJECT_DIR$/main/servo.h" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/tests/test_protocol.c" beforeDir="false" afterPath="$PROJECT_DIR$/tests/test_protocol.c" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -145,7 +148,7 @@
       <option name="number" value="Default" />
       <option name="presentableId" value="Default" />
       <updated>1798772918715</updated>
-      <workItem from="1798772919820" duration="1722000" />
+      <workItem from="1798772919820" duration="2516000" />
     </task>
     <task id="LOCAL-00001" summary="rrrrr">
       <option name="closed" value="true" />
@@ -155,7 +158,15 @@
       <option name="project" value="LOCAL" />
       <updated>1798773886828</updated>
     </task>
-    <option name="localTasksCounter" value="2" />
+    <task id="LOCAL-00002" summary="rrrrr">
+      <option name="closed" value="true" />
+      <created>1798774971383</created>
+      <option name="number" value="00002" />
+      <option name="presentableId" value="LOCAL-00002" />
+      <option name="project" value="LOCAL" />
+      <updated>1798774971383</updated>
+    </task>
+    <option name="localTasksCounter" value="3" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">

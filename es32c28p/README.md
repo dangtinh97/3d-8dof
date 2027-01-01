@@ -79,7 +79,7 @@ not a robot balance controller. No automatic servo movement.
 
 ## Screen
 
-Three servo action buttons:
+Four function buttons, three selected-servo motion buttons and SET ID:
 
 - **SCAN ID** (or BOOT as fallback): scan ID 1–127. Each responding ID
   appears as soon as the response passes frame, checksum and payload-ID
@@ -87,6 +87,9 @@ Three servo action buttons:
 - **DOC GOC**: read the current angle of every detected servo once.
   Position register 0x2A, length 2, signed little-endian (0.1 degree).
   A reading without a valid response shows --. READ OK reports success count.
+- **SCAN GOC**: toggle continuous, read-only angle polling of all found IDs.
+  **STOP GOC** pauses polling; SCAN ID also stops polling. IMU remains active,
+  and polling pauses during motion or other servo actions.
 - **SET 0**: tap an ID tile to select the servo, then press SET 0. The
   controller reads a fresh actual angle and uses it as that servo's
   relative zero (matching the ESP8266 /api/zero implementation).
@@ -96,18 +99,43 @@ Three servo action buttons:
   Offsets are independently kept in ESP32 RAM per ID and are retained
   when re-scanning; they are lost when ESP32 resets. Re-zero or reset
   after changing a servo/ID.
+- **0**, **+30**, **-30**: unloaded servo test moves relative to the selected
+  servo's SET 0 reference (not a relative increment from the current angle).
+  Select a scanned ID and SET 0 first. Only that ID receives commands. The
+  controller reads the present angle, configured angle limits, and torque
+  state before any write. It rejects faults, movement greater than 65 degrees,
+  invalid limits and any servo whose initial torque is not confirmed OFF.
+  A move enables torque, verifies goal/time (one second), then releases torque
+  and reads back the actual angle. BOOT during motion requests early release.
+  If torque OFF cannot be verified, other actions remain blocked while it retries;
+  disconnect servo power if RELEASE FAILED is displayed. Keep the robot supported
+  and use one unloaded servo with a clear movement path when testing.
+- **SET ID**: after scanning one physically connected, unloaded servo, select
+  it, open SET ID, adjust the new ID (1–127) and confirm LUU FLASH. BOOT
+  can cancel editing or the read-only preflight scan, but not a Flash write.
+  A fresh full-bus scan must find only the old ID; duplicate physical servos
+  with the same ID cannot be detected reliably, so physically disconnect all
+  other servos. The code verifies torque OFF, writes the ID register, checks
+  the new and old addresses, sends the separate Flash-save and reboot packets
+  with a wait between them, and performs a full scan again. Do not turn off
+  servo power during the Flash write. A power-cycle and a fresh SCAN ID are
+  recommended to confirm persistent storage on actual RS306MD hardware.
+  The zero references for the old and new ID are cleared after the change
+  attempt; recalibrate with SET 0 before motion.
 - Each tile shows the responding ID and its angle in degrees. Z means
   relative zero is set; the displayed angle is measured angle minus offset.
   Without Z it displays the raw servo position in degrees.
 - More than 8 IDs: tap the page indicator to see remaining IDs.
 - A scan may take about 7–10 seconds with many absent IDs.
-- All three operations use read-only UART commands. No writes, ID changes,
-  torque commands, reset or motion commands are sent. Do not infer existing
-  torque is off. Test one unloaded servo first, then connect the rest.
-  Duplicate IDs can interfere and cannot be identified individually.
+- SCAN ID, DOC GOC, SCAN GOC and SET 0 use read-only UART commands.
+  Only an explicit motion-button press may write goal/time and torque RAM.
+  Only confirmed SET ID may write the ID register and trigger Flash-save/reboot.
+  No ROM angle calibration or motion at boot. Duplicate IDs can
+  interfere and cannot be identified individually; test one unloaded servo first.
 
-This uses the same read-only request format (FA AF ID 0F ADDR LEN 00 XOR)
-and position register as the existing DuckMini_ESP8266.ino.
+Read request format (FA AF ID 0F ADDR LEN 00 XOR), position register,
+Goal Position/Time (0x1E) and Torque Enable (0x24) match the existing
+DuckMini_ESP8266.ino and Futaba RS303MR/RS304MD family manual.
 Protocol is RS30x-compatible; actual RS306MD hardware has not been tested
 in this environment.
 
@@ -119,7 +147,8 @@ in this environment.
     /tmp/tilt_test
 
 Covers IDs 1–127, expected outgoing bytes, reply framing, TX echo, noise,
-truncated response, wrong payload and checksum; signed angle decoding and independent RAM zero offsets. Tilt tests cover level, signed roll/pitch, gyro prediction, free-fall and stale sample handling. Does not test actual UART, I2C,
+truncated response, wrong payload and checksum; signed angle decoding, independent RAM zero offsets, motion packet bytes,
+ID-change/Flash-save/reboot packet bytes, fault flags and relative target checks. Tilt tests cover level, signed roll/pitch, gyro prediction, free-fall and stale sample handling. Does not test actual UART, I2C,
 LCD, touch or hardware. Hardware behavior must be verified on the actual board after flashing.
 
 References:
